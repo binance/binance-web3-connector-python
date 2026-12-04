@@ -29,14 +29,42 @@ class GetAllTokenBalancesByAddressResponse(BaseModel):
     GetAllTokenBalancesByAddressResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     data: Optional[List[GetAllTokenBalancesByAddressResponseDataInner]] = Field(
         default=None,
         description="One entry per requested chain, each containing a paginated list of token balances.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "page": 1,
+                        "pageSize": 20,
+                        "tokenAssets": [
+                            {
+                                "binanceChainId": "1",
+                                "tokenContractAddress": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                                "address": "0xed0c6079229e2d407672a117c22b62064f4a4312",
+                                "symbol": "WBTC",
+                                "balance": "329.10055205",
+                                "rawBalance": "32910055205",
+                                "tokenPrice": "98847.8",
+                                "isRiskToken": False,
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

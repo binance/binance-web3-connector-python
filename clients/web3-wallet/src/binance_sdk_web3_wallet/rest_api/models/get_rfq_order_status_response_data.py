@@ -27,36 +27,49 @@ class GetRfqOrderStatusResponseData(BaseModel):
     """  # noqa: E501
 
     order_id: Optional[StrictStr] = Field(
-        default=None, description="Platform order ID.", alias="orderId"
+        default=None,
+        description="Platform order ID.",
+        alias="orderId",
+        json_schema_extra={"examples": ["oc-o-abc123def456"]},
     )
     status: Optional[StrictStr] = Field(
         default=None,
         description="Current order status. - **Terminal**: `FILLED` (settled on-chain), `FAILED` (settlement failed),   `EXPIRED` (vendor could not settle before the order deadline), `CANCELLED`   (cancelled by the user or vendor).  - **Intermediate**: `PENDING_VENDOR` (forwarded to vendor, awaiting settlement),   `PENDING_ONCHAIN` (vendor has broadcast the on-chain transaction, awaiting   block confirmation).",
+        json_schema_extra={"examples": ["FILLED"]},
     )
     tx_hash: Optional[StrictStr] = Field(
         default=None,
         description="On-chain transaction hash. Present only when `status=FILLED`.",
         alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890"
+            ]
+        },
     )
     from_amount: Optional[StrictStr] = Field(
         default=None,
         description="Actual sell-token amount settled (smallest unit, integer string). Present when filled.",
         alias="fromAmount",
+        json_schema_extra={"examples": ["1000000"]},
     )
     to_amount: Optional[StrictStr] = Field(
         default=None,
         description="Actual buy-token amount received (smallest unit, integer string). Present when filled.",
         alias="toAmount",
+        json_schema_extra={"examples": ["998500000000000000"]},
     )
     filled_at: Optional[StrictInt] = Field(
         default=None,
         description="Settlement timestamp (Unix epoch milliseconds). Present when filled.",
         alias="filledAt",
+        json_schema_extra={"examples": [1748601700000]},
     )
     created_at: Optional[StrictInt] = Field(
         default=None,
         description="Order creation timestamp (Unix epoch milliseconds).",
         alias="createdAt",
+        json_schema_extra={"examples": [1748601600000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

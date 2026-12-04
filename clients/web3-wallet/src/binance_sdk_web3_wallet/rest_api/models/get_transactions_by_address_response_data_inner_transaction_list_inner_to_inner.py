@@ -29,8 +29,13 @@ class GetTransactionsByAddressResponseDataInnerTransactionListInnerToInner(BaseM
     address: Optional[StrictStr] = Field(
         default=None,
         description="Receiver address. For multi-sig transactions, comma-separated.",
+        json_schema_extra={"examples": ["0x1111111254EEB25477B68fb85Ed929f73A960582"]},
     )
-    amount: Optional[StrictStr] = Field(default=None, description="Output amount.")
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Output amount.",
+        json_schema_extra={"examples": ["1500000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["address", "amount"]
 

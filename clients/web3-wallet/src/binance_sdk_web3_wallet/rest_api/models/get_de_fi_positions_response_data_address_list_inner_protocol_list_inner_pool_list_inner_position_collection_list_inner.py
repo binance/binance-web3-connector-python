@@ -38,6 +38,11 @@ class GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInner
         default=None,
         description="Collection unique identifier (64-char hex, no `0x` prefix).",
         alias="positionCollectionId",
+        json_schema_extra={
+            "examples": [
+                "85dab74a61426fa11f02a234d5e4462c7cc62249875c212f2dbfa09a927b8097"
+            ]
+        },
     )
     position_collection_detail: Optional[
         GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInnerPositionCollectionListInnerPositionCollectionDetail
@@ -46,6 +51,7 @@ class GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInner
         default=None,
         description="Total value of all positions in this collection (USD).",
         alias="positionCollectionTotalValue",
+        json_schema_extra={"examples": ["10.51121227"]},
     )
     position_list: Optional[
         List[
@@ -55,6 +61,58 @@ class GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInner
         default=None,
         description="List of positions in this collection.",
         alias="positionList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "positionId": "dbc71cba52420db0021821a240a3901df566fbcda97b663402ec7d52308f0e29",
+                        "underlyingAssetName": "USDT-USDC",
+                        "underlyingAssetId": "e73d51bced063d9e7bd5d799e51752ffb7bc6fbfa579ce41164d0dbd9cc13a4b",
+                        "assetType": "locked",
+                        "investmentIds": [
+                            "b3e50a2dd4aab008d3410dae2a383fe5216346fb613bb1bef9b1822fe47c742a"
+                        ],
+                        "positionDetail": {
+                            "positionIndex": "6993078",
+                            "nftId": "#6993078",
+                            "unlockTime": "1787744768",
+                            "unlockTimeReached": False,
+                            "tickLower": "-60",
+                            "tickUpper": "40",
+                            "active": True,
+                            "proofs": {
+                                "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82": [
+                                    "0xb0477ce01ce3dcfc137ab44d91af37f5ed3f468421d2d2e44941dd5a8bf44aa4"
+                                ]
+                            },
+                            "stakeState": "active",
+                            "claimTypes": ["LP_FEE", "REWARD_INVESTMENT"],
+                            "redemptionId": "redem-abc123",
+                            "userStakeAccount": "5vUt9pxBK9KaaHm19okrwSuP2vUU71Nm7ScsBiSqsW1s",
+                        },
+                        "positionValue": "10.51121227",
+                        "tokenList": {
+                            "supply": [
+                                {
+                                    "tokenAddress": "0x55d398326f99059fF775485246999027B3197955",
+                                    "tokenSymbol": "USDT",
+                                    "tokenAmount": "1000.5",
+                                    "tokenValue": "1000.6",
+                                }
+                            ],
+                            "reward": [
+                                {
+                                    "tokenAddress": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+                                    "tokenSymbol": "Cake",
+                                    "tokenAmount": "12.3",
+                                    "tokenValue": "45.6",
+                                }
+                            ],
+                        },
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

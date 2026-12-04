@@ -29,13 +29,25 @@ class B402VerifyResponseV1(BaseModel):
     B402VerifyResponseV1
     """  # noqa: E501
 
-    status: Optional[StrictStr] = None
-    type: Optional[StrictStr] = None
-    code: Optional[StrictStr] = None
-    error_data: Optional[StrictStr] = Field(default=None, alias="errorData")
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OK"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["GENERAL"]}
+    )
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000000"]}
+    )
+    error_data: Optional[StrictStr] = Field(
+        default=None, alias="errorData", json_schema_extra={"examples": ["errorData"]}
+    )
     data: Optional[B402VerifyResponseV2Data] = None
-    sub_data: Optional[Dict[str, Any]] = Field(default=None, alias="subData")
-    params: Optional[Dict[str, Any]] = None
+    sub_data: Optional[Dict[str, Any]] = Field(
+        default=None, alias="subData", json_schema_extra={"examples": ["{}"]}
+    )
+    params: Optional[Dict[str, Any]] = Field(
+        default=None, json_schema_extra={"examples": ["{}"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "status",

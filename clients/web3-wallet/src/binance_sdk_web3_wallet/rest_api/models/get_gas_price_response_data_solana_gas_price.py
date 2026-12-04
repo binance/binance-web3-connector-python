@@ -30,18 +30,30 @@ class GetGasPriceResponseDataSolanaGasPrice(BaseModel):
         default=None,
         description="Slow tier compute-unit price (micro-lamports per compute unit).",
         alias="lowComputeUnitPrice",
+        json_schema_extra={"examples": ["500"]},
     )
     low_jito_tip: Optional[StrictStr] = Field(
-        default=None, description="Slow tier Jito tip in lamports.", alias="lowJitoTip"
+        default=None,
+        description="Slow tier Jito tip in lamports.",
+        alias="lowJitoTip",
+        json_schema_extra={"examples": ["10000"]},
     )
     medium_compute_unit_price: Optional[StrictStr] = Field(
-        default=None, alias="mediumComputeUnitPrice"
+        default=None,
+        alias="mediumComputeUnitPrice",
+        json_schema_extra={"examples": ["1000"]},
     )
-    medium_jito_tip: Optional[StrictStr] = Field(default=None, alias="mediumJitoTip")
+    medium_jito_tip: Optional[StrictStr] = Field(
+        default=None, alias="mediumJitoTip", json_schema_extra={"examples": ["50000"]}
+    )
     high_compute_unit_price: Optional[StrictStr] = Field(
-        default=None, alias="highComputeUnitPrice"
+        default=None,
+        alias="highComputeUnitPrice",
+        json_schema_extra={"examples": ["5000"]},
     )
-    high_jito_tip: Optional[StrictStr] = Field(default=None, alias="highJitoTip")
+    high_jito_tip: Optional[StrictStr] = Field(
+        default=None, alias="highJitoTip", json_schema_extra={"examples": ["200000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "lowComputeUnitPrice",

@@ -26,28 +26,46 @@ class GetRwaUnderlyingInfoResponseDataCompanyInfo(BaseModel):
     Underlying company information; for ETF type, returns fund company info (e.g. Invesco, iShares).
     """  # noqa: E501
 
-    ceo: Optional[StrictStr] = Field(default=None, description="CEO name.")
+    ceo: Optional[StrictStr] = Field(
+        default=None, description="CEO name.", json_schema_extra={"examples": ["ceo"]}
+    )
     website: Optional[StrictStr] = Field(
-        default=None, description="Company official website."
+        default=None,
+        description="Company official website.",
+        json_schema_extra={"examples": ["https://www.solaredge.com"]},
     )
     industry: Optional[StrictStr] = Field(
-        default=None, description="Industry (English)."
+        default=None,
+        description="Industry (English).",
+        json_schema_extra={"examples": ["Technology"]},
     )
     concepts_en: Optional[List[StrictStr]] = Field(
-        default=None, description="Concept/sector tags (English).", alias="conceptsEn"
+        default=None,
+        description="Concept/sector tags (English).",
+        alias="conceptsEn",
+        json_schema_extra={"examples": [[]]},
     )
     concepts_cn: Optional[List[StrictStr]] = Field(
-        default=None, description="Concept/sector tags (Chinese).", alias="conceptsCn"
+        default=None,
+        description="Concept/sector tags (Chinese).",
+        alias="conceptsCn",
+        json_schema_extra={"examples": [[]]},
     )
     description_en: Optional[StrictStr] = Field(
         default=None,
         description="Company description (English).",
         alias="descriptionEn",
+        json_schema_extra={
+            "examples": [
+                "SolarEdge Technologies, Inc. is an energy technology company..."
+            ]
+        },
     )
     description_zh: Optional[StrictStr] = Field(
         default=None,
         description="Company description (Chinese).",
         alias="descriptionZh",
+        json_schema_extra={"examples": ["SolarEdge是一家能源科技企业..."]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

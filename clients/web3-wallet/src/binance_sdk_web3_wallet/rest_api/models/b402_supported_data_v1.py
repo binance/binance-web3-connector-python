@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_web3_wallet.rest_api.models.b402_supported_data_v1_kinds_inner import (
     B402SupportedDataV1KindsInner,
@@ -30,8 +30,15 @@ class B402SupportedDataV1(BaseModel):
     """  # noqa: E501
 
     kinds: Optional[List[B402SupportedDataV1KindsInner]] = None
-    extensions: Optional[List[StrictStr]] = None
-    signers: Optional[Dict[str, List[StrictStr]]] = None
+    extensions: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [[]]}
+    )
+    signers: Optional[Dict[str, List[StrictStr]]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [{"eip155:56": ["0x3333333333333333333333333333333333333333"]}]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["kinds", "extensions", "signers"]
 

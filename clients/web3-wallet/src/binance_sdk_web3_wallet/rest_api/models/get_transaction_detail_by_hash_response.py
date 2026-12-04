@@ -29,14 +29,81 @@ class GetTransactionDetailByHashResponse(BaseModel):
     GetTransactionDetailByHashResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     data: Optional[List[GetTransactionDetailByHashResponseDataInner]] = Field(
         default=None,
         description="Transaction detail entries. May be empty when the transaction is not found.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "chainIndex": "1",
+                        "height": "39812345",
+                        "txTime": "1748601600000",
+                        "txhash": "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890",
+                        "txStatus": "success",
+                        "gasLimit": "200000",
+                        "gasUsed": "150000",
+                        "gasPrice": "5000000000",
+                        "txFee": "0.000750",
+                        "nonce": "42",
+                        "amount": "1500000",
+                        "symbol": "USDT",
+                        "methodId": "0xa9059cbb",
+                        "l1OriginHash": "0xdef456...",
+                        "fromDetails": [
+                            {
+                                "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                                "vinIndex": "0",
+                                "preVoutIndex": "1",
+                                "txHash": "0xpreabc...",
+                                "isContract": False,
+                                "amount": "1500000",
+                            }
+                        ],
+                        "toDetails": [
+                            {
+                                "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                                "voutIndex": "0",
+                                "isContract": True,
+                                "amount": "1500000",
+                            }
+                        ],
+                        "internalTransactionDetails": [
+                            {
+                                "from": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                                "to": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                                "isFromContract": True,
+                                "isToContract": False,
+                                "amount": "100000",
+                                "txStatus": "success",
+                            }
+                        ],
+                        "tokenTransferDetails": [
+                            {
+                                "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                                "to": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                                "isFromContract": False,
+                                "isToContract": True,
+                                "tokenContractAddress": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                                "symbol": "USDT",
+                                "amount": "1500000",
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

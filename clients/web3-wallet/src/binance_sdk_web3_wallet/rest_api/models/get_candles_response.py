@@ -34,14 +34,28 @@ class GetCandlesResponse(BaseModel):
     GetCandlesResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     data: Optional[List[List[Union[StrictFloat, StrictInt]]]] = Field(
         default=None,
         description="Candlestick data list. Each record contains 7 values in order: open, high, low, close, volume, timestamp (ms), tradeCount.",
+        json_schema_extra={
+            "examples": [
+                [
+                    [1.0001, 1.0023, 0.9987, 1.001, 125000.5, 1748600000000, 42],
+                    [1.001, 1.0035, 1.0001, 1.0028, 187500.3, 1748600060000, 38],
+                ]
+            ]
+        },
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

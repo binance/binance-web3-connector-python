@@ -31,11 +31,20 @@ class VerifyB402PaymentV2RequestBodyPaymentPayloadAccepted(BaseModel):
     """  # noqa: E501
 
     scheme: StrictStr
-    network: StrictStr
-    amount: Annotated[str, Field(strict=True)]
-    asset: StrictStr
-    pay_to: StrictStr = Field(alias="payTo")
-    max_timeout_seconds: StrictInt = Field(alias="maxTimeoutSeconds")
+    network: StrictStr = Field(json_schema_extra={"examples": ["eip155:56"]})
+    amount: Annotated[str, Field(strict=True)] = Field(
+        json_schema_extra={"examples": ["1000000"]}
+    )
+    asset: StrictStr = Field(
+        json_schema_extra={"examples": ["0x1111111111111111111111111111111111111111"]}
+    )
+    pay_to: StrictStr = Field(
+        alias="payTo",
+        json_schema_extra={"examples": ["0x2222222222222222222222222222222222222222"]},
+    )
+    max_timeout_seconds: StrictInt = Field(
+        alias="maxTimeoutSeconds", json_schema_extra={"examples": [300]}
+    )
     extra: B402PaymentRequirementsV2Extra
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

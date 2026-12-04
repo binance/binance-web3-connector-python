@@ -30,27 +30,42 @@ class DefiPreviewBalanceChangeInner(BaseModel):
         default=None,
         description="Token role / type tag from the simulation.",
         alias="tokenType",
+        json_schema_extra={"examples": ["TOKEN"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["USDT"]},
     )
     token_address: Optional[StrictStr] = Field(
-        default=None, description="Token contract address.", alias="tokenAddress"
+        default=None,
+        description="Token contract address.",
+        alias="tokenAddress",
+        json_schema_extra={"examples": ["0xdac17f958d2ee523a2206206994597c13d831ec7"]},
     )
     token_decimals: Optional[StrictStr] = Field(
-        default=None, description="Token decimals.", alias="tokenDecimals"
+        default=None,
+        description="Token decimals.",
+        alias="tokenDecimals",
+        json_schema_extra={"examples": ["18"]},
     )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Signed delta (positive = received, negative = spent).",
+        json_schema_extra={"examples": ["-1000"]},
     )
     value_usd: Optional[StrictStr] = Field(
-        default=None, description="USD value of the delta.", alias="valueUsd"
+        default=None,
+        description="USD value of the delta.",
+        alias="valueUsd",
+        json_schema_extra={"examples": ["1000.00"]},
     )
     token_id: Optional[StrictStr] = Field(
         default=None,
         description="Optional NFT / position token ID when applicable.",
         alias="tokenId",
+        json_schema_extra={"examples": ["123456"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

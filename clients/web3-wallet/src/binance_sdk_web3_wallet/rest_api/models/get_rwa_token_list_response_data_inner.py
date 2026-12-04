@@ -33,75 +33,114 @@ class GetRwaTokenListResponseDataInner(BaseModel):
         default=None,
         description='Unique chain identifier (e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x8755c5c39b1aa9053a83ac731242a2cf4d04b0fe"]},
     )
     platform_id: Optional[StrictStr] = Field(
-        default=None, description="Unique platform identifier.", alias="platformId"
+        default=None,
+        description="Unique platform identifier.",
+        alias="platformId",
+        json_schema_extra={"examples": ["ondo"]},
     )
     asset_type: Optional[StrictInt] = Field(
         default=None,
         description="Asset type. 1=Stock, 2=Pre-IPO, 3=ETF.",
         alias="assetType",
+        json_schema_extra={"examples": [1]},
     )
     token_name: Optional[StrictStr] = Field(
-        default=None, description="Token full name.", alias="tokenName"
+        default=None,
+        description="Token full name.",
+        alias="tokenName",
+        json_schema_extra={"examples": ["SolarEdge Technologies (Ondo Tokenized)"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["SEDGon"]},
     )
     token_logo_url: Optional[StrictStr] = Field(
-        default=None, description="Token logo URL.", alias="tokenLogoUrl"
+        default=None,
+        description="Token logo URL.",
+        alias="tokenLogoUrl",
+        json_schema_extra={
+            "examples": [
+                "https://static.onchainos.com/images/web3-data/public/token/logos/7ac70d12b753405fb9ec408f1d1ab81e.png"
+            ]
+        },
     )
-    decimals: Optional[StrictStr] = Field(default=None, description="Token decimals.")
+    decimals: Optional[StrictStr] = Field(
+        default=None,
+        description="Token decimals.",
+        json_schema_extra={"examples": ["18"]},
+    )
     underlying_ticker: Optional[StrictStr] = Field(
         default=None,
         description="Underlying asset ticker symbol.",
         alias="underlyingTicker",
+        json_schema_extra={"examples": ["SEDG"]},
     )
     underlying_name: Optional[StrictStr] = Field(
         default=None,
         description="Underlying company English name.",
         alias="underlyingName",
+        json_schema_extra={"examples": ["NVIDIA Corporation"]},
     )
     underlying_name_zh: Optional[StrictStr] = Field(
         default=None,
         description="Underlying company Chinese name. Falls back to English if unavailable.",
         alias="underlyingNameZh",
+        json_schema_extra={"examples": ["英伟达"]},
     )
     token_to_share_ratio: Optional[StrictStr] = Field(
         default=None,
         description='Token-to-share exchange ratio. E.g. "1.003701" means 1 token ≈ 1.003701 underlying shares.',
         alias="tokenToShareRatio",
+        json_schema_extra={"examples": ["1"]},
     )
     tags: Optional[List[StrictStr]] = Field(
         default=None,
         description="Token tag array. Enum: alpha, communityRecognized, volumeSurge, volumePlunge.",
+        json_schema_extra={"examples": [["alpha"]]},
     )
     status_info: Optional[GetRwaTokenListResponseDataInnerStatusInfo] = Field(
         default=None, alias="statusInfo"
     )
     token_price: Optional[StrictStr] = Field(
-        default=None, description="On-chain token price (USD).", alias="tokenPrice"
+        default=None,
+        description="On-chain token price (USD).",
+        alias="tokenPrice",
+        json_schema_extra={"examples": ["61.746364"]},
     )
     reference_price: Optional[StrictStr] = Field(
         default=None,
         description="Underlying reference price (USD). A per-share converted price derived from the on-chain token price, not an official quote from the traditional stock market.",
         alias="referencePrice",
+        json_schema_extra={"examples": ["61.746364"]},
     )
     volume24_h: Optional[StrictStr] = Field(
-        default=None, description="24-hour trading volume (USD).", alias="volume24H"
+        default=None,
+        description="24-hour trading volume (USD).",
+        alias="volume24H",
+        json_schema_extra={"examples": ["894138582.57"]},
     )
     market_cap: Optional[StrictStr] = Field(
-        default=None, description="Market capitalization (USD).", alias="marketCap"
+        default=None,
+        description="Market capitalization (USD).",
+        alias="marketCap",
+        json_schema_extra={"examples": ["3055506468"]},
     )
     pe_ratio_ttm: Optional[StrictStr] = Field(
         default=None,
         description="Price-to-Earnings ratio (TTM). Null when unavailable.",
         alias="peRatioTTM",
+        json_schema_extra={"examples": ["peRatioTTM"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -27,7 +27,13 @@ class GetWebSocketAuthTokenResponseData(BaseModel):
     """  # noqa: E501
 
     token: Optional[StrictStr] = Field(
-        default=None, description="WebSocket auth token (JWT)."
+        default=None,
+        description="WebSocket auth token (JWT).",
+        json_schema_extra={
+            "examples": [
+                "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJvbmNoYWlub3MtbWFya2V0IiwiYXVkIjoidzN3LXdzcCIsImFwayI6Inczd0BvbmNoYWlub3NAcHViIiwiaWF0IjoxNzg4MjYxMDY1LCJleHAiOjE3ODg4NjU4NjV9.feuZY7YDqaPrGTDVtfOwyH4Goq9rewLbokflraq1IrY"
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["token"]

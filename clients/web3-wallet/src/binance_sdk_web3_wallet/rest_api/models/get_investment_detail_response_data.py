@@ -30,81 +30,158 @@ class GetInvestmentDetailResponseData(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Binance chain ID.", alias="binanceChainId"
+        default=None,
+        description="Binance chain ID.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     defi_protocol_id: Optional[StrictStr] = Field(
         default=None,
         description="Parent DeFi protocol identifier.",
         alias="defiProtocolId",
+        json_schema_extra={"examples": ["pancakeswap3"]},
     )
     protocol_name: Optional[StrictStr] = Field(
-        default=None, description="Protocol display name.", alias="protocolName"
+        default=None,
+        description="Protocol display name.",
+        alias="protocolName",
+        json_schema_extra={"examples": ["PancakeSwap V3"]},
     )
     protocol_logo: Optional[StrictStr] = Field(
         default=None,
         description="Protocol logo image URL (full URL; quote as-is).",
         alias="protocolLogo",
+        json_schema_extra={
+            "examples": [
+                "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20250228/pancakeswap-logo.png"
+            ]
+        },
     )
     investment_id: Optional[StrictStr] = Field(
         default=None,
         description="Investment product identifier (64-char hex, no `0x` prefix). Same format as the `investmentIds` returned by `POST /api/v1/defi/data/position/list` and accepted by the transaction build endpoints.",
         alias="investmentId",
+        json_schema_extra={
+            "examples": [
+                "fc546857d03bf5f7ca15d01c564c8430599f6fd8ec3c2dda0119b8a7e7e793e8"
+            ]
+        },
     )
     investment_name: Optional[StrictStr] = Field(
-        default=None, description="Investment display name.", alias="investmentName"
+        default=None,
+        description="Investment display name.",
+        alias="investmentName",
+        json_schema_extra={"examples": ["USDT-MarsCoin"]},
     )
     invest_type: Optional[StrictStr] = Field(
         default=None,
         description="Investment type of this product — a single string here (each product has exactly one). Note: the protocol-level investType (in protocol list/detail) is an array. Known values: Earn, LiquidityPool.",
         alias="investType",
+        json_schema_extra={"examples": ["LiquidityPool"]},
     )
     investable: Optional[StrictBool] = Field(
-        default=None, description="Whether this investment is currently investable."
+        default=None,
+        description="Whether this investment is currently investable.",
+        json_schema_extra={"examples": [True]},
     )
     apy_bps: Optional[StrictInt] = Field(
         default=None,
         description="Annual percentage yield in basis points (1 bps = 0.01%). Integer value — use this for sorting / comparing / filtering, never the raw decimal.",
         alias="apyBps",
+        json_schema_extra={"examples": [156265]},
     )
     apy_display: Optional[StrictStr] = Field(
         default=None,
         description='Pre-formatted, human-readable APY string for display (e.g. "1,562.65%"). Quote as-is; do not re-compute or transform.',
         alias="apyDisplay",
+        json_schema_extra={"examples": ["1,562.65%"]},
     )
     apy_type: Optional[StrictStr] = Field(
         default=None,
         description="Rate yield type. Known values: APY, APR.",
         alias="apyType",
+        json_schema_extra={"examples": ["APR"]},
     )
     tvl: Optional[StrictStr] = Field(
         default=None,
         description="Total value locked (USD). String, raw precision from the data source.",
+        json_schema_extra={"examples": ["500000.5"]},
     )
     pool_address: Optional[StrictStr] = Field(
         default=None,
         description="Pool / strategy contract address.",
         alias="poolAddress",
+        json_schema_extra={"examples": ["0x87870Bca3F3fF67225794148012b73643B78Ed36"]},
     )
     fee_rate: Optional[StrictStr] = Field(
         default=None,
         description='Fee rate string (e.g. "0.001" = 0.1%).',
         alias="feeRate",
+        json_schema_extra={"examples": ["0.001"]},
     )
     asset_token_list: Optional[List[DefiInvestmentInfoDtoAssetTokenListInner]] = Field(
-        default=None, description="Tokens to supply / deposit.", alias="assetTokenList"
+        default=None,
+        description="Tokens to supply / deposit.",
+        alias="assetTokenList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenAddress": "0x55d398326f99059fF775485246999027B3197955",
+                        "tokenName": "Tether USD",
+                        "tokenSymbol": "USDT",
+                    }
+                ]
+            ]
+        },
     )
     reward_token_list: Optional[List[DefiInvestmentInfoDtoAssetTokenListInner]] = Field(
-        default=None, description="Reward tokens.", alias="rewardTokenList"
+        default=None,
+        description="Reward tokens.",
+        alias="rewardTokenList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenAddress": "0x55d398326f99059fF775485246999027B3197955",
+                        "tokenName": "Tether USD",
+                        "tokenSymbol": "USDT",
+                    }
+                ]
+            ]
+        },
     )
     lp_token_list: Optional[List[DefiInvestmentInfoDtoAssetTokenListInner]] = Field(
         default=None,
         description="LP tokens (for liquidity positions).",
         alias="lpTokenList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenAddress": "0x55d398326f99059fF775485246999027B3197955",
+                        "tokenName": "Tether USD",
+                        "tokenSymbol": "USDT",
+                    }
+                ]
+            ]
+        },
     )
     borrow_token_list: Optional[List[DefiInvestmentInfoDtoAssetTokenListInner]] = Field(
         default=None,
         description="Borrow tokens (for lending borrow positions).",
         alias="borrowTokenList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenAddress": "0x55d398326f99059fF775485246999027B3197955",
+                        "tokenName": "Tether USD",
+                        "tokenSymbol": "USDT",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

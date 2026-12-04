@@ -43,6 +43,7 @@ class BuildSwapTransactionResponseData(BaseModel):
         default=None,
         description="Execution mode for this swap. `SWAP` = sign the `tx` object and broadcast to the chain. `RFQ` = sign `rfq.typedDataToSign` with EIP-712 (`eth_signTypedData_v4`), then submit via `POST /order/submit` and poll `GET /order/{orderId}` for settlement status. Equity / RWA tokens always return `RFQ`.",
         alias="executionMode",
+        json_schema_extra={"examples": ["SWAP"]},
     )
     rfq: Optional[BuildSwapTransactionResponseDataRfq] = None
     additional_properties: Dict[str, Any] = {}

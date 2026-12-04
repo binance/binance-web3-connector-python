@@ -30,12 +30,20 @@ class GetTrackedTradesResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictInt] = Field(
-        default=None, description="Business status code. 0 indicates success."
+        default=None,
+        description="Business status code. 0 indicates success.",
+        json_schema_extra={"examples": [0]},
     )
-    msg: Optional[StrictStr] = None
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     data: Optional[GetTrackedTradesResponseData] = None
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

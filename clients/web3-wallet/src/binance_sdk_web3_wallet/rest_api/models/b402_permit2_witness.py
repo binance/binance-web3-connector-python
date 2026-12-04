@@ -26,9 +26,16 @@ class B402Permit2Witness(BaseModel):
     B402Permit2Witness
     """  # noqa: E501
 
-    to: StrictStr
-    facilitator: Optional[StrictStr] = None
-    valid_after: StrictStr = Field(alias="validAfter")
+    to: StrictStr = Field(
+        json_schema_extra={"examples": ["0x2222222222222222222222222222222222222222"]}
+    )
+    facilitator: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0x3333333333333333333333333333333333333333"]},
+    )
+    valid_after: StrictStr = Field(
+        alias="validAfter", json_schema_extra={"examples": ["0"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["to", "facilitator", "validAfter"]
 

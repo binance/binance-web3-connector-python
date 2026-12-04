@@ -27,15 +27,21 @@ class GetTokenTradesResponseDataTradesInnerChangedTokenInfoInner(BaseModel):
     """  # noqa: E501
 
     amount: Optional[StrictStr] = Field(
-        default=None, description="Token amount traded."
+        default=None,
+        description="Token amount traded.",
+        json_schema_extra={"examples": ["1500000"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["PEPE"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

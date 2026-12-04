@@ -29,29 +29,37 @@ class DefiPreviewFeeAndContractEstimatedNetworkFee(BaseModel):
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Estimated gas fee in the fee-paying native coin (human-readable). On Solana this may be `null` even when fee estimation succeeded — use `valueUsd` as the reliable figure when `amount` is absent.",
+        json_schema_extra={"examples": ["0.000003056787"]},
     )
     token_symbol: Optional[StrictStr] = Field(
         default=None,
         description="Symbol of the fee-paying token (native coin, e.g. BNB).",
         alias="tokenSymbol",
+        json_schema_extra={"examples": ["BNB"]},
     )
     value_usd: Optional[StrictStr] = Field(
-        default=None, description="USD value of the estimated fee.", alias="valueUsd"
+        default=None,
+        description="USD value of the estimated fee.",
+        alias="valueUsd",
+        json_schema_extra={"examples": ["0.002002"]},
     )
     rent_fee_amount: Optional[StrictStr] = Field(
         default=None,
         description="Solana storage / rent fee portion (human-readable). `null` on EVM chains; only populated on Solana when the action creates an account (e.g. a first-time ATA).",
         alias="rentFeeAmount",
+        json_schema_extra={"examples": ["rentFeeAmount"]},
     )
     rent_fee_value_usd: Optional[StrictStr] = Field(
         default=None,
         description="USD value of the Solana rent fee. `null` on EVM chains; Solana-only.",
         alias="rentFeeValueUsd",
+        json_schema_extra={"examples": ["rentFeeValueUsd"]},
     )
     priority_fee_amount: Optional[StrictStr] = Field(
         default=None,
         description="Solana priority fee portion (human-readable). `null` on EVM chains; Solana-only.",
         alias="priorityFeeAmount",
+        json_schema_extra={"examples": ["priorityFeeAmount"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

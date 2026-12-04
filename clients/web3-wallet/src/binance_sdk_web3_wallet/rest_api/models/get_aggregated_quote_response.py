@@ -29,14 +29,77 @@ class GetAggregatedQuoteResponse(BaseModel):
     GetAggregatedQuoteResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     data: Optional[List[GetAggregatedQuoteResponseDataInner]] = Field(
         default=None,
         description="One route per vendor that returned a valid quote, sorted by `toTokenAmount` descending.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "quoteId": "a1b2c3d4e5f64a8b9c0d1e2f3a4b5c6d",
+                        "vendorName": "Lifi",
+                        "binanceChainId": "56",
+                        "fromTokenAmount": "1000000",
+                        "toTokenAmount": "998500000000000000",
+                        "tradeFee": "0.12",
+                        "estimateGasFee": "150000",
+                        "priceImpactPercent": "-0.01",
+                        "router": "0x55d3...--0xbb4C...--0x8AC7...",
+                        "fromToken": {
+                            "tokenContractAddress": "0x55d398326f99059fF775485246999027B3197955",
+                            "tokenSymbol": "USDT",
+                            "tokenUnitPrice": "1.0002",
+                            "decimal": "18",
+                            "isHoneyPot": False,
+                            "taxRate": "0",
+                        },
+                        "toToken": {
+                            "tokenContractAddress": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+                            "tokenSymbol": "BTCB",
+                            "tokenUnitPrice": "67000.5",
+                            "decimal": "18",
+                            "isHoneyPot": False,
+                            "taxRate": "0",
+                        },
+                        "dexRouterList": [
+                            {
+                                "dexProtocol": {
+                                    "dexName": "Uniswap V3",
+                                    "percent": "85.99",
+                                },
+                                "fromToken": {
+                                    "tokenContractAddress": "0x55d398326f99059fF775485246999027B3197955",
+                                    "tokenSymbol": "USDT",
+                                },
+                                "fromTokenIndex": "0",
+                                "toToken": {
+                                    "tokenContractAddress": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+                                    "tokenSymbol": "BTCB",
+                                },
+                                "toTokenIndex": "1",
+                            }
+                        ],
+                        "executionMode": "SWAP",
+                        "approveTarget": "0xc67879F4065d3B9fe1C09EE990B891Aa8E3a4c2f",
+                        "isBest": True,
+                        "feeAmount": "15000",
+                        "feeToken": "0x55d398326f99059fF775485246999027B3197955",
+                        "actualSwapAmount": "985000",
+                    }
+                ]
+            ]
+        },
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

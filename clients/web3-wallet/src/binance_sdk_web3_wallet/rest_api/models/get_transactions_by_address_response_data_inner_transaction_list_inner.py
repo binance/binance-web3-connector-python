@@ -33,59 +33,109 @@ class GetTransactionsByAddressResponseDataInnerTransactionListInner(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     tx_hash: Optional[StrictStr] = Field(
-        default=None, description="On-chain transaction hash.", alias="txHash"
+        default=None,
+        description="On-chain transaction hash.",
+        alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890"
+            ]
+        },
     )
     itype: Optional[StrictStr] = Field(
         default=None,
         description='Transaction layer type. "0"=outer native-token transfer, "1"=internal contract native-token transfer, "2"=token transfer.',
+        json_schema_extra={"examples": ["0"]},
     )
     method_id: Optional[StrictStr] = Field(
         default=None,
         description="Contract method ID (function selector). Null for plain native-token transfers.",
         alias="methodId",
+        json_schema_extra={"examples": ["0xa9059cbb"]},
     )
     nonce: Optional[StrictStr] = Field(
-        default=None, description="Sender's nonce for this transaction."
+        default=None,
+        description="Sender's nonce for this transaction.",
+        json_schema_extra={"examples": ["42"]},
     )
     tx_time: Optional[StrictStr] = Field(
         default=None,
         description="Transaction time (Unix milliseconds, string form).",
         alias="txTime",
+        json_schema_extra={"examples": ["1748601600000"]},
     )
     var_from: Optional[
         List[GetTransactionsByAddressResponseDataInnerTransactionListInnerFromInner]
     ] = Field(
-        default=None, description="Inputs (sender addresses and amounts).", alias="from"
+        default=None,
+        description="Inputs (sender addresses and amounts).",
+        alias="from",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                        "amount": "1500000",
+                    }
+                ]
+            ]
+        },
     )
     to: Optional[
         List[GetTransactionsByAddressResponseDataInnerTransactionListInnerToInner]
-    ] = Field(default=None, description="Outputs (receiver addresses and amounts).")
+    ] = Field(
+        default=None,
+        description="Outputs (receiver addresses and amounts).",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                        "amount": "1500000",
+                    }
+                ]
+            ]
+        },
+    )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address. Null for native-token transfers.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0xdAC17F958D2ee523a2206206994597C13D831ec7"]},
     )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Transaction amount in the token's smallest unit."
+        default=None,
+        description="Transaction amount in the token's smallest unit.",
+        json_schema_extra={"examples": ["1500000"]},
     )
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Symbol of the transferred asset."
+        default=None,
+        description="Symbol of the transferred asset.",
+        json_schema_extra={"examples": ["USDT"]},
     )
     tx_fee: Optional[StrictStr] = Field(
         default=None,
         description="Transaction fee (native-token amount, decimal string).",
         alias="txFee",
+        json_schema_extra={"examples": ["0.000125"]},
     )
     tx_status: Optional[StrictStr] = Field(
-        default=None, description="Transaction status.", alias="txStatus"
+        default=None,
+        description="Transaction status.",
+        alias="txStatus",
+        json_schema_extra={"examples": ["success"]},
     )
     hit_blacklist: Optional[StrictBool] = Field(
         default=None,
         description="Whether the transaction matches a blacklist rule.",
         alias="hitBlacklist",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

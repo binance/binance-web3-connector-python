@@ -33,33 +33,48 @@ class TokenBasicInfo(BaseModel):
         default=None,
         description="Unique identifier of the chain.",
         alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0xdac17f958d2ee523a2206206994597c13d831ec7"]},
     )
     token_name: Optional[StrictStr] = Field(
-        default=None, description="Token full name.", alias="tokenName"
+        default=None,
+        description="Token full name.",
+        alias="tokenName",
+        json_schema_extra={"examples": ["Tether USD"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["USDT"]},
     )
     token_logo_url: Optional[StrictStr] = Field(
         default=None,
         description="Token logo link. Null when no logo is available.",
         alias="tokenLogoUrl",
+        json_schema_extra={
+            "examples": ["https://static.onchainos.com/tokens/usdt.png"]
+        },
     )
-    decimals: Optional[StrictInt] = Field(default=None, description="Token decimals.")
+    decimals: Optional[StrictInt] = Field(
+        default=None, description="Token decimals.", json_schema_extra={"examples": [6]}
+    )
     creator_address: Optional[StrictStr] = Field(
         default=None,
         description="Token creator wallet address.",
         alias="creatorAddress",
+        json_schema_extra={"examples": ["0x21a31ee1afc51d94c2efccaa2092ad1028285549"]},
     )
     create_time: Optional[StrictInt] = Field(
         default=None,
         description="Token creation time, Unix millisecond timestamp.",
         alias="createTime",
+        json_schema_extra={"examples": [1716892020000]},
     )
     tag_list: Optional[TokenTagInformation] = Field(default=None, alias="tagList")
     additional_properties: Dict[str, Any] = {}

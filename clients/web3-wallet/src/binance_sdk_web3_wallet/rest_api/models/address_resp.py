@@ -29,11 +29,16 @@ class AddressResp(BaseModel):
     Address-level aggregation. Groups the protocol-level position summaries of one wallet address.
     """  # noqa: E501
 
-    address: Optional[StrictStr] = Field(default=None, description="Wallet address.")
+    address: Optional[StrictStr] = Field(
+        default=None,
+        description="Wallet address.",
+        json_schema_extra={"examples": ["0x66faa5ded68cc83a71bc172fb03c17a6bcb32f7a"]},
+    )
     address_total_value: Optional[StrictStr] = Field(
         default=None,
         description="Total DeFi position value of this address across all chains (USD). Same raw precision as the position values.",
         alias="addressTotalValue",
+        json_schema_extra={"examples": ["26.70787419"]},
     )
     protocol_list: Optional[List[AddressRespProtocolListInner]] = Field(
         default=None,

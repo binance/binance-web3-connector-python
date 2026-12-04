@@ -27,11 +27,22 @@ class DefiProtocolInfoDtoFaqInner(BaseModel):
     """  # noqa: E501
 
     title: Optional[StrictStr] = Field(
-        default=None, description="FAQ question text (already translated; quote as-is)."
+        default=None,
+        description="FAQ question text (already translated; quote as-is).",
+        json_schema_extra={
+            "examples": [
+                "How are rewards accrued from providing liquidity on Pancakeswap V3?"
+            ]
+        },
     )
     answer: Optional[StrictStr] = Field(
         default=None,
         description="FAQ answer text (already translated; quote as-is). May contain line-break markup `<Br/>` and paragraph-gap markup `<Gap/>` — interpret them as line / paragraph breaks.",
+        json_schema_extra={
+            "examples": [
+                "• Rewards come from trading fees collected on swaps within your liquidity price range.<Br/>• Fees accumulate and increase your liquidity position value.<Br/>• Fees are accrued only when the market is trading within the range set by you."
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["title", "answer"]

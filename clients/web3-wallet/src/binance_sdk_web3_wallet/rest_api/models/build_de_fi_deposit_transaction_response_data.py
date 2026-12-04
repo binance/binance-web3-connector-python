@@ -37,6 +37,23 @@ class BuildDeFiDepositTransactionResponseData(BaseModel):
             default=None,
             description="Ordered unsigned transactions; APPROVE precedes the main action.",
             alias="dataList",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "callDataType": "DEPOSIT",
+                            "from": "0x1234567890123456789012345678901234567890",
+                            "to": "0x87870Bca3F3fF67225794148012b73643B78Ed36",
+                            "value": "0x0",
+                            "data": "0xa9059cbb…",
+                            "gasLimit": "200000",
+                            "gasPrice": "3000000000",
+                            "maxPriorityFeePerGas": "1000000000",
+                            "maxFeePerGas": "3000000000",
+                        }
+                    ]
+                ]
+            },
         )
     )
     preview: Optional[BuildDeFiDepositTransactionResponseDataPreview] = None
@@ -44,6 +61,7 @@ class BuildDeFiDepositTransactionResponseData(BaseModel):
         default=None,
         description='Redeem waiting period as a `[min, max]` day pair of decimal strings. Populated **only** by `/transaction/redeem`; `null` on the other build endpoints or when unavailable. Interpretation: `[]` (empty) = instant, no waiting period; `["7","7"]` = fixed 7 days; `["7","10"]` = 7–10 days. The wait starts after the redeem transaction is confirmed on-chain. Protocols with a waiting period include Lista (`helio`), Aster (`astherus`), and the Solana staking protocols (`sol_staking`, `marinadefinance`, `renzo`, `solayer`, `jito`, `jupiter`, `fragmetric`), which range from 2 to 30 days. Delays are configured in seconds server-side and rounded up to whole days.',
         alias="redeemDelayDays",
+        json_schema_extra={"examples": [["7", "10"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["dataList", "preview", "redeemDelayDays"]

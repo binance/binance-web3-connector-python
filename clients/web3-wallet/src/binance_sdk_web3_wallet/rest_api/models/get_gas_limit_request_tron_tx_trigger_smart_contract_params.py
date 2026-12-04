@@ -27,17 +27,28 @@ class GetGasLimitRequestTronTxTriggerSmartContractParams(BaseModel):
     """  # noqa: E501
 
     contract_address: StrictStr = Field(
-        description="Smart-contract address (base58check).", alias="contractAddress"
+        description="Smart-contract address (base58check).",
+        alias="contractAddress",
+        json_schema_extra={"examples": ["TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"]},
     )
-    data: StrictStr = Field(description="ABI-encoded calldata (hex, no `0x` prefix).")
+    data: StrictStr = Field(
+        description="ABI-encoded calldata (hex, no `0x` prefix).",
+        json_schema_extra={
+            "examples": [
+                "a9059cbb000000000000000000000000d8dA6BF26964aF9D7eEd9e03E53415D37aA960450000000000000000000000000000000000000000000000000000000000f4240"
+            ]
+        },
+    )
     call_value: StrictInt = Field(
         description="Amount of TRX (in sun) to attach as `call_value`.",
         alias="callValue",
+        json_schema_extra={"examples": [0]},
     )
     fee_limit_sun: Optional[StrictInt] = Field(
         default=None,
         description="Optional max fee the caller is willing to pay (in sun). If omitted, server default applies.",
         alias="feeLimitSun",
+        json_schema_extra={"examples": [100000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

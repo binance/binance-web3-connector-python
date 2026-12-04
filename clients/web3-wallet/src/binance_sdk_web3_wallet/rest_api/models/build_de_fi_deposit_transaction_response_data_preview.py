@@ -41,11 +41,26 @@ class BuildDeFiDepositTransactionResponseDataPreview(BaseModel):
     success: Optional[StrictBool] = Field(
         default=None,
         description="Whether the simulated transaction is expected to succeed on-chain.",
+        json_schema_extra={"examples": [True]},
     )
     balance_change: Optional[List[DefiPreviewBalanceChangeInner]] = Field(
         default=None,
         description="Signed token balance deltas from the simulation. Each entry has `tokenType`, `tokenSymbol`, `tokenAddress`, `tokenDecimals`, `amount` (positive = received, negative = spent), `valueUsd`, and an optional `tokenId`.",
         alias="balanceChange",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenType": "TOKEN",
+                        "tokenSymbol": "USDT",
+                        "tokenAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                        "tokenDecimals": "18",
+                        "amount": "-1000",
+                        "valueUsd": "1000.00",
+                    }
+                ]
+            ]
+        },
     )
     fee_and_contract: Optional[DefiPreviewFeeAndContract] = Field(
         default=None, alias="feeAndContract"
@@ -56,11 +71,23 @@ class BuildDeFiDepositTransactionResponseDataPreview(BaseModel):
     warnings: Optional[List[DefiPreviewWarningsInner]] = Field(
         default=None,
         description="Non-blocking risk warnings. Empty array when there are no warnings.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "code": "HEALTH_FACTOR_WARNING",
+                        "level": "WARN",
+                        "message": "Health factor will drop below 1.5 after this transaction.",
+                    }
+                ]
+            ]
+        },
     )
     error_message: Optional[StrictStr] = Field(
         default=None,
         description="Error message when the simulated transaction is expected to fail.",
         alias="errorMessage",
+        json_schema_extra={"examples": ["insufficient balance"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

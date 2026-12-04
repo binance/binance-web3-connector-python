@@ -26,9 +26,17 @@ class B402SettleRequestV2AllOfPaymentPayloadResource(BaseModel):
     B402SettleRequestV2AllOfPaymentPayloadResource
     """  # noqa: E501
 
-    url: StrictStr
-    description: Optional[StrictStr] = None
-    mime_type: Optional[StrictStr] = Field(default=None, alias="mimeType")
+    url: StrictStr = Field(
+        json_schema_extra={"examples": ["https://merchant.example.com/weather"]}
+    )
+    description: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["Premium weather report"]}
+    )
+    mime_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="mimeType",
+        json_schema_extra={"examples": ["application/json"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["url", "description", "mimeType"]
 

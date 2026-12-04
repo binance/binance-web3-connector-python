@@ -30,21 +30,25 @@ class GetLeaderboardResponseDataItemsInnerTokenCountByPnlPercent(BaseModel):
         default=None,
         description="Number of tokens with realized PnL >500%.",
         alias="above500Percent",
+        json_schema_extra={"examples": ["3"]},
     )
     between0_and500_percent: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens with realized PnL in [0%, 500%].",
         alias="between0And500Percent",
+        json_schema_extra={"examples": ["8"]},
     )
     between_neg50_and0_percent: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens with realized PnL in [-50%, 0%].",
         alias="betweenNeg50And0Percent",
+        json_schema_extra={"examples": ["5"]},
     )
     below_neg50_percent: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens with realized PnL < -50%.",
         alias="belowNeg50Percent",
+        json_schema_extra={"examples": ["2"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

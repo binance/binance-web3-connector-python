@@ -32,11 +32,35 @@ class GetAddressRecentPnLResponseData(BaseModel):
     cursor: Optional[StrictStr] = Field(
         default=None,
         description="Pagination cursor for the next page. Empty string when no more data.",
+        json_schema_extra={"examples": [""]},
     )
     pnl_list: Optional[List[GetAddressRecentPnLResponseDataPnlListInner]] = Field(
         default=None,
         description="PnL records sorted by lastActiveTimestamp descending.",
         alias="pnlList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                        "tokenSymbol": "PEPE",
+                        "lastActiveTimestamp": "1769398550000",
+                        "realizedPnlUsd": "1277.837",
+                        "realizedPnlPercent": "77.64",
+                        "tokenBalanceUsd": "333.598",
+                        "tokenBalanceAmount": "18580000",
+                        "tokenPositionDuration": {"holdingTimestamp": "1756873866000"},
+                        "buyTxCount": "5",
+                        "buyTxVolume": "1958.067",
+                        "buyAvgPrice": "0.000105",
+                        "sellTxCount": "3",
+                        "sellTxVolume": "2923.574",
+                        "sellAvgPrice": "0.000195",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cursor", "pnlList"]

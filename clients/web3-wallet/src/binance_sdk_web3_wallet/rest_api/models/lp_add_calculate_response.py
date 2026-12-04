@@ -30,16 +30,19 @@ class LpAddCalculateResponse(BaseModel):
         default=None,
         description="Echo of the input token amount (human-readable).",
         alias="inputTokenAmount",
+        json_schema_extra={"examples": ["10"]},
     )
     paired_token_address: Optional[StrictStr] = Field(
         default=None,
         description="The paired token contract address derived from the investment.",
         alias="pairedTokenAddress",
+        json_schema_extra={"examples": ["0xf1686b0b45114bcec963b139344a54cefae09a58"]},
     )
     paired_token_amount: Optional[StrictStr] = Field(
         default=None,
         description="Calculated paired token amount (human-readable).",
         alias="pairedTokenAmount",
+        json_schema_extra={"examples": ["20"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

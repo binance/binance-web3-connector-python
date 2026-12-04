@@ -30,28 +30,43 @@ class PositionRespTokenListSupplyInner(BaseModel):
         default=None,
         description="Token contract address. The native-asset sentinel `0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee` (40 `e`s) for native coins.",
         alias="tokenAddress",
+        json_schema_extra={"examples": ["0x55d398326f99059fF775485246999027B3197955"]},
     )
     token_name: Optional[StrictStr] = Field(
-        default=None, description="Token name.", alias="tokenName"
+        default=None,
+        description="Token name.",
+        alias="tokenName",
+        json_schema_extra={"examples": ["Tether USDt"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["USDT"]},
     )
     token_amount: Optional[StrictStr] = Field(
         default=None,
         description="Human-readable token amount (NOT the smallest unit).",
         alias="tokenAmount",
+        json_schema_extra={"examples": ["10.514497309269952983"]},
     )
     token_price: Optional[StrictStr] = Field(
-        default=None, description="Current token price in USD.", alias="tokenPrice"
+        default=None,
+        description="Current token price in USD.",
+        alias="tokenPrice",
+        json_schema_extra={"examples": ["0.9996875708132666"]},
     )
     token_value: Optional[StrictStr] = Field(
         default=None,
         description="Token value in USD (amount × price).",
         alias="tokenValue",
+        json_schema_extra={"examples": ["10.51121227"]},
     )
     token_decimals: Optional[StrictStr] = Field(
-        default=None, description="Token decimals (string).", alias="tokenDecimals"
+        default=None,
+        description="Token decimals (string).",
+        alias="tokenDecimals",
+        json_schema_extra={"examples": ["18"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

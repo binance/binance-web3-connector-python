@@ -30,41 +30,53 @@ class GetTokenDevInfoResponseDataDevHoldingInfo(BaseModel):
         default=None,
         description="Developer's current holding percentage for this token. No percent sign included. Empty string means fully sold.",
         alias="devHoldingPercent",
+        json_schema_extra={"examples": ["2.5"]},
     )
     dev_address: Optional[StrictStr] = Field(
         default=None,
         description="Developer (creator) wallet address.",
         alias="devAddress",
+        json_schema_extra={"examples": ["0x382bb369d343125bfb2117af9c149795c6c65c50"]},
     )
     funding_source: Optional[StrictStr] = Field(
         default=None,
         description="Funding source address — the originator of the first inbound native-token transfer. Empty string when no inbound transfer is recorded.",
         alias="fundingSource",
+        json_schema_extra={"examples": ["0x28c6c06298d514db089934071355e5743bf21d60"]},
     )
     funding_source_label: Optional[StrictStr] = Field(
         default=None,
         description="Funding source name (e.g. exchange name). Empty string when unknown.",
         alias="fundingSourceLabel",
+        json_schema_extra={"examples": ["Binance"]},
     )
     funding_source_hash: Optional[StrictStr] = Field(
         default=None,
         description="Transaction hash of the first inbound native-token transfer.",
         alias="fundingSourceHash",
+        json_schema_extra={
+            "examples": [
+                "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+            ]
+        },
     )
     funding_source_time: Optional[StrictStr] = Field(
         default=None,
         description="Timestamp of the first inbound native-token transfer, Unix millisecond timestamp.",
         alias="fundingSourceTime",
+        json_schema_extra={"examples": ["1777117516000"]},
     )
     funding_source_amount: Optional[StrictStr] = Field(
         default=None,
         description="Amount of the first inbound native-token transfer (native token units).",
         alias="fundingSourceAmount",
+        json_schema_extra={"examples": ["1.5"]},
     )
     dev_balance: Optional[StrictStr] = Field(
         default=None,
         description="Developer wallet's native token balance (e.g. SOL). Empty string when unavailable.",
         alias="devBalance",
+        json_schema_extra={"examples": ["10.5"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

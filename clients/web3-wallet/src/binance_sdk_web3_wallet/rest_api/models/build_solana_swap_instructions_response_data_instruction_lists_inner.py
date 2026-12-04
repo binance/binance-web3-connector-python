@@ -33,16 +33,29 @@ class BuildSolanaSwapInstructionsResponseDataInstructionListsInner(BaseModel):
         default=None,
         description="Program that owns the instruction (Base58).",
         alias="programId",
+        json_schema_extra={"examples": ["ComputeBudget111111111111111111111111111111"]},
     )
     data: Optional[StrictStr] = Field(
         default=None,
         description="Instruction data, Base64-encoded. May be an empty string for instructions without data.",
+        json_schema_extra={"examples": ["AgY6BAA="]},
     )
     accounts: Optional[
         List[BuildSolanaSwapInstructionsResponseDataInstructionListsInnerAccountsInner]
     ] = Field(
         default=None,
         description="Accounts referenced by the instruction, in ABI order.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "pubkey": "J5CBzXpcYn6WR2JBah8zU4Yxct985CAFGwXRcFaX2pbS",
+                        "isSigner": False,
+                        "isWritable": True,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["programId", "data", "accounts"]

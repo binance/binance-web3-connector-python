@@ -27,47 +27,67 @@ class InvestmentPageResultListInner(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Binance chain ID.", alias="binanceChainId"
+        default=None,
+        description="Binance chain ID.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     defi_protocol_id: Optional[StrictStr] = Field(
         default=None,
         description="Parent DeFi protocol identifier.",
         alias="defiProtocolId",
+        json_schema_extra={"examples": ["pancakeswap3"]},
     )
     protocol_name: Optional[StrictStr] = Field(
-        default=None, description="Protocol display name.", alias="protocolName"
+        default=None,
+        description="Protocol display name.",
+        alias="protocolName",
+        json_schema_extra={"examples": ["PancakeSwap V3"]},
     )
     investment_id: Optional[StrictStr] = Field(
         default=None,
         description="Investment product identifier (64-char hex, no `0x` prefix). Same format as the `investmentIds` returned by `POST /api/v1/defi/data/position/list` and accepted by the transaction build endpoints.",
         alias="investmentId",
+        json_schema_extra={
+            "examples": [
+                "fc546857d03bf5f7ca15d01c564c8430599f6fd8ec3c2dda0119b8a7e7e793e8"
+            ]
+        },
     )
     investment_name: Optional[StrictStr] = Field(
-        default=None, description="Investment display name.", alias="investmentName"
+        default=None,
+        description="Investment display name.",
+        alias="investmentName",
+        json_schema_extra={"examples": ["USDT-MarsCoin"]},
     )
     invest_type: Optional[StrictStr] = Field(
         default=None,
         description="Investment type of this product — a single string here (each product has exactly one). Note: the protocol-level investType (in protocol list/detail) is an array. Known values: Earn, LiquidityPool.",
         alias="investType",
+        json_schema_extra={"examples": ["LiquidityPool"]},
     )
     apy_type: Optional[StrictStr] = Field(
         default=None,
         description="Rate yield type. Known values: APY, APR.",
         alias="apyType",
+        json_schema_extra={"examples": ["APR"]},
     )
     apy_bps: Optional[StrictInt] = Field(
         default=None,
         description="Annual percentage yield in basis points (1 bps = 0.01%). Integer value — use this for sorting / comparing / filtering, never the raw decimal.",
         alias="apyBps",
+        json_schema_extra={"examples": [156265]},
     )
     apy_display: Optional[StrictStr] = Field(
         default=None,
         description='Pre-formatted, human-readable APY string for display (e.g. "1,562.65%"). Quote as-is; do not re-compute or transform.',
         alias="apyDisplay",
+        json_schema_extra={"examples": ["1,562.65%"]},
     )
     tvl: Optional[StrictStr] = Field(
         default=None,
         description="Total value locked in this investment (USD). String, raw precision from the data source.",
+        json_schema_extra={"examples": ["352489.87"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -27,17 +27,27 @@ class GetTransactionDetailByHashResponseDataInnerToDetailsInner(BaseModel):
     """  # noqa: E501
 
     address: Optional[StrictStr] = Field(
-        default=None, description="Receiver / output address."
+        default=None,
+        description="Receiver / output address.",
+        json_schema_extra={"examples": ["0x1111111254EEB25477B68fb85Ed929f73A960582"]},
     )
     vout_index: Optional[StrictStr] = Field(
-        default=None, description="Output index (UTXO chains).", alias="voutIndex"
+        default=None,
+        description="Output index (UTXO chains).",
+        alias="voutIndex",
+        json_schema_extra={"examples": ["0"]},
     )
     is_contract: Optional[StrictBool] = Field(
         default=None,
         description="Whether the receiver address is a contract.",
         alias="isContract",
+        json_schema_extra={"examples": [True]},
     )
-    amount: Optional[StrictStr] = Field(default=None, description="Output amount.")
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Output amount.",
+        json_schema_extra={"examples": ["1500000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["address", "voutIndex", "isContract", "amount"]
 

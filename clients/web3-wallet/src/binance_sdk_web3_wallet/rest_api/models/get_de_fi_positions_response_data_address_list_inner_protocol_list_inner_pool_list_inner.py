@@ -38,20 +38,95 @@ class GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInner
         default=None,
         description="Pool identifier (`0x` + 64-char hex).",
         alias="bnPoolId",
+        json_schema_extra={
+            "examples": [
+                "0xd4e9b3f0fbb5129bf893f01df339935185b5ad22492fac093f391753389a8656"
+            ]
+        },
     )
     pool_ca: Optional[StrictStr] = Field(
-        default=None, description="Pool contract address.", alias="poolCa"
+        default=None,
+        description="Pool contract address.",
+        alias="poolCa",
+        json_schema_extra={"examples": ["0x3662d86220BE5BEA975BE9Fd8aB3d6b5D4FB4163"]},
     )
     pool_type: Optional[StrictStr] = Field(
         default=None,
         description="Pool type. Complete value set: `Lending` (supply/borrow market), `Staked` (native staking), `Yield` (yield vault / receipt token), `Deposit` (fixed deposit), `Rewards` (reward claims, e.g. PancakeSwap Infinity), `Liquidity Pool` (AMM / concentrated liquidity), `Farming` (MasterChef farming), `Locked` (locked staking with unlock time), `Vesting` (vesting schedule). Treat unknown values as generic display.",
         alias="poolType",
+        json_schema_extra={"examples": ["Liquidity Pool"]},
     )
     position_collection_list: Optional[
         List[
             GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInnerPositionCollectionListInner
         ]
-    ] = Field(default=None, alias="positionCollectionList")
+    ] = Field(
+        default=None,
+        alias="positionCollectionList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "positionCollectionId": "85dab74a61426fa11f02a234d5e4462c7cc62249875c212f2dbfa09a927b8097",
+                        "positionCollectionDetail": {
+                            "collectionIndex": "0x00000000000000000000000055d398326f99059ff775485246999027b3197955",
+                            "collectionDisplayName": "collectionDisplayName",
+                            "healthFactor": "1.85",
+                        },
+                        "positionCollectionTotalValue": "10.51121227",
+                        "positionList": [
+                            {
+                                "positionId": "dbc71cba52420db0021821a240a3901df566fbcda97b663402ec7d52308f0e29",
+                                "underlyingAssetName": "USDT-USDC",
+                                "underlyingAssetId": "e73d51bced063d9e7bd5d799e51752ffb7bc6fbfa579ce41164d0dbd9cc13a4b",
+                                "assetType": "locked",
+                                "investmentIds": [
+                                    "b3e50a2dd4aab008d3410dae2a383fe5216346fb613bb1bef9b1822fe47c742a"
+                                ],
+                                "positionDetail": {
+                                    "positionIndex": "6993078",
+                                    "nftId": "#6993078",
+                                    "unlockTime": "1787744768",
+                                    "unlockTimeReached": False,
+                                    "tickLower": "-60",
+                                    "tickUpper": "40",
+                                    "active": True,
+                                    "proofs": {
+                                        "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82": [
+                                            "0xb0477ce01ce3dcfc137ab44d91af37f5ed3f468421d2d2e44941dd5a8bf44aa4"
+                                        ]
+                                    },
+                                    "stakeState": "active",
+                                    "claimTypes": ["LP_FEE", "REWARD_INVESTMENT"],
+                                    "redemptionId": "redem-abc123",
+                                    "userStakeAccount": "5vUt9pxBK9KaaHm19okrwSuP2vUU71Nm7ScsBiSqsW1s",
+                                },
+                                "positionValue": "10.51121227",
+                                "tokenList": {
+                                    "supply": [
+                                        {
+                                            "tokenAddress": "0x55d398326f99059fF775485246999027B3197955",
+                                            "tokenSymbol": "USDT",
+                                            "tokenAmount": "1000.5",
+                                            "tokenValue": "1000.6",
+                                        }
+                                    ],
+                                    "reward": [
+                                        {
+                                            "tokenAddress": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+                                            "tokenSymbol": "Cake",
+                                            "tokenAmount": "12.3",
+                                            "tokenValue": "45.6",
+                                        }
+                                    ],
+                                },
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
+    )
     pool_detail: Optional[
         GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInnerPoolDetail
     ] = Field(default=None, alias="poolDetail")

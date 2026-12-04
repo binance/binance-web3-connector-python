@@ -29,22 +29,54 @@ class RealTimeTradesStreamResponse(BaseModel):
     Trade history event payload.
     """  # noqa: E501
 
-    tx: Optional[StrictStr] = Field(default=None, description="Transaction hash.")
+    tx: Optional[StrictStr] = Field(
+        default=None,
+        description="Transaction hash.",
+        json_schema_extra={
+            "examples": ["3N8gti1ymmjWZnYStNZU5Q8c9yWjGDRVaHAB19uws5qZ"]
+        },
+    )
     ua: Optional[StrictStr] = Field(
         default=None,
         description="Transaction initiator wallet address (the wallet that initiated the swap).",
+        json_schema_extra={
+            "examples": ["5hqZDJQidTDmjCrLLYi1NiwNUuCZYFc4vo9bPPMr3w85"]
+        },
     )
     tp: Optional[StrictStr] = Field(
         default=None,
         description="Trade direction relative to the queried (base) token: buy or sell.",
+        json_schema_extra={"examples": ["sell"]},
     )
-    vol: Optional[StrictStr] = Field(default=None, description="Trade amount in USD.")
+    vol: Optional[StrictStr] = Field(
+        default=None,
+        description="Trade amount in USD.",
+        json_schema_extra={"examples": ["93.35"]},
+    )
     t: Optional[StrictInt] = Field(
-        default=None, description="Trade timestamp in milliseconds."
+        default=None,
+        description="Trade timestamp in milliseconds.",
+        json_schema_extra={"examples": [1757489097000]},
     )
     tokens: Optional[List[RealTimeTradesStreamResponseTokensInner]] = Field(
         default=None,
         description="Token pair info. Fixed 2 elements — first is the base token, second is the quote token.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "a": "4008134.67642",
+                        "s": "PEPE",
+                        "ca": "AL2wwYzJFDjxWuWFEyMbAMamBmMcpycoWpPwTS28pump",
+                    },
+                    {
+                        "a": "0.424730224",
+                        "s": "SOL",
+                        "ca": "So11111111111111111111111111111111111111112",
+                    },
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tx", "ua", "tp", "vol", "t", "tokens"]

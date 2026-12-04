@@ -30,17 +30,42 @@ class GetRwaTokenPriceResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictInt] = Field(
-        default=None, description="Business status code. 0 indicates success."
+        default=None,
+        description="Business status code. 0 indicates success.",
+        json_schema_extra={"examples": [0]},
     )
-    msg: Optional[StrictStr] = Field(default=None, description="Status message.")
+    msg: Optional[StrictStr] = Field(
+        default=None,
+        description="Status message.",
+        json_schema_extra={"examples": ["success"]},
+    )
     data: Optional[List[GetRwaTokenPriceResponseDataInner]] = Field(
-        default=None, description="List of token price data."
+        default=None,
+        description="List of token price data.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "56",
+                        "tokenContractAddress": "0x8755c5c39b1aa9053a83ac731242a2cf4d04b0fe",
+                        "platformId": "ondo",
+                        "tokenPrice": "61.746364",
+                        "referencePrice": "61.746364",
+                        "tokenPriceUpdatedAt": 1748000000000,
+                    }
+                ]
+            ]
+        },
     )
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Server response time, Unix millisecond timestamp."
+        default=None,
+        description="Server response time, Unix millisecond timestamp.",
+        json_schema_extra={"examples": [1748601600000]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Whether the request was successful."
+        default=None,
+        description="Whether the request was successful.",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]

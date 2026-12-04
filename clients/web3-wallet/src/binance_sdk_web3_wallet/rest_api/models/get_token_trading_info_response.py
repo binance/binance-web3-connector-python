@@ -29,13 +29,90 @@ class GetTokenTradingInfoResponse(BaseModel):
     GetTokenTradingInfoResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[List[GetTokenTradingInfoResponseDataInner]] = Field(
-        default=None, description="Price info entry per requested token."
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    data: Optional[List[GetTokenTradingInfoResponseDataInner]] = Field(
+        default=None,
+        description="Price info entry per requested token.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "tokenContractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                        "price": "1.0002",
+                        "time": 1748601600000,
+                        "marketCap": "83500000.00",
+                        "priceChange5M": "0.12",
+                        "priceChange1H": "1.05",
+                        "priceChange4H": "2.30",
+                        "priceChange24H": "-0.85",
+                        "volume5M": "12500.50",
+                        "volume1H": "120000.30",
+                        "volume4H": "550000.20",
+                        "volume24H": "1250000.50",
+                        "buyVolume5M": "6800.00",
+                        "buyVolume1H": "65000.00",
+                        "buyVolume4H": "300000.00",
+                        "buyVolume24H": "680000.30",
+                        "sellVolume5M": "5700.00",
+                        "sellVolume1H": "55000.00",
+                        "sellVolume4H": "250000.00",
+                        "sellVolume24H": "570000.20",
+                        "txs5M": 60,
+                        "txs1H": 720,
+                        "txs4H": 2880,
+                        "txs24H": 1523,
+                        "buyTxs5M": 33,
+                        "buyTxs1H": 380,
+                        "buyTxs4H": 1500,
+                        "buyTxs24H": 812,
+                        "sellTxs5M": 27,
+                        "sellTxs1H": 340,
+                        "sellTxs4H": 1380,
+                        "sellTxs24H": 711,
+                        "maxPrice": "1.0023",
+                        "minPrice": "0.9987",
+                        "circSupply": "83000000000",
+                        "liquidity": "1250000.50",
+                        "holders": 45832,
+                        "bnVolume5M": "0",
+                        "bnVolume1H": "0",
+                        "bnVolume4H": "0",
+                        "bnVolume24H": "35000.80",
+                        "bnBuyVolume5M": "0",
+                        "bnBuyVolume1H": "0",
+                        "bnBuyVolume4H": "0",
+                        "bnBuyVolume24H": "20000.50",
+                        "bnSellVolume5M": "0",
+                        "bnSellVolume1H": "0",
+                        "bnSellVolume4H": "0",
+                        "bnSellVolume24H": "15000.30",
+                        "bnTxs5M": 0,
+                        "bnTxs1H": 0,
+                        "bnTxs4H": 0,
+                        "bnTxs24H": 156,
+                        "bnBuyTxs5M": 0,
+                        "bnBuyTxs1H": 0,
+                        "bnBuyTxs4H": 0,
+                        "bnBuyTxs24H": 89,
+                        "bnSellTxs5M": 0,
+                        "bnSellTxs1H": 0,
+                        "bnSellTxs4H": 0,
+                        "bnSellTxs24H": 67,
+                    }
+                ]
+            ]
+        },
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

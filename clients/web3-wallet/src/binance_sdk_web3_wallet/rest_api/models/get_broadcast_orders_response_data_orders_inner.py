@@ -27,28 +27,43 @@ class GetBroadcastOrdersResponseDataOrdersInner(BaseModel):
     """  # noqa: E501
 
     order_id: Optional[StrictStr] = Field(
-        default=None, description="Internal order identifier.", alias="orderId"
+        default=None,
+        description="Internal order identifier.",
+        alias="orderId",
+        json_schema_extra={"examples": ["1812345678901234567"]},
     )
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     address: Optional[StrictStr] = Field(
-        default=None, description="Sender wallet address."
+        default=None,
+        description="Sender wallet address.",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
     )
     tx_hash: Optional[StrictStr] = Field(
         default=None,
         description="On-chain transaction hash. Null while the order is pending.",
         alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890"
+            ]
+        },
     )
     tx_status: Optional[StrictStr] = Field(
         default=None,
         description='Transaction status (server-defined string, e.g. "pending", "success", "fail").',
         alias="txStatus",
+        json_schema_extra={"examples": ["success"]},
     )
     fail_reason: Optional[StrictStr] = Field(
         default=None,
         description="Failure reason. Populated when the transaction failed; null otherwise.",
         alias="failReason",
+        json_schema_extra={"examples": ["execution reverted: insufficient liquidity"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

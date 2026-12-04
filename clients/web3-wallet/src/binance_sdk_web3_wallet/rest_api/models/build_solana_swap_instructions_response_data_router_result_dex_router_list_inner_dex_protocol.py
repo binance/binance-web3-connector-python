@@ -28,8 +28,12 @@ class BuildSolanaSwapInstructionsResponseDataRouterResultDexRouterListInnerDexPr
     BuildSolanaSwapInstructionsResponseDataRouterResultDexRouterListInnerDexProtocol
     """  # noqa: E501
 
-    dex_name: Optional[StrictStr] = Field(default=None, alias="dexName")
-    percent: Optional[StrictStr] = None
+    dex_name: Optional[StrictStr] = Field(
+        default=None, alias="dexName", json_schema_extra={"examples": ["Raydium"]}
+    )
+    percent: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["100"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["dexName", "percent"]
 

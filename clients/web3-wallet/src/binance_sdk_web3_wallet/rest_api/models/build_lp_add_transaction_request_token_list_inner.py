@@ -29,9 +29,11 @@ class BuildLpAddTransactionRequestTokenListInner(BaseModel):
     token_address: StrictStr = Field(
         description="Token contract address; the native-asset sentinel for the native coin.",
         alias="tokenAddress",
+        json_schema_extra={"examples": ["0x55d398326f99059fF775485246999027B3197955"]},
     )
     amount: StrictStr = Field(
-        description='Human-readable amount as a decimal string, e.g. "1.5", "100".'
+        description='Human-readable amount as a decimal string, e.g. "1.5", "100".',
+        json_schema_extra={"examples": ["100"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tokenAddress", "amount"]

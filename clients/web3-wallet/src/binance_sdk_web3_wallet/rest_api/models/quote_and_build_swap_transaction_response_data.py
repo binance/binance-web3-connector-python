@@ -43,6 +43,7 @@ class QuoteAndBuildSwapTransactionResponseData(BaseModel):
         default=None,
         description="Always `SWAP` for this endpoint — returns executable calldata / swapTransaction to sign and broadcast on-chain (no `RFQ` mode).",
         alias="executionMode",
+        json_schema_extra={"examples": ["SWAP"]},
     )
     rfq: Optional[QuoteAndBuildSwapTransactionResponseDataRfq] = None
     additional_properties: Dict[str, Any] = {}

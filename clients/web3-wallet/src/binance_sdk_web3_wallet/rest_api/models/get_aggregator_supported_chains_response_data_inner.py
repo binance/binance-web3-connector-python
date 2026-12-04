@@ -30,13 +30,24 @@ class GetAggregatorSupportedChainsResponseDataInner(BaseModel):
         default=None,
         description='Unique chain identifier (follows EIP-155 chainId for EVM chains; e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
-    name: Optional[StrictStr] = Field(default=None, description="Full chain name.")
+    name: Optional[StrictStr] = Field(
+        default=None,
+        description="Full chain name.",
+        json_schema_extra={"examples": ["BNB Smart Chain"]},
+    )
     short_name: Optional[StrictStr] = Field(
-        default=None, description="Short chain name.", alias="shortName"
+        default=None,
+        description="Short chain name.",
+        alias="shortName",
+        json_schema_extra={"examples": ["BSC"]},
     )
     logo_url: Optional[StrictStr] = Field(
-        default=None, description="Chain logo image URL.", alias="logoUrl"
+        default=None,
+        description="Chain logo image URL.",
+        alias="logoUrl",
+        json_schema_extra={"examples": ["https://static.onchainos.com/chains/bsc.png"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

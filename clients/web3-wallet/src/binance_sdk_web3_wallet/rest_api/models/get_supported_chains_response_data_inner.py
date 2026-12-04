@@ -27,27 +27,49 @@ class GetSupportedChainsResponseDataInner(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Unique chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Unique chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
-    name: Optional[StrictStr] = Field(default=None, description="Full chain name.")
+    name: Optional[StrictStr] = Field(
+        default=None,
+        description="Full chain name.",
+        json_schema_extra={"examples": ["Ethereum"]},
+    )
     short_name: Optional[StrictStr] = Field(
-        default=None, description="Short chain name.", alias="shortName"
+        default=None,
+        description="Short chain name.",
+        alias="shortName",
+        json_schema_extra={"examples": ["ETH"]},
     )
     logo_url: Optional[StrictStr] = Field(
-        default=None, description="Chain logo image URL.", alias="logoUrl"
+        default=None,
+        description="Chain logo image URL.",
+        alias="logoUrl",
+        json_schema_extra={
+            "examples": [
+                "https://onchainos.bnbstatic.com/image/admin_mgs_image_upload/20250228/b549e557-76ca-4873-88ef-3a107cf2c9fe.png"
+            ]
+        },
     )
     case_sensitive: Optional[StrictBool] = Field(
         default=None,
         description="Whether addresses on this chain are case-sensitive.",
         alias="caseSensitive",
+        json_schema_extra={"examples": [False]},
     )
     native_token_symbol: Optional[StrictStr] = Field(
         default=None,
         description="Symbol of the chain's native asset.",
         alias="nativeTokenSymbol",
+        json_schema_extra={"examples": ["ETH"]},
     )
     native_token_decimals: Optional[StrictInt] = Field(
-        default=None, description="Native token decimals.", alias="nativeTokenDecimals"
+        default=None,
+        description="Native token decimals.",
+        alias="nativeTokenDecimals",
+        json_schema_extra={"examples": [18]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

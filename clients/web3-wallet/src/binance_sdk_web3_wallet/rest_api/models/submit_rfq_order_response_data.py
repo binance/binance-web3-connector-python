@@ -30,15 +30,18 @@ class SubmitRfqOrderResponseData(BaseModel):
         default=None,
         description="Platform-generated order ID. Use this to poll `GET /order/{orderId}` for the final settlement status.",
         alias="orderId",
+        json_schema_extra={"examples": ["oc-o-abc123def456"]},
     )
     status: Optional[StrictStr] = Field(
         default=None,
         description="Initial order status after submission. Typical value: `PENDING_VENDOR` (forwarded to vendor, awaiting settlement).",
+        json_schema_extra={"examples": ["PENDING_VENDOR"]},
     )
     created_at: Optional[StrictInt] = Field(
         default=None,
         description="Order creation timestamp (Unix epoch milliseconds).",
         alias="createdAt",
+        json_schema_extra={"examples": [1748601600000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId", "status", "createdAt"]

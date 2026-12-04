@@ -30,21 +30,36 @@ class GetAggregatedQuoteResponseDataInnerToToken(BaseModel):
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token ticker.", alias="tokenSymbol"
+        default=None,
+        description="Token ticker.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["BTCB"]},
     )
     token_unit_price: Optional[StrictStr] = Field(
         default=None,
         description="Token USD price (decimal string).",
         alias="tokenUnitPrice",
+        json_schema_extra={"examples": ["67000.5"]},
     )
-    decimal: Optional[StrictStr] = Field(default=None, description="Token decimals.")
+    decimal: Optional[StrictStr] = Field(
+        default=None,
+        description="Token decimals.",
+        json_schema_extra={"examples": ["18"]},
+    )
     is_honey_pot: Optional[StrictBool] = Field(
-        default=None, description="Whether the token is a honeypot.", alias="isHoneyPot"
+        default=None,
+        description="Whether the token is a honeypot.",
+        alias="isHoneyPot",
+        json_schema_extra={"examples": [False]},
     )
     tax_rate: Optional[StrictStr] = Field(
-        default=None, description="Token tax rate.", alias="taxRate"
+        default=None,
+        description="Token tax rate.",
+        alias="taxRate",
+        json_schema_extra={"examples": ["0"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

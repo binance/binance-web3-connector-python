@@ -26,10 +26,23 @@ class SimulateTransactionsRequestEvmTx(BaseModel):
     EVM transaction payload. Required when `binanceChainId` belongs to an EVM chain.
     """  # noqa: E501
 
-    var_from: StrictStr = Field(description="Sender address.", alias="from")
-    to: StrictStr = Field(description="Destination address (contract or EOA).")
-    value: StrictStr = Field(description="Native token amount in wei (integer string).")
-    data: StrictStr = Field(description="ABI-encoded calldata (hex). Optional.")
+    var_from: StrictStr = Field(
+        description="Sender address.",
+        alias="from",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
+    )
+    to: StrictStr = Field(
+        description="Destination address (contract or EOA).",
+        json_schema_extra={"examples": ["0xdAC17F958D2ee523a2206206994597C13D831ec7"]},
+    )
+    value: StrictStr = Field(
+        description="Native token amount in wei (integer string).",
+        json_schema_extra={"examples": ["0"]},
+    )
+    data: StrictStr = Field(
+        description="ABI-encoded calldata (hex). Optional.",
+        json_schema_extra={"examples": ["0xa9059cbb..."]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["from", "to", "value", "data"]
 

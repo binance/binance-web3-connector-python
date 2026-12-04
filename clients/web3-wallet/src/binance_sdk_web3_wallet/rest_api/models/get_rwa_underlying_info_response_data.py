@@ -36,34 +36,43 @@ class GetRwaUnderlyingInfoResponseData(BaseModel):
         default=None,
         description='Unique chain identifier (e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x8755c5c39b1aa9053a83ac731242a2cf4d04b0fe"]},
     )
     platform_id: Optional[StrictStr] = Field(
-        default=None, description="Unique platform identifier.", alias="platformId"
+        default=None,
+        description="Unique platform identifier.",
+        alias="platformId",
+        json_schema_extra={"examples": ["ondo"]},
     )
     underlying_ticker: Optional[StrictStr] = Field(
         default=None,
         description="Underlying asset ticker symbol.",
         alias="underlyingTicker",
+        json_schema_extra={"examples": ["SEDG"]},
     )
     underlying_full_name: Optional[StrictStr] = Field(
         default=None,
         description="Underlying asset full name.",
         alias="underlyingFullName",
+        json_schema_extra={"examples": ["SolarEdge Technologies, Inc."]},
     )
     asset_type: Optional[StrictInt] = Field(
         default=None,
         description="Asset type. 1=Stock, 2=Pre-IPO, 3=ETF.",
         alias="assetType",
+        json_schema_extra={"examples": [1]},
     )
     token_to_share_ratio: Optional[StrictStr] = Field(
         default=None,
         description='Token-to-share exchange ratio. E.g. "1.003701" means 1 token ≈ 1.003701 underlying shares.',
         alias="tokenToShareRatio",
+        json_schema_extra={"examples": ["1.003701"]},
     )
     protections: Optional[
         Dict[str, GetRwaUnderlyingInfoResponseDataProtectionsValue]

@@ -33,71 +33,96 @@ class GetTransactionStatusResponseData(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     tx_hash: Optional[StrictStr] = Field(
-        default=None, description="Transaction hash.", alias="txHash"
+        default=None,
+        description="Transaction hash.",
+        alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890"
+            ]
+        },
     )
     height: Optional[StrictStr] = Field(
         default=None,
         description="Block height the transaction was included in (decimal string).",
+        json_schema_extra={"examples": ["39812345"]},
     )
     tx_time: Optional[StrictStr] = Field(
         default=None,
         description="Transaction timestamp (Unix epoch milliseconds, string form).",
         alias="txTime",
+        json_schema_extra={"examples": ["1748601600000"]},
     )
     status: Optional[StrictStr] = Field(
         default=None,
         description='Transaction status. Typical values "success" or "failed".',
+        json_schema_extra={"examples": ["success"]},
     )
     from_address: Optional[StrictStr] = Field(
-        default=None, description="Sender address.", alias="fromAddress"
+        default=None,
+        description="Sender address.",
+        alias="fromAddress",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
     )
     to_address: Optional[StrictStr] = Field(
         default=None,
         description="Recipient address (typically the DEX router).",
         alias="toAddress",
+        json_schema_extra={"examples": ["0x1111111254EEB25477B68fb85Ed929f73A960582"]},
     )
     error_msg: Optional[StrictStr] = Field(
         default=None,
         description="Error message when `status=failed`; null otherwise.",
         alias="errorMsg",
+        json_schema_extra={"examples": ["execution reverted: insufficient liquidity"]},
     )
     gas_limit: Optional[StrictStr] = Field(
         default=None,
         description="Gas limit (decimal string). Null on Solana.",
         alias="gasLimit",
+        json_schema_extra={"examples": ["200000"]},
     )
     gas_used: Optional[StrictStr] = Field(
         default=None,
         description="Gas actually consumed (decimal string, wei). Null on Solana.",
         alias="gasUsed",
+        json_schema_extra={"examples": ["150000"]},
     )
     gas_price: Optional[StrictStr] = Field(
         default=None,
         description="Gas price (decimal string, wei). Null on Solana.",
         alias="gasPrice",
+        json_schema_extra={"examples": ["5000000000"]},
     )
     tx_fee: Optional[StrictStr] = Field(
         default=None,
         description="Transaction fee in the chain's native unit. Null on Solana.",
         alias="txFee",
+        json_schema_extra={"examples": ["750000000000000"]},
     )
     priority_fee: Optional[StrictStr] = Field(
         default=None,
         description="EIP-1559 priority fee (wei) on EVM, prioritization fee (lamports) on Solana, null on legacy EVM transactions.",
         alias="priorityFee",
+        json_schema_extra={"examples": ["1000000000"]},
     )
     tx_type: Optional[StrictStr] = Field(
         default=None,
         description='Transaction action; currently fixed to "Swap" when an aggregator event is present. Null otherwise.',
         alias="txType",
+        json_schema_extra={"examples": ["Swap"]},
     )
     dex_router: Optional[StrictStr] = Field(
         default=None,
         description="DEX router contract address (mirrors `toAddress`). Null when no aggregator event is present.",
         alias="dexRouter",
+        json_schema_extra={"examples": ["0x1111111254EEB25477B68fb85Ed929f73A960582"]},
     )
     from_token_details: Optional[
         List[GetTransactionStatusResponseDataFromTokenDetailsInner]
@@ -105,6 +130,17 @@ class GetTransactionStatusResponseData(BaseModel):
         default=None,
         description="Sell-token details. Populated when an aggregator event is present; null otherwise.",
         alias="fromTokenDetails",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "USDT",
+                        "amount": "1500000",
+                        "tokenAddress": "0x55d398326f99059fF775485246999027B3197955",
+                    }
+                ]
+            ]
+        },
     )
     to_token_details: Optional[
         List[GetTransactionStatusResponseDataToTokenDetailsInner]
@@ -112,6 +148,17 @@ class GetTransactionStatusResponseData(BaseModel):
         default=None,
         description="Buy-token details. Populated when an aggregator event is present; null otherwise.",
         alias="toTokenDetails",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCB",
+                        "amount": "22500000000000",
+                        "tokenAddress": "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

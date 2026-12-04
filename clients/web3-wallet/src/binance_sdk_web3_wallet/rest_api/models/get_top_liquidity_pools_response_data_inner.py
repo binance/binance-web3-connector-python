@@ -30,25 +30,35 @@ class GetTopLiquidityPoolsResponseDataInner(BaseModel):
     """  # noqa: E501
 
     pool: Optional[StrictStr] = Field(
-        default=None, description='Pool name, e.g. "PEPE/WETH".'
+        default=None,
+        description='Pool name, e.g. "PEPE/WETH".',
+        json_schema_extra={"examples": ["PEPE/WETH"]},
     )
     protocol_name: Optional[StrictStr] = Field(
         default=None,
         description="DEX protocol name. Null when unknown.",
         alias="protocolName",
+        json_schema_extra={"examples": ["Uniswap V3"]},
     )
     protocol_logo_url: Optional[StrictStr] = Field(
         default=None,
         description="Protocol logo link. Null when no logo.",
         alias="protocolLogoUrl",
+        json_schema_extra={
+            "examples": ["https://static.onchainos.com/protocols/uniswap.png"]
+        },
     )
     liquidity_usd: Optional[StrictStr] = Field(
         default=None,
         description="Pool liquidity, denominated in USD.",
         alias="liquidityUsd",
+        json_schema_extra={"examples": ["680000.00"]},
     )
     pool_address: Optional[StrictStr] = Field(
-        default=None, description="Pool contract address.", alias="poolAddress"
+        default=None,
+        description="Pool contract address.",
+        alias="poolAddress",
+        json_schema_extra={"examples": ["0x11950d141ecb863f01007add7d1a342041227b58"]},
     )
     liquidity_amount: Optional[
         List[GetTopLiquidityPoolsResponseDataInnerLiquidityAmountInner]
@@ -56,6 +66,19 @@ class GetTopLiquidityPoolsResponseDataInner(BaseModel):
         default=None,
         description="Detailed information for each token in the pool.",
         alias="liquidityAmount",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenAmount": "1500000000",
+                        "tokenSymbol": "PEPE",
+                        "tokenName": "Pepe",
+                        "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                        "tokenLogoUrl": "https://static.onchainos.com/tokens/pepe.png",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

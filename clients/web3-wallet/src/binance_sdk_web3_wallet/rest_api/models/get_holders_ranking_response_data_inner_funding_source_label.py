@@ -27,10 +27,16 @@ class GetHoldersRankingResponseDataInnerFundingSourceLabel(BaseModel):
     """  # noqa: E501
 
     tag_name: Optional[StrictStr] = Field(
-        default=None, description="Tag category name.", alias="tagName"
+        default=None,
+        description="Tag category name.",
+        alias="tagName",
+        json_schema_extra={"examples": ["cex"]},
     )
     tag_value: Optional[StrictStr] = Field(
-        default=None, description="Tag value.", alias="tagValue"
+        default=None,
+        description="Tag value.",
+        alias="tagValue",
+        json_schema_extra={"examples": ["Binance"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tagName", "tagValue"]

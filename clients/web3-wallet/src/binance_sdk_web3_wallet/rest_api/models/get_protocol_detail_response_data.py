@@ -42,64 +42,122 @@ class GetProtocolDetailResponseData(BaseModel):
     """  # noqa: E501
 
     defi_protocol_id: Optional[StrictStr] = Field(
-        default=None, description="DeFi protocol identifier.", alias="defiProtocolId"
+        default=None,
+        description="DeFi protocol identifier.",
+        alias="defiProtocolId",
+        json_schema_extra={"examples": ["pancakeswap3"]},
     )
     protocol_name: Optional[StrictStr] = Field(
-        default=None, description="Protocol display name.", alias="protocolName"
+        default=None,
+        description="Protocol display name.",
+        alias="protocolName",
+        json_schema_extra={"examples": ["PancakeSwap"]},
     )
     protocol_logo: Optional[StrictStr] = Field(
         default=None,
         description="Protocol logo image URL (full URL under `https://bin.bnbstatic.com`).",
         alias="protocolLogo",
+        json_schema_extra={
+            "examples": [
+                "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20250527/06ab0ee1-8382-4416-9395-15446112b09b.png"
+            ]
+        },
     )
     description: Optional[StrictStr] = Field(
         default=None,
         description="Protocol description (already translated; quote as-is).",
+        json_schema_extra={
+            "examples": [
+                "PancakeSwap is a decentralized exchange (DEX) built on BNB Chain that utilizes an automated market making (AMM) system."
+            ]
+        },
     )
     website_url: Optional[StrictStr] = Field(
-        default=None, description="Official website URL.", alias="websiteUrl"
+        default=None,
+        description="Official website URL.",
+        alias="websiteUrl",
+        json_schema_extra={"examples": ["https://pancakeswap.finance/"]},
     )
     invest_type: Optional[List[StrictStr]] = Field(
         default=None,
         description="Investment types supported by this protocol — an array here (a protocol may support several). Note: the investment-level investType (in investment list/detail) is a single string. Known values: Earn, LiquidityPool.",
         alias="investType",
+        json_schema_extra={"examples": [["LiquidityPool"]]},
     )
     supported_chains: Optional[List[StrictStr]] = Field(
         default=None,
         description="Supported Binance chain IDs.",
         alias="supportedChains",
+        json_schema_extra={"examples": [["56", "1", "CT_501"]]},
     )
     tvl: Optional[StrictStr] = Field(
         default=None,
         description="Total value locked (USD). String, raw precision from the data source.",
+        json_schema_extra={"examples": ["290233074"]},
     )
     tags: Optional[List[StrictStr]] = Field(
-        default=None, description="Protocol tags / categories."
+        default=None,
+        description="Protocol tags / categories.",
+        json_schema_extra={"examples": [["DeFi", "DEX"]]},
     )
     founded: Optional[StrictStr] = Field(
-        default=None, description="Founding year (YYYY)."
+        default=None,
+        description="Founding year (YYYY).",
+        json_schema_extra={"examples": ["2020"]},
     )
     fdv: Optional[StrictStr] = Field(
-        default=None, description="Fully diluted valuation."
+        default=None,
+        description="Fully diluted valuation.",
+        json_schema_extra={"examples": ["510239911.86046"]},
     )
     total_funding: Optional[StrictStr] = Field(
         default=None,
         description="Total funding raised. Null when not disclosed.",
         alias="totalFunding",
+        json_schema_extra={"examples": ["totalFunding"]},
     )
     social_links: Optional[GetProtocolDetailResponseDataSocialLinks] = Field(
         default=None, alias="socialLinks"
     )
     team: Optional[List[DefiProtocolInfoDtoTeamInner]] = Field(
-        default=None, description="Team members."
+        default=None,
+        description="Team members.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "name": "Henry Cavill",
+                        "role": "CEO",
+                        "twitter": "https://x.com/0xchefjackson",
+                        "linkedin": "https://www.linkedin.com/in/henry-cavill-6b6ab6229/",
+                        "bio": "bio",
+                    }
+                ]
+            ]
+        },
     )
     fund_raising: Optional[List[DefiProtocolInfoDtoFundRaisingInner]] = Field(
-        default=None, description="Fundraising history.", alias="fundRaising"
+        default=None,
+        description="Fundraising history.",
+        alias="fundRaising",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "round": "Strategic",
+                        "amount": "amount",
+                        "date": "2022-06-06",
+                        "investors": ["YZi Labs"],
+                    }
+                ]
+            ]
+        },
     )
     security_score: Optional[StrictStr] = Field(
         default=None,
         description="Overall CertiK security score.",
         alias="securityScore",
+        json_schema_extra={"examples": ["92.33"]},
     )
     dimension_scores: Optional[GetProtocolDetailResponseDataDimensionScores] = Field(
         default=None, alias="dimensionScores"
@@ -107,10 +165,28 @@ class GetProtocolDetailResponseData(BaseModel):
     highlights: Optional[List[StrictStr]] = Field(
         default=None,
         description="Protocol highlights (already translated; quote as-is).",
+        json_schema_extra={
+            "examples": [
+                [
+                    "Project has security audits",
+                    "Code repo health is in excellent condition",
+                ]
+            ]
+        },
     )
     faq: Optional[List[DefiProtocolInfoDtoFaqInner]] = Field(
         default=None,
         description="FAQ entries (question and answer text, already translated).",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "title": "How are rewards accrued from providing liquidity on Pancakeswap V3?",
+                        "answer": "• Rewards come from trading fees collected on swaps within your liquidity price range.<Br/>• Fees accumulate and increase your liquidity position value.<Br/>• Fees are accrued only when the market is trading within the range set by you.",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

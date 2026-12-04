@@ -30,28 +30,46 @@ class GetPortfolioSupportedChainsResponseDataInner(BaseModel):
         default=None,
         description='Unique chain identifier (e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
-    name: Optional[StrictStr] = Field(default=None, description="Full chain name.")
+    name: Optional[StrictStr] = Field(
+        default=None,
+        description="Full chain name.",
+        json_schema_extra={"examples": ["Ethereum"]},
+    )
     short_name: Optional[StrictStr] = Field(
-        default=None, description="Short chain name (uppercase).", alias="shortName"
+        default=None,
+        description="Short chain name (uppercase).",
+        alias="shortName",
+        json_schema_extra={"examples": ["ETH"]},
     )
     logo_url: Optional[StrictStr] = Field(
-        default=None, description="Chain logo image URL.", alias="logoUrl"
+        default=None,
+        description="Chain logo image URL.",
+        alias="logoUrl",
+        json_schema_extra={
+            "examples": [
+                "https://onchainos.bnbstatic.com/image/admin_mgs_image_upload/20250228/b549e557-76ca-4873-88ef-3a107cf2c9fe.png"
+            ]
+        },
     )
     case_sensitive: Optional[StrictBool] = Field(
         default=None,
         description="Whether addresses on this chain are case-sensitive. true=case-sensitive (e.g. Solana), false=case-insensitive (e.g. EVM chains).",
         alias="caseSensitive",
+        json_schema_extra={"examples": [False]},
     )
     native_token_symbol: Optional[StrictStr] = Field(
         default=None,
         description="Symbol of the chain's native asset (uppercase).",
         alias="nativeTokenSymbol",
+        json_schema_extra={"examples": ["ETH"]},
     )
     native_token_decimals: Optional[StrictInt] = Field(
         default=None,
         description="Native token decimals. Display value = raw value / 10^nativeTokenDecimals.",
         alias="nativeTokenDecimals",
+        json_schema_extra={"examples": [18]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

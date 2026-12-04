@@ -27,16 +27,25 @@ class DefiProtocolFundRaisingDto(BaseModel):
     """  # noqa: E501
 
     round: Optional[StrictStr] = Field(
-        default=None, description='Round name (e.g. "Strategic").'
+        default=None,
+        description='Round name (e.g. "Strategic").',
+        json_schema_extra={"examples": ["Strategic"]},
     )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Amount raised. Null when not disclosed."
+        default=None,
+        description="Amount raised. Null when not disclosed.",
+        json_schema_extra={"examples": ["amount"]},
     )
     var_date: Optional[StrictStr] = Field(
-        default=None, description="Round date.", alias="date"
+        default=None,
+        description="Round date.",
+        alias="date",
+        json_schema_extra={"examples": ["2022-06-06"]},
     )
     investors: Optional[List[StrictStr]] = Field(
-        default=None, description="Investor names."
+        default=None,
+        description="Investor names.",
+        json_schema_extra={"examples": [["YZi Labs"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["round", "amount", "date", "investors"]

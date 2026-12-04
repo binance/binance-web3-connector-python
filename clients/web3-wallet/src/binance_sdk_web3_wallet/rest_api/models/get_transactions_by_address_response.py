@@ -29,14 +29,57 @@ class GetTransactionsByAddressResponse(BaseModel):
     GetTransactionsByAddressResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     data: Optional[List[GetTransactionsByAddressResponseDataInner]] = Field(
         default=None,
         description="One entry per queried chain. Each entry contains a transaction list and its own pagination cursor.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "cursor": "eyJ0aW1lIjoxNzQ4NTk5MDAwMDAwLCJpZCI6Nzh9",
+                        "transactionList": [
+                            {
+                                "binanceChainId": "1",
+                                "txHash": "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890",
+                                "itype": "0",
+                                "methodId": "0xa9059cbb",
+                                "nonce": "42",
+                                "txTime": "1748601600000",
+                                "from": [
+                                    {
+                                        "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                                        "amount": "1500000",
+                                    }
+                                ],
+                                "to": [
+                                    {
+                                        "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                                        "amount": "1500000",
+                                    }
+                                ],
+                                "tokenContractAddress": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                                "amount": "1500000",
+                                "symbol": "USDT",
+                                "txFee": "0.000125",
+                                "txStatus": "success",
+                                "hitBlacklist": False,
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

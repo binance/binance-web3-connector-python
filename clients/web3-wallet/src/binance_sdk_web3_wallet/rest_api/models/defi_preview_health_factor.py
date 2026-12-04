@@ -29,10 +29,12 @@ class DefiPreviewHealthFactor(BaseModel):
     before: Optional[StrictStr] = Field(
         default=None,
         description="Health factor before this transaction. Null when unavailable.",
+        json_schema_extra={"examples": ["1.85"]},
     )
     after: Optional[StrictStr] = Field(
         default=None,
         description="Health factor after this transaction. Null when unavailable.",
+        json_schema_extra={"examples": ["1.35"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["before", "after"]

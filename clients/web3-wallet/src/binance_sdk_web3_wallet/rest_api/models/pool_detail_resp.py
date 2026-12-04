@@ -29,65 +29,85 @@ class PoolDetailResp(BaseModel):
     expiry: Optional[StrictInt] = Field(
         default=None,
         description="Pool expiry timestamp (Unix seconds). Null if no expiry.",
+        json_schema_extra={"examples": [1748601600]},
     )
     fee_tier: Optional[StrictStr] = Field(
         default=None,
         description='Fee tier. For PancakeSwap V3-style pools this is the encoded fee (e.g. "500" = 0.05%); for V4-style pools a flag-encoded value.',
         alias="feeTier",
+        json_schema_extra={"examples": ["500"]},
     )
     lp_fee: Optional[StrictStr] = Field(
         default=None,
         description="LP fee portion in basis points (V4-style pools).",
         alias="lpFee",
+        json_schema_extra={"examples": ["330"]},
     )
     tick_spacing: Optional[StrictStr] = Field(
         default=None,
         description="Tick spacing for concentrated-liquidity pools.",
         alias="tickSpacing",
+        json_schema_extra={"examples": ["50"]},
     )
     is_dynamic_fee: Optional[StrictBool] = Field(
         default=None,
         description="Whether the pool uses a dynamic (hook-managed) fee (V4-style pools).",
         alias="isDynamicFee",
+        json_schema_extra={"examples": [True]},
     )
     hook_fee: Optional[StrictStr] = Field(
         default=None,
         description="Hook fee portion in basis points (V4-style pools).",
         alias="hookFee",
+        json_schema_extra={"examples": ["2800"]},
     )
     tick: Optional[StrictStr] = Field(
-        default=None, description="Current pool tick (V4-style pools)."
+        default=None,
+        description="Current pool tick (V4-style pools).",
+        json_schema_extra={"examples": ["59683"]},
     )
     hooks: Optional[StrictStr] = Field(
         default=None,
         description="Hook contract address (V4-style pools). Zero address when no hook.",
+        json_schema_extra={"examples": ["0xdfdfb2c5a717ab00b370e883021f20c2fbaed277"]},
     )
     swap_protocol_fee: Optional[StrictStr] = Field(
         default=None,
         description="Protocol fee on swaps in basis points (V4-style pools).",
         alias="swapProtocolFee",
+        json_schema_extra={"examples": ["300"]},
     )
     parameters: Optional[StrictStr] = Field(
         default=None,
         description="Encoded pool parameters, e.g. `0x` + 64-char hex (V4-style pools).",
+        json_schema_extra={
+            "examples": [
+                "0x0000000000000000000000000000000000000000000000000000000000320040"
+            ]
+        },
     )
     fee: Optional[StrictStr] = Field(
-        default=None, description="Total pool fee in basis points (V4-style pools)."
+        default=None,
+        description="Total pool fee in basis points (V4-style pools).",
+        json_schema_extra={"examples": ["2500"]},
     )
     spoke_name: Optional[StrictStr] = Field(
         default=None,
         description="Spoke pool name (e.g. across-protocol bridges).",
         alias="spokeName",
+        json_schema_extra={"examples": ["spokeName"]},
     )
     reserve_count: Optional[StrictStr] = Field(
         default=None,
         description="Number of reserves in multi-asset pools.",
         alias="reserveCount",
+        json_schema_extra={"examples": ["reserveCount"]},
     )
     vault_name: Optional[StrictStr] = Field(
         default=None,
         description="Vault name for vault-style protocols.",
         alias="vaultName",
+        json_schema_extra={"examples": ["vaultName"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

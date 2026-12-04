@@ -30,14 +30,35 @@ class GetWalletSupportedChainsResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictInt] = Field(
-        default=None, description="Business status code. 0 indicates success."
+        default=None,
+        description="Business status code. 0 indicates success.",
+        json_schema_extra={"examples": [0]},
     )
-    msg: Optional[StrictStr] = None
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     data: Optional[List[GetWalletSupportedChainsResponseDataInner]] = Field(
-        default=None, description="List of supported blockchain networks."
+        default=None,
+        description="List of supported blockchain networks.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "name": "Ethereum",
+                        "shortName": "ETH",
+                        "logoUrl": "https://onchainos.bnbstatic.com/image/admin_mgs_image_upload/20250228/b549e557-76ca-4873-88ef-3a107cf2c9fe.png",
+                    }
+                ]
+            ]
+        },
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

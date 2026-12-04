@@ -30,11 +30,17 @@ class InvestmentPageResult(BaseModel):
     """  # noqa: E501
 
     page: Optional[StrictInt] = Field(
-        default=None, description="Current page number (1-based)."
+        default=None,
+        description="Current page number (1-based).",
+        json_schema_extra={"examples": [1]},
     )
-    size: Optional[StrictInt] = Field(default=None, description="Page size.")
+    size: Optional[StrictInt] = Field(
+        default=None, description="Page size.", json_schema_extra={"examples": [20]}
+    )
     total: Optional[StrictInt] = Field(
-        default=None, description="Total number of records."
+        default=None,
+        description="Total number of records.",
+        json_schema_extra={"examples": [290]},
     )
     list: Optional[List[InvestmentPageResultListInner]] = Field(
         default=None, description="Investments for the current page."

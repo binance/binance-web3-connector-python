@@ -27,29 +27,39 @@ class GetTransactionDetailByHashResponseDataInnerFromDetailsInner(BaseModel):
     """  # noqa: E501
 
     address: Optional[StrictStr] = Field(
-        default=None, description="Sender / input address."
+        default=None,
+        description="Sender / input address.",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
     )
     vin_index: Optional[StrictStr] = Field(
         default=None,
         description="Current transaction input index (UTXO chains).",
         alias="vinIndex",
+        json_schema_extra={"examples": ["0"]},
     )
     pre_vout_index: Optional[StrictStr] = Field(
         default=None,
         description="Linked previous output index (UTXO chains).",
         alias="preVoutIndex",
+        json_schema_extra={"examples": ["1"]},
     )
     tx_hash: Optional[StrictStr] = Field(
         default=None,
         description="Previous transaction hash (UTXO chains, locates the input UTXO together with `preVoutIndex`).",
         alias="txHash",
+        json_schema_extra={"examples": ["0xpreabc..."]},
     )
     is_contract: Optional[StrictBool] = Field(
         default=None,
         description="Whether the sender address is a contract.",
         alias="isContract",
+        json_schema_extra={"examples": [False]},
     )
-    amount: Optional[StrictStr] = Field(default=None, description="Input amount.")
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Input amount.",
+        json_schema_extra={"examples": ["1500000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "address",

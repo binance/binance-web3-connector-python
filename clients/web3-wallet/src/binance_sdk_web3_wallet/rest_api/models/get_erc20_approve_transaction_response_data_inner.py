@@ -29,21 +29,29 @@ class GetErc20ApproveTransactionResponseDataInner(BaseModel):
     data: Optional[StrictStr] = Field(
         default=None,
         description="ABI-encoded calldata for the ERC-20 `approve()` call. Selector + padded spender + padded amount.",
+        json_schema_extra={
+            "examples": [
+                "0x095ea7b3000000000000000000000000c67879f4065d3b9fe1c09ee990b891aa8e3a4c2f0000000000000000000000000000000000000000000000000000000000f4240"
+            ]
+        },
     )
     dex_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="DEX router contract address (the spender in the `approve()` call). Configured per chain.",
         alias="dexContractAddress",
+        json_schema_extra={"examples": ["0xc67879F4065d3B9fe1C09EE990B891Aa8E3a4c2f"]},
     )
     gas_limit: Optional[StrictStr] = Field(
         default=None,
         description="Gas limit ceiling for the approve transaction (integer string, gas units).",
         alias="gasLimit",
+        json_schema_extra={"examples": ["50000"]},
     )
     gas_price: Optional[StrictStr] = Field(
         default=None,
         description="Gas price for the approve transaction (integer string, wei).",
         alias="gasPrice",
+        json_schema_extra={"examples": ["110000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

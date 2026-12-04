@@ -27,13 +27,25 @@ class BuildSwapTransactionResponseDataRouterResultFromToken(BaseModel):
     """  # noqa: E501
 
     token_contract_address: Optional[StrictStr] = Field(
-        default=None, alias="tokenContractAddress"
+        default=None,
+        alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x55d398326f99059fF775485246999027B3197955"]},
     )
-    token_symbol: Optional[StrictStr] = Field(default=None, alias="tokenSymbol")
-    token_unit_price: Optional[StrictStr] = Field(default=None, alias="tokenUnitPrice")
-    decimal: Optional[StrictStr] = None
-    is_honey_pot: Optional[StrictBool] = Field(default=None, alias="isHoneyPot")
-    tax_rate: Optional[StrictStr] = Field(default=None, alias="taxRate")
+    token_symbol: Optional[StrictStr] = Field(
+        default=None, alias="tokenSymbol", json_schema_extra={"examples": ["USDT"]}
+    )
+    token_unit_price: Optional[StrictStr] = Field(
+        default=None, alias="tokenUnitPrice", json_schema_extra={"examples": ["1.0002"]}
+    )
+    decimal: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["18"]}
+    )
+    is_honey_pot: Optional[StrictBool] = Field(
+        default=None, alias="isHoneyPot", json_schema_extra={"examples": [False]}
+    )
+    tax_rate: Optional[StrictStr] = Field(
+        default=None, alias="taxRate", json_schema_extra={"examples": ["0"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "tokenContractAddress",

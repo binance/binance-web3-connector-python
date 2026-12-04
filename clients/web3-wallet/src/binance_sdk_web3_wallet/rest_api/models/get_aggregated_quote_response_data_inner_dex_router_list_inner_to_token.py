@@ -27,9 +27,13 @@ class GetAggregatedQuoteResponseDataInnerDexRouterListInnerToToken(BaseModel):
     """  # noqa: E501
 
     token_contract_address: Optional[StrictStr] = Field(
-        default=None, alias="tokenContractAddress"
+        default=None,
+        alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d"]},
     )
-    token_symbol: Optional[StrictStr] = Field(default=None, alias="tokenSymbol")
+    token_symbol: Optional[StrictStr] = Field(
+        default=None, alias="tokenSymbol", json_schema_extra={"examples": ["BTCB"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tokenContractAddress", "tokenSymbol"]
 

@@ -41,11 +41,15 @@ class BuildSolanaSwapInstructionsResponseDataRouterResultDexRouterListInner(Base
     from_token: Optional[
         BuildSolanaSwapInstructionsResponseDataRouterResultDexRouterListInnerFromToken
     ] = Field(default=None, alias="fromToken")
-    from_token_index: Optional[StrictStr] = Field(default=None, alias="fromTokenIndex")
+    from_token_index: Optional[StrictStr] = Field(
+        default=None, alias="fromTokenIndex", json_schema_extra={"examples": ["0"]}
+    )
     to_token: Optional[
         BuildSolanaSwapInstructionsResponseDataRouterResultDexRouterListInnerToToken
     ] = Field(default=None, alias="toToken")
-    to_token_index: Optional[StrictStr] = Field(default=None, alias="toTokenIndex")
+    to_token_index: Optional[StrictStr] = Field(
+        default=None, alias="toTokenIndex", json_schema_extra={"examples": ["1"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "dexProtocol",

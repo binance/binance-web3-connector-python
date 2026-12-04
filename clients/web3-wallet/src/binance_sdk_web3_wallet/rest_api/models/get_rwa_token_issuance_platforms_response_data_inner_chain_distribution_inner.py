@@ -30,11 +30,13 @@ class GetRwaTokenIssuancePlatformsResponseDataInnerChainDistributionInner(BaseMo
         default=None,
         description='Unique chain identifier (e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     token_count: Optional[StrictInt] = Field(
         default=None,
         description="Number of RWA tokens on this chain (the same underlying asset deployed on different chains is counted separately).",
         alias="tokenCount",
+        json_schema_extra={"examples": [264]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["binanceChainId", "tokenCount"]

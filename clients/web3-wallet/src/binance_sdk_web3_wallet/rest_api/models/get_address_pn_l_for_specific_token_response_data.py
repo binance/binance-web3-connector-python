@@ -30,72 +30,91 @@ class GetAddressPnLForSpecificTokenResponseData(BaseModel):
         default=None,
         description="Cumulative realized PnL for this token, denominated in USD. Positive means profit, negative means loss.",
         alias="realizedPnlUsd",
+        json_schema_extra={"examples": ["1277.837"]},
     )
     realized_pnl_percent: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL percentage. No percent sign included.",
         alias="realizedPnlPercent",
+        json_schema_extra={"examples": ["77.64"]},
     )
     buy_tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Cumulative buy spend for this token, denominated in USD.",
         alias="buyTxVolume",
+        json_schema_extra={"examples": ["1958.067"]},
     )
     buy_amount: Optional[StrictStr] = Field(
         default=None,
         description="Cumulative buy quantity (token units).",
         alias="buyAmount",
+        json_schema_extra={"examples": ["18580000"]},
     )
     buy_tx_count: Optional[StrictStr] = Field(
-        default=None, description="Number of buy transactions.", alias="buyTxCount"
+        default=None,
+        description="Number of buy transactions.",
+        alias="buyTxCount",
+        json_schema_extra={"examples": ["5"]},
     )
     sell_tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Cumulative sell proceeds for this token, denominated in USD.",
         alias="sellTxVolume",
+        json_schema_extra={"examples": ["2923.574"]},
     )
     sell_amount: Optional[StrictStr] = Field(
         default=None,
         description="Cumulative sell quantity (token units).",
         alias="sellAmount",
+        json_schema_extra={"examples": ["15000000"]},
     )
     sell_tx_count: Optional[StrictStr] = Field(
-        default=None, description="Number of sell transactions.", alias="sellTxCount"
+        default=None,
+        description="Number of sell transactions.",
+        alias="sellTxCount",
+        json_schema_extra={"examples": ["3"]},
     )
     buy_avg_price: Optional[StrictStr] = Field(
         default=None,
         description="Average buy price, denominated in USD.",
         alias="buyAvgPrice",
+        json_schema_extra={"examples": ["0.000105"]},
     )
     sell_avg_price: Optional[StrictStr] = Field(
         default=None,
         description="Average sell price, denominated in USD.",
         alias="sellAvgPrice",
+        json_schema_extra={"examples": ["0.000195"]},
     )
     token_balance_usd: Optional[StrictStr] = Field(
         default=None,
         description='Current market value of the address\'s holding in this token, denominated in USD. Returns "0" when fully sold.',
         alias="tokenBalanceUsd",
+        json_schema_extra={"examples": ["333.598"]},
     )
     token_balance_amount: Optional[StrictStr] = Field(
         default=None,
         description='Current holding amount (token units). Returns "0" when fully sold.',
         alias="tokenBalanceAmount",
+        json_schema_extra={"examples": ["3580000"]},
     )
     max_balance_amount: Optional[StrictStr] = Field(
         default=None,
         description="Maximum historical holding amount (token units).",
         alias="maxBalanceAmount",
+        json_schema_extra={"examples": ["18580000"]},
     )
     holding_duration: Optional[StrictStr] = Field(
         default=None,
         description="Cumulative holding duration in milliseconds. Counts only actual holding periods; gaps between sell and re-buy are excluded. If still holding, counts up to the current time.",
         alias="holdingDuration",
+        json_schema_extra={"examples": ["864000000"]},
     )
     is_pnl_supported: Optional[StrictBool] = Field(
         default=None,
         description="Whether PnL calculation is meaningful for this token. true=supported; false=not supported. Returns false for stablecoins (USDT/USDC/DAI etc.), native tokens (ETH/BNB/SOL etc.), and wrapped tokens (WETH/WBNB/WSOL etc.). Returns true for regular trading tokens.",
         alias="isPnlSupported",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

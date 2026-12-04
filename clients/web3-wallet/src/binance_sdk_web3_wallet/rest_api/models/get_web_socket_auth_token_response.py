@@ -30,15 +30,25 @@ class GetWebSocketAuthTokenResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictInt] = Field(
-        default=None, description="Response code. 0 indicates success."
+        default=None,
+        description="Response code. 0 indicates success.",
+        json_schema_extra={"examples": [0]},
     )
-    msg: Optional[StrictStr] = Field(default=None, description="Response message.")
+    msg: Optional[StrictStr] = Field(
+        default=None,
+        description="Response message.",
+        json_schema_extra={"examples": ["success"]},
+    )
     data: Optional[GetWebSocketAuthTokenResponseData] = None
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Server timestamp in milliseconds."
+        default=None,
+        description="Server timestamp in milliseconds.",
+        json_schema_extra={"examples": [1788261065615]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Whether the request was successful."
+        default=None,
+        description="Whether the request was successful.",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]

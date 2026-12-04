@@ -26,9 +26,15 @@ class PriceStreamResponse(BaseModel):
     Price stream event payload.
     """  # noqa: E501
 
-    p: Optional[StrictStr] = Field(default=None, description="Latest price.")
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Latest price.",
+        json_schema_extra={"examples": ["0.00001234"]},
+    )
     t: Optional[StrictInt] = Field(
-        default=None, description="Price timestamp in milliseconds."
+        default=None,
+        description="Price timestamp in milliseconds.",
+        json_schema_extra={"examples": [1700000000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["p", "t"]

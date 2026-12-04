@@ -27,21 +27,32 @@ class SimulateTransactionsResponseDataAllowanceChangesInner(BaseModel):
     """  # noqa: E501
 
     token_address: Optional[StrictStr] = Field(
-        default=None, description="ERC-20 token contract address.", alias="tokenAddress"
+        default=None,
+        description="ERC-20 token contract address.",
+        alias="tokenAddress",
+        json_schema_extra={"examples": ["0xdAC17F958D2ee523a2206206994597C13D831ec7"]},
     )
-    owner: Optional[StrictStr] = Field(default=None, description="Token owner address.")
+    owner: Optional[StrictStr] = Field(
+        default=None,
+        description="Token owner address.",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
+    )
     spender: Optional[StrictStr] = Field(
-        default=None, description="Spender address whose allowance is changing."
+        default=None,
+        description="Spender address whose allowance is changing.",
+        json_schema_extra={"examples": ["0x1111111254EEB25477B68fb85Ed929f73A960582"]},
     )
     pre_amount: Optional[StrictStr] = Field(
         default=None,
         description="Allowance before the transaction (smallest unit, integer string).",
         alias="preAmount",
+        json_schema_extra={"examples": ["0"]},
     )
     post_amount: Optional[StrictStr] = Field(
         default=None,
         description="Allowance after the transaction (smallest unit, integer string).",
         alias="postAmount",
+        json_schema_extra={"examples": ["1000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

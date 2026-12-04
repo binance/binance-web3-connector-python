@@ -36,93 +36,115 @@ class GetLeaderboardResponseDataItemsInner(BaseModel):
     """  # noqa: E501
 
     wallet_address: Optional[StrictStr] = Field(
-        default=None, description="Wallet address.", alias="walletAddress"
+        default=None,
+        description="Wallet address.",
+        alias="walletAddress",
+        json_schema_extra={"examples": ["0x28c6c06298d514db089934071355e5743bf21d60"]},
     )
     wallet_name: Optional[StrictStr] = Field(
         default=None,
         description="Wallet display name. Empty string when unavailable.",
         alias="walletName",
+        json_schema_extra={"examples": ["Smart Money #1"]},
     )
     wallet_logo_url: Optional[StrictStr] = Field(
         default=None,
         description="Wallet avatar URL. Empty string when unavailable.",
         alias="walletLogoUrl",
+        json_schema_extra={"examples": [""]},
     )
     wallet_twitter_url: Optional[StrictStr] = Field(
         default=None,
         description="Associated Twitter/X profile URL. Empty string when unavailable.",
         alias="walletTwitterUrl",
+        json_schema_extra={"examples": ["https://x.com/example_trader"]},
     )
     wallet_type: Optional[StrictStr] = Field(
         default=None,
         description="Wallet type tags, comma-separated if multiple. 1=Smart Money, 2=KOL, 3=Hot List. Empty string when no tag applies.",
         alias="walletType",
+        json_schema_extra={"examples": ["1,2"]},
     )
     native_token_balance: Optional[StrictStr] = Field(
         default=None,
         description="Native token balance of this address on the queried chain.",
         alias="nativeTokenBalance",
+        json_schema_extra={"examples": ["12.5"]},
     )
     native_token_balance_usd: Optional[StrictStr] = Field(
         default=None,
         description="Native token balance of this address, denominated in USD.",
         alias="nativeTokenBalanceUsd",
+        json_schema_extra={"examples": ["31250.00"]},
     )
     realized_pnl_usd: Optional[StrictStr] = Field(
         default=None,
         description="Cumulative realized PnL within the time frame, denominated in USD. Positive means profit, negative means loss.",
         alias="realizedPnlUsd",
+        json_schema_extra={"examples": ["1204530.647494"]},
     )
     realized_pnl_percent: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL percentage within the time frame. No percent sign included.",
         alias="realizedPnlPercent",
+        json_schema_extra={"examples": ["1699.97"]},
     )
     daily_pnl: Optional[List[GetLeaderboardResponseDataItemsInnerDailyPnlInner]] = (
         Field(
             default=None,
             description="Daily realized PnL within the selected time frame, sorted by date descending.",
             alias="dailyPnl",
+            json_schema_extra={
+                "examples": [[{"date": "2026-04-25", "pnlUsd": "12000.50"}]]
+            },
         )
     )
     win_rate_percent: Optional[StrictStr] = Field(
         default=None,
         description="Win rate within the time frame. No percent sign included.",
         alias="winRatePercent",
+        json_schema_extra={"examples": ["100.0"]},
     )
     tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Total transaction volume within the time frame, denominated in USD. Equals buyTxVolume + sellTxVolume.",
         alias="txVolume",
+        json_schema_extra={"examples": ["1346559.275964"]},
     )
     buy_tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Total buy volume within the time frame, denominated in USD.",
         alias="buyTxVolume",
+        json_schema_extra={"examples": ["673279.637982"]},
     )
     sell_tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Total sell volume within the time frame, denominated in USD.",
         alias="sellTxVolume",
+        json_schema_extra={"examples": ["673279.637982"]},
     )
     avg_buy_value_usd: Optional[StrictStr] = Field(
         default=None,
         description='Average buy value per transaction within the time frame, denominated in USD. Returns "0" when no buy transactions.',
         alias="avgBuyValueUsd",
+        json_schema_extra={"examples": ["23724.225"]},
     )
     txs: Optional[StrictStr] = Field(
         default=None,
         description="Total transaction count within the time frame. Equals buyTxCount + sellTxCount.",
+        json_schema_extra={"examples": ["40"]},
     )
     buy_tx_count: Optional[StrictStr] = Field(
         default=None,
         description="Buy transaction count within the time frame.",
         alias="buyTxCount",
+        json_schema_extra={"examples": ["20"]},
     )
     sell_tx_count: Optional[StrictStr] = Field(
         default=None,
         description="Sell transaction count within the time frame.",
         alias="sellTxCount",
+        json_schema_extra={"examples": ["20"]},
     )
     top_pnl_token_list: Optional[
         List[GetLeaderboardResponseDataItemsInnerTopPnlTokenListInner]
@@ -130,6 +152,19 @@ class GetLeaderboardResponseDataItemsInner(BaseModel):
         default=None,
         description="Top 3 tokens by realized PnL. Returns fewer items if fewer than 3 tokens were traded.",
         alias="topPnlTokenList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenContractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                        "tokenSymbol": "USDT",
+                        "tokenLogoUrl": "https://static.onchainos.com/tokens/usdt.png",
+                        "tokenPnLUsd": "5000.50",
+                        "tokenPnLPercent": "250.5",
+                    }
+                ]
+            ]
+        },
     )
     token_count_by_pnl_percent: Optional[
         GetLeaderboardResponseDataItemsInnerTokenCountByPnlPercent
@@ -138,6 +173,7 @@ class GetLeaderboardResponseDataItemsInner(BaseModel):
         default=None,
         description="Timestamp of the address's last trade, Unix millisecond timestamp.",
         alias="lastActiveTimestamp",
+        json_schema_extra={"examples": ["1776995058000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

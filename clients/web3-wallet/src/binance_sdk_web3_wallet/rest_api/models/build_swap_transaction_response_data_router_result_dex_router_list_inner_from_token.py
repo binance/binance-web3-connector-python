@@ -29,9 +29,13 @@ class BuildSwapTransactionResponseDataRouterResultDexRouterListInnerFromToken(
     """  # noqa: E501
 
     token_contract_address: Optional[StrictStr] = Field(
-        default=None, alias="tokenContractAddress"
+        default=None,
+        alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x55d398326f99059fF775485246999027B3197955"]},
     )
-    token_symbol: Optional[StrictStr] = Field(default=None, alias="tokenSymbol")
+    token_symbol: Optional[StrictStr] = Field(
+        default=None, alias="tokenSymbol", json_schema_extra={"examples": ["USDT"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tokenContractAddress", "tokenSymbol"]
 

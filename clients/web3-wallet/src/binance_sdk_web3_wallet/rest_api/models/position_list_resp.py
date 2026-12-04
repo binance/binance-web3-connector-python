@@ -33,6 +33,7 @@ class PositionListResp(BaseModel):
         default=None,
         description="Total value of all DeFi positions of all queried addresses (USD). Same raw precision as addressTotalValue.",
         alias="totalValue",
+        json_schema_extra={"examples": ["5000.50123456"]},
     )
     address_list: Optional[List[PositionListRespAddressListInner]] = Field(
         default=None,

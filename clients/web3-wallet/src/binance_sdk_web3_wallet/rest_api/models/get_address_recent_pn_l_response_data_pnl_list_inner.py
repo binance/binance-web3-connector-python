@@ -30,40 +30,52 @@ class GetAddressRecentPnLResponseDataPnlListInner(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Unique chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Unique chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address. EVM addresses are lowercase; Solana addresses are case-sensitive.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["PEPE"]},
     )
     last_active_timestamp: Optional[StrictStr] = Field(
         default=None,
         description="Timestamp of the last transaction for this token, Unix millisecond timestamp.",
         alias="lastActiveTimestamp",
+        json_schema_extra={"examples": ["1769398550000"]},
     )
     realized_pnl_usd: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL for this token, denominated in USD. Positive means profit, negative means loss.",
         alias="realizedPnlUsd",
+        json_schema_extra={"examples": ["1277.837"]},
     )
     realized_pnl_percent: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL percentage for this token. No percent sign included.",
         alias="realizedPnlPercent",
+        json_schema_extra={"examples": ["77.64"]},
     )
     token_balance_usd: Optional[StrictStr] = Field(
         default=None,
         description="Current market value of the address's holding in this token, denominated in USD.",
         alias="tokenBalanceUsd",
+        json_schema_extra={"examples": ["333.598"]},
     )
     token_balance_amount: Optional[StrictStr] = Field(
         default=None,
         description="Current holding amount of this token (token units).",
         alias="tokenBalanceAmount",
+        json_schema_extra={"examples": ["18580000"]},
     )
     token_position_duration: Optional[
         GetAddressRecentPnLResponseDataPnlListInnerTokenPositionDuration
@@ -72,31 +84,37 @@ class GetAddressRecentPnLResponseDataPnlListInner(BaseModel):
         default=None,
         description="Number of buy transactions for this token.",
         alias="buyTxCount",
+        json_schema_extra={"examples": ["5"]},
     )
     buy_tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Total buy spend for this token, denominated in USD.",
         alias="buyTxVolume",
+        json_schema_extra={"examples": ["1958.067"]},
     )
     buy_avg_price: Optional[StrictStr] = Field(
         default=None,
         description="Average buy price for this token, denominated in USD.",
         alias="buyAvgPrice",
+        json_schema_extra={"examples": ["0.000105"]},
     )
     sell_tx_count: Optional[StrictStr] = Field(
         default=None,
         description="Number of sell transactions for this token.",
         alias="sellTxCount",
+        json_schema_extra={"examples": ["3"]},
     )
     sell_tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Total sell proceeds for this token, denominated in USD.",
         alias="sellTxVolume",
+        json_schema_extra={"examples": ["2923.574"]},
     )
     sell_avg_price: Optional[StrictStr] = Field(
         default=None,
         description="Average sell price for this token, denominated in USD.",
         alias="sellAvgPrice",
+        json_schema_extra={"examples": ["0.000195"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

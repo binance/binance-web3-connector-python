@@ -27,26 +27,41 @@ class DefiProtocolInfoDtoSocialLinks(BaseModel):
     """  # noqa: E501
 
     x: Optional[StrictStr] = Field(
-        default=None, description="X (Twitter) profile URL. Null when not available."
+        default=None,
+        description="X (Twitter) profile URL. Null when not available.",
+        json_schema_extra={"examples": ["https://x.com/pancakeswap"]},
     )
     discord: Optional[StrictStr] = Field(
-        default=None, description="Discord invite URL. Null when not available."
+        default=None,
+        description="Discord invite URL. Null when not available.",
+        json_schema_extra={"examples": ["discord"]},
     )
     github: Optional[StrictStr] = Field(
-        default=None, description="GitHub organization URL. Null when not available."
+        default=None,
+        description="GitHub organization URL. Null when not available.",
+        json_schema_extra={"examples": ["https://github.com/pancakeswap"]},
     )
     linkedin: Optional[StrictStr] = Field(
-        default=None, description="LinkedIn company URL. Null when not available."
+        default=None,
+        description="LinkedIn company URL. Null when not available.",
+        json_schema_extra={
+            "examples": ["https://www.linkedin.com/company/pancakeswap/"]
+        },
     )
     telegram: Optional[StrictStr] = Field(
-        default=None, description="Telegram channel URL. Null when not available."
+        default=None,
+        description="Telegram channel URL. Null when not available.",
+        json_schema_extra={"examples": ["telegram"]},
     )
     gitbook: Optional[StrictStr] = Field(
         default=None,
         description="GitBook documentation URL. Empty string or null when not available.",
+        json_schema_extra={"examples": [""]},
     )
     website: Optional[StrictStr] = Field(
-        default=None, description="Official website URL."
+        default=None,
+        description="Official website URL.",
+        json_schema_extra={"examples": ["https://pancakeswap.finance/"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

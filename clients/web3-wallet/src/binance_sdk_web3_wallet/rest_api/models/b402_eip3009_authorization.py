@@ -26,12 +26,27 @@ class B402Eip3009Authorization(BaseModel):
     B402Eip3009Authorization
     """  # noqa: E501
 
-    var_from: StrictStr = Field(alias="from")
-    to: StrictStr
-    value: StrictStr
-    valid_after: StrictStr = Field(alias="validAfter")
-    valid_before: StrictStr = Field(alias="validBefore")
-    nonce: StrictStr
+    var_from: StrictStr = Field(
+        alias="from",
+        json_schema_extra={"examples": ["0x5555555555555555555555555555555555555555"]},
+    )
+    to: StrictStr = Field(
+        json_schema_extra={"examples": ["0x2222222222222222222222222222222222222222"]}
+    )
+    value: StrictStr = Field(json_schema_extra={"examples": ["1000000"]})
+    valid_after: StrictStr = Field(
+        alias="validAfter", json_schema_extra={"examples": ["0"]}
+    )
+    valid_before: StrictStr = Field(
+        alias="validBefore", json_schema_extra={"examples": ["1780000000"]}
+    )
+    nonce: StrictStr = Field(
+        json_schema_extra={
+            "examples": [
+                "0x0000000000000000000000000000000000000000000000000000000000000001"
+            ]
+        }
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "from",

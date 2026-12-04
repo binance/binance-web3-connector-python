@@ -29,13 +29,41 @@ class SearchTokenResponse(BaseModel):
     SearchTokenResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[List[SearchTokenResponseDataInner]] = Field(
-        default=None, description="Matching tokens."
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    data: Optional[List[SearchTokenResponseDataInner]] = Field(
+        default=None,
+        description="Matching tokens.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "tokenName": "Tether USD",
+                        "tokenSymbol": "USDT",
+                        "tokenLogoUrl": "https://static.onchainos.com/tokens/usdt.png",
+                        "tokenContractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                        "decimals": 6,
+                        "explorerUrl": "https://etherscan.io/token/0xdac17f958d2ee523a2206206994597c13d831ec7",
+                        "change": "-5.23",
+                        "holders": "45832",
+                        "liquidity": "1250000.50",
+                        "marketCap": "83500000.00",
+                        "price": "1.0001",
+                        "tagList": {"isRecognized": True},
+                    }
+                ]
+            ]
+        },
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

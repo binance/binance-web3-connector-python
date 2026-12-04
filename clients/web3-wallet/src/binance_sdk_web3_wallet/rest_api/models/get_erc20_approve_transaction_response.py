@@ -29,13 +29,32 @@ class GetErc20ApproveTransactionResponse(BaseModel):
     GetErc20ApproveTransactionResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[List[GetErc20ApproveTransactionResponseDataInner]] = Field(
-        default=None, description="Approve transaction(s) to submit before the swap."
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    data: Optional[List[GetErc20ApproveTransactionResponseDataInner]] = Field(
+        default=None,
+        description="Approve transaction(s) to submit before the swap.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "data": "0x095ea7b3000000000000000000000000c67879f4065d3b9fe1c09ee990b891aa8e3a4c2f0000000000000000000000000000000000000000000000000000000000f4240",
+                        "dexContractAddress": "0xc67879F4065d3B9fe1C09EE990B891Aa8E3a4c2f",
+                        "gasLimit": "50000",
+                        "gasPrice": "110000000",
+                    }
+                ]
+            ]
+        },
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

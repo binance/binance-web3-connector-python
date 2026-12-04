@@ -30,27 +30,37 @@ class GetRwaTokenPriceResponseDataInner(BaseModel):
         default=None,
         description='Unique chain identifier (e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x8755c5c39b1aa9053a83ac731242a2cf4d04b0fe"]},
     )
     platform_id: Optional[StrictStr] = Field(
-        default=None, description="Unique platform identifier.", alias="platformId"
+        default=None,
+        description="Unique platform identifier.",
+        alias="platformId",
+        json_schema_extra={"examples": ["ondo"]},
     )
     token_price: Optional[StrictStr] = Field(
-        default=None, description="On-chain token price (USD).", alias="tokenPrice"
+        default=None,
+        description="On-chain token price (USD).",
+        alias="tokenPrice",
+        json_schema_extra={"examples": ["61.746364"]},
     )
     reference_price: Optional[StrictStr] = Field(
         default=None,
         description="Underlying reference price (USD). A per-share converted price derived from the on-chain token price, not an official quote from the traditional stock market.",
         alias="referencePrice",
+        json_schema_extra={"examples": ["61.746364"]},
     )
     token_price_updated_at: Optional[StrictInt] = Field(
         default=None,
         description="Token price last updated time, Unix millisecond timestamp.",
         alias="tokenPriceUpdatedAt",
+        json_schema_extra={"examples": [1748000000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

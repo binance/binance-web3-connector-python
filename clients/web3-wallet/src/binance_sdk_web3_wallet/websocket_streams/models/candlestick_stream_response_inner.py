@@ -16,6 +16,7 @@ import pprint
 from pydantic import (
     BaseModel,
     ConfigDict,
+    Field,
     StrictInt,
     StrictStr,
     ValidationError,
@@ -34,9 +35,13 @@ class CandlestickStreamResponseInner(BaseModel):
     """
 
     # data type: str
-    oneof_schema_1_validator: Optional[StrictStr] = None
+    oneof_schema_1_validator: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00001234"]}
+    )
     # data type: int
-    oneof_schema_2_validator: Optional[StrictInt] = None
+    oneof_schema_2_validator: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1700000000000]}
+    )
     actual_instance: Optional[Union[int, str]] = None
     one_of_schemas: Set[str] = {"int", "str"}
 

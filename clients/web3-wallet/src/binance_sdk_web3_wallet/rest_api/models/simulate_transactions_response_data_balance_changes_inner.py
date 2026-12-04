@@ -30,16 +30,23 @@ class SimulateTransactionsResponseDataBalanceChangesInner(BaseModel):
         default=None,
         description="Token contract address. Empty / native marker for the chain's native asset.",
         alias="contractAddress",
+        json_schema_extra={"examples": ["0xdAC17F958D2ee523a2206206994597C13D831ec7"]},
     )
     token_type: Optional[StrictStr] = Field(
-        default=None, description="Token standard.", alias="tokenType"
+        default=None,
+        description="Token standard.",
+        alias="tokenType",
+        json_schema_extra={"examples": ["ERC20"]},
     )
     change: Optional[StrictStr] = Field(
         default=None,
         description="Signed balance delta in the smallest token unit (integer string). Negative for outflows, positive for inflows.",
+        json_schema_extra={"examples": ["-1000000"]},
     )
     owner: Optional[StrictStr] = Field(
-        default=None, description="Address whose balance is changing."
+        default=None,
+        description="Address whose balance is changing.",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

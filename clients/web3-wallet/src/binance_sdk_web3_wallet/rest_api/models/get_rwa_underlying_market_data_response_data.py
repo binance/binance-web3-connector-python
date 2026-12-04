@@ -36,19 +36,25 @@ class GetRwaUnderlyingMarketDataResponseData(BaseModel):
         default=None,
         description='Unique chain identifier (e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x8755c5c39b1aa9053a83ac731242a2cf4d04b0fe"]},
     )
     platform_id: Optional[StrictStr] = Field(
-        default=None, description="Unique platform identifier.", alias="platformId"
+        default=None,
+        description="Unique platform identifier.",
+        alias="platformId",
+        json_schema_extra={"examples": ["ondo"]},
     )
     asset_type: Optional[StrictInt] = Field(
         default=None,
         description="Asset type. 1=Stock, 2=Pre-IPO, 3=ETF.",
         alias="assetType",
+        json_schema_extra={"examples": [1]},
     )
     status_info: Optional[GetRwaUnderlyingMarketDataResponseDataStatusInfo] = Field(
         default=None, alias="statusInfo"

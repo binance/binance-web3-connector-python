@@ -26,14 +26,38 @@ class SettleB402PaymentV1ResponseData(BaseModel):
     SettleB402PaymentV1ResponseData
     """  # noqa: E501
 
-    success: StrictBool
-    transaction: Optional[StrictStr] = None
-    payer: Optional[StrictStr] = None
-    network: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    confirmations: Optional[StrictInt] = None
-    error_reason: Optional[StrictStr] = Field(default=None, alias="errorReason")
-    error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage")
+    success: StrictBool = Field(json_schema_extra={"examples": [True]})
+    transaction: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+        },
+    )
+    payer: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0x5555555555555555555555555555555555555555"]},
+    )
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["eip155:56"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1000000"]}
+    )
+    confirmations: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    error_reason: Optional[StrictStr] = Field(
+        default=None,
+        alias="errorReason",
+        json_schema_extra={"examples": ["errorReason"]},
+    )
+    error_message: Optional[StrictStr] = Field(
+        default=None,
+        alias="errorMessage",
+        json_schema_extra={"examples": ["errorMessage"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "success",

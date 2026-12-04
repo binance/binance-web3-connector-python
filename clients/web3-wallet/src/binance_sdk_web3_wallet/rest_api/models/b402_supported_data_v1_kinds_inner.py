@@ -30,8 +30,12 @@ class B402SupportedDataV1KindsInner(BaseModel):
     """  # noqa: E501
 
     x402_version: Optional[StrictInt] = Field(default=None, alias="x402Version")
-    scheme: Optional[StrictStr] = None
-    network: Optional[StrictStr] = None
+    scheme: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["exact"]}
+    )
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["eip155:56"]}
+    )
     extra: Optional[B402PaymentKindV1Extra] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["x402Version", "scheme", "network", "extra"]

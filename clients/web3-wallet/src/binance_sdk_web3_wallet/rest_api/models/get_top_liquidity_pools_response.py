@@ -29,13 +29,42 @@ class GetTopLiquidityPoolsResponse(BaseModel):
     GetTopLiquidityPoolsResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[List[GetTopLiquidityPoolsResponseDataInner]] = Field(
-        default=None, description="Liquidity pool list."
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    data: Optional[List[GetTopLiquidityPoolsResponseDataInner]] = Field(
+        default=None,
+        description="Liquidity pool list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "pool": "PEPE/WETH",
+                        "protocolName": "Uniswap V3",
+                        "protocolLogoUrl": "https://static.onchainos.com/protocols/uniswap.png",
+                        "liquidityUsd": "680000.00",
+                        "poolAddress": "0x11950d141ecb863f01007add7d1a342041227b58",
+                        "liquidityAmount": [
+                            {
+                                "tokenAmount": "1500000000",
+                                "tokenSymbol": "PEPE",
+                                "tokenName": "Pepe",
+                                "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                                "tokenLogoUrl": "https://static.onchainos.com/tokens/pepe.png",
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

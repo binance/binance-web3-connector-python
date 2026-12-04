@@ -26,11 +26,18 @@ class B402PaymentKindExtraV2(BaseModel):
     B402PaymentKindExtraV2
     """  # noqa: E501
 
-    name: StrictStr
-    version: StrictStr
+    name: StrictStr = Field(json_schema_extra={"examples": ["Token Name"]})
+    version: StrictStr = Field(json_schema_extra={"examples": ["1"]})
     asset_transfer_method: StrictStr = Field(alias="assetTransferMethod")
-    signer_address: StrictStr = Field(alias="signerAddress")
-    spender_address: Optional[StrictStr] = Field(default=None, alias="spenderAddress")
+    signer_address: StrictStr = Field(
+        alias="signerAddress",
+        json_schema_extra={"examples": ["0x3333333333333333333333333333333333333333"]},
+    )
+    spender_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="spenderAddress",
+        json_schema_extra={"examples": ["0x4444444444444444444444444444444444444444"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "name",

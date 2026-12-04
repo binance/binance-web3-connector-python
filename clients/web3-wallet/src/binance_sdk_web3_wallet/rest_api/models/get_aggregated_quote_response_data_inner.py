@@ -39,45 +39,54 @@ class GetAggregatedQuoteResponseDataInner(BaseModel):
         default=None,
         description="Per-route quote identifier (UUID, no dashes). Pass to the swap endpoint to lock in this route.",
         alias="quoteId",
+        json_schema_extra={"examples": ["a1b2c3d4e5f64a8b9c0d1e2f3a4b5c6d"]},
     )
     vendor_name: Optional[StrictStr] = Field(
         default=None,
         description="Source vendor display name. Possible values include LiquidMesh, Lifi, 1inch, Pancake, Jupiter.",
         alias="vendorName",
+        json_schema_extra={"examples": ["Lifi"]},
     )
     binance_chain_id: Optional[StrictStr] = Field(
         default=None,
         description="Chain identifier echoed from the request.",
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     from_token_amount: Optional[StrictStr] = Field(
         default=None,
         description="Sell amount echoed from the request (smallest unit, integer string).",
         alias="fromTokenAmount",
+        json_schema_extra={"examples": ["1000000"]},
     )
     to_token_amount: Optional[StrictStr] = Field(
         default=None,
         description="Estimated buy-token amount returned by the vendor (smallest unit, integer string).",
         alias="toTokenAmount",
+        json_schema_extra={"examples": ["998500000000000000"]},
     )
     trade_fee: Optional[StrictStr] = Field(
         default=None,
         description="Estimated network fee for this route in USD. Null when the vendor does not return one. Note: this is an estimate for reference only and may be inaccurate. For accurate gas values, use the Transaction API `GET /api/v1/dex/pre-transaction/gas-price` and `POST /api/v1/dex/pre-transaction/gas-limit`.",
         alias="tradeFee",
+        json_schema_extra={"examples": ["0.12"]},
     )
     estimate_gas_fee: Optional[StrictStr] = Field(
         default=None,
         description="Estimated gas in the chain's smallest unit (e.g. wei). May be null on Solana. Note: this is an estimate for reference only and may be inaccurate. For accurate gas values, use the Transaction API `GET /api/v1/dex/pre-transaction/gas-price` and `POST /api/v1/dex/pre-transaction/gas-limit`.",
         alias="estimateGasFee",
+        json_schema_extra={"examples": ["150000"]},
     )
     price_impact_percent: Optional[StrictStr] = Field(
         default=None,
         description="Estimated price impact percentage. Null when the vendor does not return one.",
         alias="priceImpactPercent",
+        json_schema_extra={"examples": ["-0.01"]},
     )
     router: Optional[StrictStr] = Field(
         default=None,
         description='Routing path description, addresses joined with "--".',
+        json_schema_extra={"examples": ["0x55d3...--0xbb4C...--0x8AC7..."]},
     )
     from_token: Optional[GetAggregatedQuoteResponseDataInnerFromToken] = Field(
         default=None, alias="fromToken"
@@ -91,36 +100,61 @@ class GetAggregatedQuoteResponseDataInner(BaseModel):
         default=None,
         description="Routing path segments. Each segment corresponds to one hop on one DEX protocol; multi-DEX hops are flattened.",
         alias="dexRouterList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "dexProtocol": {"dexName": "Uniswap V3", "percent": "85.99"},
+                        "fromToken": {
+                            "tokenContractAddress": "0x55d398326f99059fF775485246999027B3197955",
+                            "tokenSymbol": "USDT",
+                        },
+                        "fromTokenIndex": "0",
+                        "toToken": {
+                            "tokenContractAddress": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+                            "tokenSymbol": "BTCB",
+                        },
+                        "toTokenIndex": "1",
+                    }
+                ]
+            ]
+        },
     )
     execution_mode: Optional[StrictStr] = Field(
         default=None,
         description="Execution mode for this route. `SWAP` = standard on-chain swap (sign the `tx` object from `/swap` and broadcast). `RFQ` = signed order flow (sign `rfq.typedDataToSign` from `/swap` with EIP-712, submit via `POST /order/submit`, poll `GET /order/{orderId}`). Equity / RWA tokens always return `RFQ`.",
         alias="executionMode",
+        json_schema_extra={"examples": ["SWAP"]},
     )
     approve_target: Optional[StrictStr] = Field(
         default=None,
         description='The spender contract address the backend will encode into the approve calldata for this route. To obtain that calldata, call `/approve-transaction` with `vendor=<vendorName>` (the string name, e.g. `"PcsXRfq"`) — the backend resolves the spender address internally from the vendor name. This field is provided for informational purposes only (e.g. to call ERC-20 `approve()` directly without going through `/approve-transaction`). Null when no approval is needed (e.g. native-token swap or already approved).',
         alias="approveTarget",
+        json_schema_extra={"examples": ["0xc67879F4065d3B9fe1C09EE990B891Aa8E3a4c2f"]},
     )
     is_best: Optional[StrictBool] = Field(
         default=None,
         description="Whether this route has the highest `toTokenAmount` among all routes returned in this response. At most one route per response has `isBest=true`.",
         alias="isBest",
+        json_schema_extra={"examples": [True]},
     )
     fee_amount: Optional[StrictStr] = Field(
         default=None,
         description="Fee amount deducted for this route (smallest unit, integer string). Only populated when the request enabled the custom fee (`feePercent` + `feeSource` both present); `null` otherwise. `FROM_TOKEN` direction = `originalFromCoinAmount × feePercent/100` (HALF_UP); `TO_TOKEN` direction = `originalToCoinAmount × feePercent/100` (HALF_DOWN).",
         alias="feeAmount",
+        json_schema_extra={"examples": ["15000"]},
     )
     fee_token: Optional[StrictStr] = Field(
         default=None,
         description="Contract address of the token in which the fee is denominated. `FROM_TOKEN` direction = sell-token address; `TO_TOKEN` direction = buy-token address. `null` when the custom fee is not enabled.",
         alias="feeToken",
+        json_schema_extra={"examples": ["0x55d398326f99059fF775485246999027B3197955"]},
     )
     actual_swap_amount: Optional[StrictStr] = Field(
         default=None,
         description="Actual amount participating in the DEX swap (smallest unit, integer string). `FROM_TOKEN` direction = net amount after fee deduction (`fromTokenAmount − feeAmount`, i.e. the amountIn sent to the DEX); `TO_TOKEN` direction = original input amount (fee is taken from the output side, so the full input participates in the swap). `null` when the custom fee is not enabled.",
         alias="actualSwapAmount",
+        json_schema_extra={"examples": ["985000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

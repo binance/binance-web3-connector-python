@@ -30,61 +30,82 @@ class GetHoldersRankingResponseDataInner(BaseModel):
     """  # noqa: E501
 
     holder_wallet_address: Optional[StrictStr] = Field(
-        default=None, description="Holder wallet address.", alias="holderWalletAddress"
+        default=None,
+        description="Holder wallet address.",
+        alias="holderWalletAddress",
+        json_schema_extra={"examples": ["0x28c6c06298d514db089934071355e5743bf21d60"]},
     )
     hold_amount: Optional[StrictStr] = Field(
-        default=None, description="Current holding amount.", alias="holdAmount"
+        default=None,
+        description="Current holding amount.",
+        alias="holdAmount",
+        json_schema_extra={"examples": ["18580000"]},
     )
     holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Holding percentage. "5.23" means 5.23%.',
         alias="holdingPercent",
+        json_schema_extra={"examples": ["5.23"]},
     )
     native_token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Native token symbol.", alias="nativeTokenSymbol"
+        default=None,
+        description="Native token symbol.",
+        alias="nativeTokenSymbol",
+        json_schema_extra={"examples": ["ETH"]},
     )
     native_token_balance: Optional[StrictStr] = Field(
         default=None,
         description="Native token balance of the address.",
         alias="nativeTokenBalance",
+        json_schema_extra={"examples": ["12.5"]},
     )
     bought_amount: Optional[StrictStr] = Field(
-        default=None, description="Total buy amount.", alias="boughtAmount"
+        default=None,
+        description="Total buy amount.",
+        alias="boughtAmount",
+        json_schema_extra={"examples": ["18580000"]},
     )
     avg_buy_price: Optional[StrictStr] = Field(
         default=None,
         description="Average buy price, denominated in USD.",
         alias="avgBuyPrice",
+        json_schema_extra={"examples": ["0.000105"]},
     )
     sold_amount: Optional[StrictStr] = Field(
         default=None,
         description="Cumulative sold amount (token units).",
         alias="soldAmount",
+        json_schema_extra={"examples": ["15000000"]},
     )
     avg_sell_price: Optional[StrictStr] = Field(
         default=None,
         description="Average sell price, denominated in USD.",
         alias="avgSellPrice",
+        json_schema_extra={"examples": ["0.000195"]},
     )
     max_hold_amount: Optional[StrictStr] = Field(
         default=None,
         description="Maximum historical holding amount.",
         alias="maxHoldAmount",
+        json_schema_extra={"examples": ["30000000"]},
     )
     last_trade_time: Optional[StrictInt] = Field(
         default=None,
         description="Time of the holder's last trade of this token, Unix millisecond timestamp.",
         alias="lastTradeTime",
+        json_schema_extra={"examples": [1716892020000]},
     )
     realized_pnl_usd: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL, denominated in USD. Positive means profit, negative means loss.",
         alias="realizedPnlUsd",
+        json_schema_extra={"examples": ["1277.84"]},
     )
     funding_source: Optional[StrictStr] = Field(
         default=None,
         description="Funding source address, i.e., the originator of the first inbound native-token transfer. Null when no inbound transfer is recorded.",
         alias="fundingSource",
+        json_schema_extra={"examples": ["0x28c6c06298d514db089934071355e5743bf21d60"]},
     )
     funding_source_label: Optional[
         GetHoldersRankingResponseDataInnerFundingSourceLabel
@@ -93,16 +114,19 @@ class GetHoldersRankingResponseDataInner(BaseModel):
         default=None,
         description="Transaction hash of the first inbound native-token transfer.",
         alias="fundingSourceHash",
+        json_schema_extra={"examples": ["0x3a2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"]},
     )
     funding_source_time: Optional[StrictInt] = Field(
         default=None,
         description="Time of the first native token inbound transfer, Unix millisecond timestamp.",
         alias="fundingSourceTime",
+        json_schema_extra={"examples": [1714000000000]},
     )
     funding_source_amount: Optional[StrictStr] = Field(
         default=None,
         description="Amount of the first native token inbound transfer. e.g. 0.5 means 0.5 ETH.",
         alias="fundingSourceAmount",
+        json_schema_extra={"examples": ["0.5"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

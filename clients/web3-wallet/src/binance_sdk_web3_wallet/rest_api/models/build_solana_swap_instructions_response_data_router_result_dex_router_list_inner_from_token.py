@@ -29,9 +29,15 @@ class BuildSolanaSwapInstructionsResponseDataRouterResultDexRouterListInnerFromT
     """  # noqa: E501
 
     token_contract_address: Optional[StrictStr] = Field(
-        default=None, alias="tokenContractAddress"
+        default=None,
+        alias="tokenContractAddress",
+        json_schema_extra={
+            "examples": ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"]
+        },
     )
-    token_symbol: Optional[StrictStr] = Field(default=None, alias="tokenSymbol")
+    token_symbol: Optional[StrictStr] = Field(
+        default=None, alias="tokenSymbol", json_schema_extra={"examples": ["USDC"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tokenContractAddress", "tokenSymbol"]
 

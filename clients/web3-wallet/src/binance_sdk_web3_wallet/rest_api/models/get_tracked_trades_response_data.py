@@ -30,7 +30,25 @@ class GetTrackedTradesResponseData(BaseModel):
     """  # noqa: E501
 
     trades: Optional[List[GetTrackedTradesResponseDataTradesInner]] = Field(
-        default=None, description="List of tracked address trades."
+        default=None,
+        description="List of tracked address trades.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "txHash": "0x3a2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b",
+                        "walletAddress": "0x28c6c06298d514db089934071355e5743bf21d60",
+                        "tokenSymbol": "PEPE",
+                        "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                        "binanceChainId": "1",
+                        "tokenPrice": "0.00153",
+                        "marketCap": "1534835.38",
+                        "tradeType": "1",
+                        "tradeTime": "1777113793000",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["trades"]

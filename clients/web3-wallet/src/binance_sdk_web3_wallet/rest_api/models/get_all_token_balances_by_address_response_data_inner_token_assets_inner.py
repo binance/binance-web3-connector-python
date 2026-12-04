@@ -27,34 +27,49 @@ class GetAllTokenBalancesByAddressResponseDataInnerTokenAssetsInner(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address. Empty string for the chain's native asset.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"]},
     )
     address: Optional[StrictStr] = Field(
-        default=None, description="Wallet address echoed from the request."
+        default=None,
+        description="Wallet address echoed from the request.",
+        json_schema_extra={"examples": ["0xed0c6079229e2d407672a117c22b62064f4a4312"]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="Token ticker.")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Token ticker.",
+        json_schema_extra={"examples": ["WBTC"]},
+    )
     balance: Optional[StrictStr] = Field(
-        default=None, description="Token amount scaled by decimals (decimal string)."
+        default=None,
+        description="Token amount scaled by decimals (decimal string).",
+        json_schema_extra={"examples": ["329.10055205"]},
     )
     raw_balance: Optional[StrictStr] = Field(
         default=None,
         description="Raw token amount in the smallest unit (integer string). Empty string when the chain doesn't expose a raw value.",
         alias="rawBalance",
+        json_schema_extra={"examples": ["32910055205"]},
     )
     token_price: Optional[StrictStr] = Field(
         default=None,
         description="Token USD price (decimal string).",
         alias="tokenPrice",
+        json_schema_extra={"examples": ["98847.8"]},
     )
     is_risk_token: Optional[StrictBool] = Field(
         default=None,
         description="Whether the token is risk-flagged.",
         alias="isRiskToken",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

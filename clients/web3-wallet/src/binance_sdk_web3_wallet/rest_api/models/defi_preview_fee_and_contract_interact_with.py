@@ -27,7 +27,9 @@ class DefiPreviewFeeAndContractInteractWith(BaseModel):
     """  # noqa: E501
 
     address: Optional[StrictStr] = Field(
-        default=None, description="Target contract address."
+        default=None,
+        description="Target contract address.",
+        json_schema_extra={"examples": ["0xae05cd22df81871bc7cc2a04becfb516bfe332c8"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["address"]

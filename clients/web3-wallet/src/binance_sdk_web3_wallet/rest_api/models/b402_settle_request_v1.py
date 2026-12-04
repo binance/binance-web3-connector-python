@@ -41,7 +41,7 @@ class B402SettleRequestV1(BaseModel):
         alias="paymentRequirements"
     )
     settle_amount: Optional[Annotated[str, Field(strict=True)]] = Field(
-        default=None, alias="settleAmount"
+        default=None, alias="settleAmount", json_schema_extra={"examples": ["750000"]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

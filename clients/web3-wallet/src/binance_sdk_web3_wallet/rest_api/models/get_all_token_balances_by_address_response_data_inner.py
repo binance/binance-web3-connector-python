@@ -29,9 +29,16 @@ class GetAllTokenBalancesByAddressResponseDataInner(BaseModel):
     GetAllTokenBalancesByAddressResponseDataInner
     """  # noqa: E501
 
-    page: Optional[StrictInt] = Field(default=None, description="Current page number.")
+    page: Optional[StrictInt] = Field(
+        default=None,
+        description="Current page number.",
+        json_schema_extra={"examples": [1]},
+    )
     page_size: Optional[StrictInt] = Field(
-        default=None, description="Page size.", alias="pageSize"
+        default=None,
+        description="Page size.",
+        alias="pageSize",
+        json_schema_extra={"examples": [20]},
     )
     token_assets: Optional[
         List[GetAllTokenBalancesByAddressResponseDataInnerTokenAssetsInner]
@@ -39,6 +46,22 @@ class GetAllTokenBalancesByAddressResponseDataInner(BaseModel):
         default=None,
         description="Token balance entries for this chain.",
         alias="tokenAssets",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "tokenContractAddress": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                        "address": "0xed0c6079229e2d407672a117c22b62064f4a4312",
+                        "symbol": "WBTC",
+                        "balance": "329.10055205",
+                        "rawBalance": "32910055205",
+                        "tokenPrice": "98847.8",
+                        "isRiskToken": False,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["page", "pageSize", "tokenAssets"]

@@ -30,15 +30,25 @@ class GetRwaUnderlyingInfoResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictInt] = Field(
-        default=None, description="Business status code. 0 indicates success."
+        default=None,
+        description="Business status code. 0 indicates success.",
+        json_schema_extra={"examples": [0]},
     )
-    msg: Optional[StrictStr] = Field(default=None, description="Status message.")
+    msg: Optional[StrictStr] = Field(
+        default=None,
+        description="Status message.",
+        json_schema_extra={"examples": ["success"]},
+    )
     data: Optional[GetRwaUnderlyingInfoResponseData] = None
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Server response time, Unix millisecond timestamp."
+        default=None,
+        description="Server response time, Unix millisecond timestamp.",
+        json_schema_extra={"examples": [1748601600000]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Whether the request was successful."
+        default=None,
+        description="Whether the request was successful.",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]

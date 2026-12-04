@@ -33,10 +33,15 @@ class B402Permit2Authorization(BaseModel):
     """  # noqa: E501
 
     permitted: B402Permit2AuthorizationPermitted
-    var_from: StrictStr = Field(alias="from")
-    spender: StrictStr
-    nonce: StrictStr
-    deadline: StrictStr
+    var_from: StrictStr = Field(
+        alias="from",
+        json_schema_extra={"examples": ["0x5555555555555555555555555555555555555555"]},
+    )
+    spender: StrictStr = Field(
+        json_schema_extra={"examples": ["0x4444444444444444444444444444444444444444"]}
+    )
+    nonce: StrictStr = Field(json_schema_extra={"examples": ["123456789"]})
+    deadline: StrictStr = Field(json_schema_extra={"examples": ["1780000000"]})
     witness: B402Permit2AuthorizationWitness
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

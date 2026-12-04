@@ -30,12 +30,19 @@ class DefiInvestmentInfoDtoAssetTokenListInner(BaseModel):
         default=None,
         description="Token contract address. The native-asset sentinel for native coins.",
         alias="tokenAddress",
+        json_schema_extra={"examples": ["0x55d398326f99059fF775485246999027B3197955"]},
     )
     token_name: Optional[StrictStr] = Field(
-        default=None, description="Token name.", alias="tokenName"
+        default=None,
+        description="Token name.",
+        alias="tokenName",
+        json_schema_extra={"examples": ["Tether USD"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["USDT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tokenAddress", "tokenName", "tokenSymbol"]

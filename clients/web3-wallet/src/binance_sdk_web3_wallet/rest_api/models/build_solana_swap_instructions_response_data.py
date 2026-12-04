@@ -39,6 +39,9 @@ class BuildSolanaSwapInstructionsResponseData(BaseModel):
         default=None,
         description="Address Lookup Table addresses (Base58) referenced by the transaction, including the platform-injected custom ALT. The caller must fetch each ALT account (`getAccountInfo`) and pass the parsed lookup data when compiling the v0 message.",
         alias="addressLookupTableAccount",
+        json_schema_extra={
+            "examples": [["AcL1Vo8oy1ULiavEcjSUcwfBSForXMudbWLPYz2gTW4D"]]
+        },
     )
     instruction_lists: Optional[
         List[BuildSolanaSwapInstructionsResponseDataInstructionListsInner]
@@ -46,6 +49,23 @@ class BuildSolanaSwapInstructionsResponseData(BaseModel):
         default=None,
         description="Ordered uncompiled instructions to assemble into the v0 transaction.",
         alias="instructionLists",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "programId": "ComputeBudget111111111111111111111111111111",
+                        "data": "AgY6BAA=",
+                        "accounts": [
+                            {
+                                "pubkey": "J5CBzXpcYn6WR2JBah8zU4Yxct985CAFGwXRcFaX2pbS",
+                                "isSigner": False,
+                                "isWritable": True,
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
     )
     router_result: Optional[BuildSolanaSwapInstructionsResponseDataRouterResult] = (
         Field(default=None, alias="routerResult")

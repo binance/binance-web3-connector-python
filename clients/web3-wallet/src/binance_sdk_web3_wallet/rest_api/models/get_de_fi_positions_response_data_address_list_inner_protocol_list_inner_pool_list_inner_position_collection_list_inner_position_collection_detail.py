@@ -32,16 +32,23 @@ class GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInner
         default=None,
         description="Index of this collection within the pool. For single-asset collections this is the ABI-encoded (left-padded) token address; other pools use their own index format.",
         alias="collectionIndex",
+        json_schema_extra={
+            "examples": [
+                "0x00000000000000000000000055d398326f99059ff775485246999027b3197955"
+            ]
+        },
     )
     collection_display_name: Optional[StrictStr] = Field(
         default=None,
         description="Human-readable collection name.",
         alias="collectionDisplayName",
+        json_schema_extra={"examples": ["collectionDisplayName"]},
     )
     health_factor: Optional[StrictStr] = Field(
         default=None,
         description="Health factor for lending positions. Null for non-lending positions.",
         alias="healthFactor",
+        json_schema_extra={"examples": ["1.85"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

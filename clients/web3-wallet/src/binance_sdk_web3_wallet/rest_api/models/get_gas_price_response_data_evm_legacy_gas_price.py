@@ -27,15 +27,22 @@ class GetGasPriceResponseDataEvmLegacyGasPrice(BaseModel):
     """  # noqa: E501
 
     low_gas_price: Optional[StrictStr] = Field(
-        default=None, description="Slow tier gas price in wei.", alias="lowGasPrice"
+        default=None,
+        description="Slow tier gas price in wei.",
+        alias="lowGasPrice",
+        json_schema_extra={"examples": ["1000000000"]},
     )
     medium_gas_price: Optional[StrictStr] = Field(
         default=None,
         description="Average tier gas price in wei.",
         alias="mediumGasPrice",
+        json_schema_extra={"examples": ["2000000000"]},
     )
     high_gas_price: Optional[StrictStr] = Field(
-        default=None, description="Fast tier gas price in wei.", alias="highGasPrice"
+        default=None,
+        description="Fast tier gas price in wei.",
+        alias="highGasPrice",
+        json_schema_extra={"examples": ["5000000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

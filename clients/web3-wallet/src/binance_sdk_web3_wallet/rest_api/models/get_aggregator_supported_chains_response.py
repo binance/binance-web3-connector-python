@@ -32,18 +32,38 @@ class GetAggregatorSupportedChainsResponse(BaseModel):
     code: Optional[StrictInt] = Field(
         default=None,
         description="Business status code. 0 indicates success; any non-zero value indicates a business error.",
+        json_schema_extra={"examples": [0]},
     )
     msg: Optional[StrictStr] = Field(
-        default=None, description="Status description message."
+        default=None,
+        description="Status description message.",
+        json_schema_extra={"examples": ["success"]},
     )
     data: Optional[List[GetAggregatorSupportedChainsResponseDataInner]] = Field(
-        default=None, description="List of supported blockchain networks."
+        default=None,
+        description="List of supported blockchain networks.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "56",
+                        "name": "BNB Smart Chain",
+                        "shortName": "BSC",
+                        "logoUrl": "https://static.onchainos.com/chains/bsc.png",
+                    }
+                ]
+            ]
+        },
     )
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Server response timestamp in milliseconds."
+        default=None,
+        description="Server response timestamp in milliseconds.",
+        json_schema_extra={"examples": [1748601600000]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Convenience flag derived from `code == 0`."
+        default=None,
+        description="Convenience flag derived from `code == 0`.",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]

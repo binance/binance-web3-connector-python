@@ -36,26 +36,43 @@ class PositionResp(BaseModel):
         default=None,
         description="Unique position identifier (64-char hex, no `0x` prefix).",
         alias="positionId",
+        json_schema_extra={
+            "examples": [
+                "dbc71cba52420db0021821a240a3901df566fbcda97b663402ec7d52308f0e29"
+            ]
+        },
     )
     underlying_asset_name: Optional[StrictStr] = Field(
         default=None,
         description='Display name of the underlying asset (e.g. "USDT-USDC", "lisUSD").',
         alias="underlyingAssetName",
+        json_schema_extra={"examples": ["USDT-USDC"]},
     )
     underlying_asset_id: Optional[StrictStr] = Field(
         default=None,
         description="Underlying asset identifier (64-char hex, no `0x` prefix). Hashed from the pool and underlying token addresses.",
         alias="underlyingAssetId",
+        json_schema_extra={
+            "examples": [
+                "e73d51bced063d9e7bd5d799e51752ffb7bc6fbfa579ce41164d0dbd9cc13a4b"
+            ]
+        },
     )
     asset_type: Optional[StrictStr] = Field(
         default=None,
         description="Asset structure type. Null for a regular position; `locked` for a locked position (e.g. locked staking — check `unlockTime` on positionDetail); `farming` for a MasterChef-style farming position (rewards accrue under the `farming_reward` token group).",
         alias="assetType",
+        json_schema_extra={"examples": ["locked"]},
     )
     investment_ids: Optional[List[StrictStr]] = Field(
         default=None,
         description="Related investment IDs (64-char hex, no `0x` prefix). Use with `POST /api/v1/defi/data/investment/detail`. Usually a single entry; a position can relate to several investments when the pool stacks products on top of each other (e.g. a farming position wraps the underlying LP investment plus its incentive product, or a staked vault layers a receipt token over the base deposit). When there are several, query each with investment/detail and pick by the action you want to perform — redeeming the principal uses the base investment, claiming farming incentives uses the incentive one.",
         alias="investmentIds",
+        json_schema_extra={
+            "examples": [
+                ["b3e50a2dd4aab008d3410dae2a383fe5216346fb613bb1bef9b1822fe47c742a"]
+            ]
+        },
     )
     position_detail: Optional[PositionRespPositionDetail] = Field(
         default=None, alias="positionDetail"
@@ -64,6 +81,7 @@ class PositionResp(BaseModel):
         default=None,
         description="Total position value in USD (sum of all token values; may be negative for borrow positions).",
         alias="positionValue",
+        json_schema_extra={"examples": ["10.51121227"]},
     )
     token_list: Optional[PositionRespTokenList] = Field(default=None, alias="tokenList")
     additional_properties: Dict[str, Any] = {}

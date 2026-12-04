@@ -27,33 +27,46 @@ class GetGasPriceResponseDataEip1559GasPrice(BaseModel):
     """  # noqa: E501
 
     base_fee: Optional[StrictStr] = Field(
-        default=None, description="Current block base fee in wei.", alias="baseFee"
+        default=None,
+        description="Current block base fee in wei.",
+        alias="baseFee",
+        json_schema_extra={"examples": ["1500000000"]},
     )
     low_priority_fee: Optional[StrictStr] = Field(
         default=None,
         description="Slow tier max priority fee per gas (wei).",
         alias="lowPriorityFee",
+        json_schema_extra={"examples": ["100000000"]},
     )
     low_max_fee: Optional[StrictStr] = Field(
-        default=None, description="Slow tier max fee per gas (wei).", alias="lowMaxFee"
+        default=None,
+        description="Slow tier max fee per gas (wei).",
+        alias="lowMaxFee",
+        json_schema_extra={"examples": ["1700000000"]},
     )
     medium_priority_fee: Optional[StrictStr] = Field(
         default=None,
         description="Average tier max priority fee per gas (wei).",
         alias="mediumPriorityFee",
+        json_schema_extra={"examples": ["500000000"]},
     )
     medium_max_fee: Optional[StrictStr] = Field(
         default=None,
         description="Average tier max fee per gas (wei).",
         alias="mediumMaxFee",
+        json_schema_extra={"examples": ["2200000000"]},
     )
     high_priority_fee: Optional[StrictStr] = Field(
         default=None,
         description="Fast tier max priority fee per gas (wei).",
         alias="highPriorityFee",
+        json_schema_extra={"examples": ["1000000000"]},
     )
     high_max_fee: Optional[StrictStr] = Field(
-        default=None, description="Fast tier max fee per gas (wei).", alias="highMaxFee"
+        default=None,
+        description="Fast tier max fee per gas (wei).",
+        alias="highMaxFee",
+        json_schema_extra={"examples": ["3000000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

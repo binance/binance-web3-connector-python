@@ -30,17 +30,62 @@ class GetRwaTokenListResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictInt] = Field(
-        default=None, description="Business status code. 0 indicates success."
+        default=None,
+        description="Business status code. 0 indicates success.",
+        json_schema_extra={"examples": [0]},
     )
-    msg: Optional[StrictStr] = Field(default=None, description="Status message.")
+    msg: Optional[StrictStr] = Field(
+        default=None,
+        description="Status message.",
+        json_schema_extra={"examples": ["success"]},
+    )
     data: Optional[List[GetRwaTokenListResponseDataInner]] = Field(
-        default=None, description="List of RWA tokenized assets."
+        default=None,
+        description="List of RWA tokenized assets.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "56",
+                        "tokenContractAddress": "0x8755c5c39b1aa9053a83ac731242a2cf4d04b0fe",
+                        "platformId": "ondo",
+                        "assetType": 1,
+                        "tokenName": "SolarEdge Technologies (Ondo Tokenized)",
+                        "tokenSymbol": "SEDGon",
+                        "tokenLogoUrl": "https://static.onchainos.com/images/web3-data/public/token/logos/7ac70d12b753405fb9ec408f1d1ab81e.png",
+                        "decimals": "18",
+                        "underlyingTicker": "SEDG",
+                        "underlyingName": "NVIDIA Corporation",
+                        "underlyingNameZh": "英伟达",
+                        "tokenToShareRatio": "1",
+                        "tags": ["alpha"],
+                        "statusInfo": {
+                            "openState": False,
+                            "marketStatus": "closed",
+                            "reasonCode": "MARKET_CLOSED",
+                            "reasonMsg": "Weekend or Holiday",
+                            "nextOpenTime": 1779111060000,
+                            "nextCloseTime": 1,
+                        },
+                        "tokenPrice": "61.746364",
+                        "referencePrice": "61.746364",
+                        "volume24H": "894138582.57",
+                        "marketCap": "3055506468",
+                        "peRatioTTM": "peRatioTTM",
+                    }
+                ]
+            ]
+        },
     )
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Server response time, Unix millisecond timestamp."
+        default=None,
+        description="Server response time, Unix millisecond timestamp.",
+        json_schema_extra={"examples": [1748601600000]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Whether the request was successful."
+        default=None,
+        description="Whether the request was successful.",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]

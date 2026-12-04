@@ -29,12 +29,19 @@ class DefiPreviewWarningsInner(BaseModel):
     code: Optional[StrictStr] = Field(
         default=None,
         description="Warning code. Known values: `HEALTH_FACTOR_WARNING`, `HEALTH_FACTOR_DANGER`, `HIGH_SLIPPAGE`, `DELAYED_REDEMPTION`, `LP_OUT_OF_RANGE`. Branch on `code` for control flow; display `message` as-is.",
+        json_schema_extra={"examples": ["HEALTH_FACTOR_WARNING"]},
     )
     level: Optional[StrictStr] = Field(
-        default=None, description="Severity level — INFO / WARN / DANGER."
+        default=None,
+        description="Severity level — INFO / WARN / DANGER.",
+        json_schema_extra={"examples": ["WARN"]},
     )
     message: Optional[StrictStr] = Field(
-        default=None, description="Human-readable warning text."
+        default=None,
+        description="Human-readable warning text.",
+        json_schema_extra={
+            "examples": ["Health factor will drop below 1.5 after this transaction."]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "level", "message"]

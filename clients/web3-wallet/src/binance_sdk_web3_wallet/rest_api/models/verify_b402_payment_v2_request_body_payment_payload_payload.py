@@ -32,7 +32,7 @@ class VerifyB402PaymentV2RequestBodyPaymentPayloadPayload(BaseModel):
     VerifyB402PaymentV2RequestBodyPaymentPayloadPayload
     """  # noqa: E501
 
-    signature: StrictStr
+    signature: StrictStr = Field(json_schema_extra={"examples": ["0xabcdef..."]})
     authorization: Optional[
         VerifyB402PaymentV2RequestBodyPaymentPayloadPayloadAuthorization
     ] = None

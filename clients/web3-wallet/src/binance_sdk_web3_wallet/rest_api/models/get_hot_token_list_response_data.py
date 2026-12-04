@@ -32,9 +32,48 @@ class GetHotTokenListResponseData(BaseModel):
     page: Optional[StrictInt] = Field(
         default=None,
         description="Current page number. Null when no more data is available.",
+        json_schema_extra={"examples": [1]},
     )
     items: Optional[List[GetHotTokenListResponseDataItemsInner]] = Field(
-        default=None, description="Hot token list."
+        default=None,
+        description="Hot token list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "tokenSymbol": "PEPE",
+                        "tokenLogoUrl": "https://static.onchainos.com/tokens/pepe.png",
+                        "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                        "marketCap": "5830000.50",
+                        "volume": "1250000.30",
+                        "change": "12.5",
+                        "uniqueTraders": "2341",
+                        "buyTxs": "1523",
+                        "sellTxs": "987",
+                        "txs": "2510",
+                        "liquidity": "680000.00",
+                        "price": "0.00000702",
+                        "holders": "45832",
+                        "inflowUsd": "125000.50",
+                        "devHoldingPercent": "5.5",
+                        "bnHolderCount": "1203",
+                        "top10HoldingPercent": "35.2",
+                        "sniperHoldingPercent": "8.3",
+                        "proHoldingPercent": "12.1",
+                        "freshWalletHoldingPercent": "3.5",
+                        "smartMoneyHoldingPercent": "1.52",
+                        "kolHoldingPercent": "6.5",
+                        "insiderHoldingPercent": "2.8",
+                        "bundlerHoldingPercent": "6.2",
+                        "devCreatedTokenCount": "3",
+                        "devMigratedTokenCount": "1",
+                        "devMigratedTokenPercent": "33.3",
+                        "tokenTags": ["Alpha"],
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["page", "items"]

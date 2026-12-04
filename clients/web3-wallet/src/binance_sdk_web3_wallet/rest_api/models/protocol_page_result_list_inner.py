@@ -27,39 +27,55 @@ class ProtocolPageResultListInner(BaseModel):
     """  # noqa: E501
 
     defi_protocol_id: Optional[StrictStr] = Field(
-        default=None, description="DeFi protocol identifier.", alias="defiProtocolId"
+        default=None,
+        description="DeFi protocol identifier.",
+        alias="defiProtocolId",
+        json_schema_extra={"examples": ["pancakeswap3"]},
     )
     protocol_name: Optional[StrictStr] = Field(
-        default=None, description="Protocol display name.", alias="protocolName"
+        default=None,
+        description="Protocol display name.",
+        alias="protocolName",
+        json_schema_extra={"examples": ["PancakeSwap V3"]},
     )
     protocol_logo: Optional[StrictStr] = Field(
         default=None,
         description="Protocol logo image URL (full URL; quote as-is).",
         alias="protocolLogo",
+        json_schema_extra={
+            "examples": [
+                "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20250228/pancakeswap-logo.png"
+            ]
+        },
     )
     tvl: Optional[StrictStr] = Field(
         default=None,
         description="Total value locked in the protocol (USD). String, raw precision from the data source.",
+        json_schema_extra={"examples": ["1250000.5"]},
     )
     apy_bps: Optional[StrictInt] = Field(
         default=None,
         description="Highest APY across the protocol's investments, in basis points (1 bps = 0.01%). Integer value — use this for sorting / comparing / filtering, never the raw decimal.",
         alias="apyBps",
+        json_schema_extra={"examples": [1235]},
     )
     apy_display: Optional[StrictStr] = Field(
         default=None,
         description='Pre-formatted, human-readable APY string for display (e.g. "12.35%"). Quote as-is; do not re-compute or transform.',
         alias="apyDisplay",
+        json_schema_extra={"examples": ["12.35%"]},
     )
     invest_type: Optional[List[StrictStr]] = Field(
         default=None,
         description="Investment types supported by this protocol — an array here (a protocol may support several). Note: the investment-level investType (in investment list/detail) is a single string. Known values: Earn, LiquidityPool.",
         alias="investType",
+        json_schema_extra={"examples": [["Earn", "LiquidityPool"]]},
     )
     supported_chains: Optional[List[StrictStr]] = Field(
         default=None,
         description="Supported Binance chain IDs.",
         alias="supportedChains",
+        json_schema_extra={"examples": [["56", "1", "CT_501"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

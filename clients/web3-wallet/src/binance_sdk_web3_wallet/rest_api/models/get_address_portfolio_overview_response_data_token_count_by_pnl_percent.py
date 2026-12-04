@@ -30,31 +30,37 @@ class GetAddressPortfolioOverviewResponseDataTokenCountByPnlPercent(BaseModel):
         default=None,
         description="Number of tokens with realized PnL ≥500%.",
         alias="over500Percent",
+        json_schema_extra={"examples": ["3"]},
     )
     from200_to500_percent: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens with realized PnL in [200%, 500%).",
         alias="from200To500Percent",
+        json_schema_extra={"examples": ["5"]},
     )
     from50_to200_percent: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens with realized PnL in [50%, 200%).",
         alias="from50To200Percent",
+        json_schema_extra={"examples": ["8"]},
     )
     zero_to50_percent: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens with realized PnL in [0%, 50%).",
         alias="zeroTo50Percent",
+        json_schema_extra={"examples": ["12"]},
     )
     zero_to_minus50_percent: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens with realized PnL in [-50%, 0%).",
         alias="zeroToMinus50Percent",
+        json_schema_extra={"examples": ["7"]},
     )
     over_minus50_percent: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens with realized PnL < -50%.",
         alias="overMinus50Percent",
+        json_schema_extra={"examples": ["4"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

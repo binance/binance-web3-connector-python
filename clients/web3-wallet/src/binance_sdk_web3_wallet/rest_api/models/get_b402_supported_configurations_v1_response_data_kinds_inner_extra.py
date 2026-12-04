@@ -26,13 +26,19 @@ class GetB402SupportedConfigurationsV1ResponseDataKindsInnerExtra(BaseModel):
     GetB402SupportedConfigurationsV1ResponseDataKindsInnerExtra
     """  # noqa: E501
 
-    name: Optional[StrictStr] = None
-    version: Optional[StrictStr] = None
+    name: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["Token Name"]}
+    )
+    version: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
     asset_transfer_method: Optional[StrictStr] = Field(
         default=None, alias="assetTransferMethod"
     )
     facilitator_address: Optional[StrictStr] = Field(
-        default=None, alias="facilitatorAddress"
+        default=None,
+        alias="facilitatorAddress",
+        json_schema_extra={"examples": ["0x3333333333333333333333333333333333333333"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

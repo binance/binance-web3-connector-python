@@ -26,9 +26,23 @@ class RealTimeTradesStreamResponseTokensInner(BaseModel):
     RealTimeTradesStreamResponseTokensInner
     """  # noqa: E501
 
-    a: Optional[StrictStr] = Field(default=None, description="Token amount.")
-    s: Optional[StrictStr] = Field(default=None, description="Token symbol.")
-    ca: Optional[StrictStr] = Field(default=None, description="Token contract address.")
+    a: Optional[StrictStr] = Field(
+        default=None,
+        description="Token amount.",
+        json_schema_extra={"examples": ["4008134.67642"]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Token symbol.",
+        json_schema_extra={"examples": ["PEPE"]},
+    )
+    ca: Optional[StrictStr] = Field(
+        default=None,
+        description="Token contract address.",
+        json_schema_extra={
+            "examples": ["AL2wwYzJFDjxWuWFEyMbAMamBmMcpycoWpPwTS28pump"]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["a", "s", "ca"]
 

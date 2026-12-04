@@ -30,65 +30,78 @@ class GetRwaUnderlyingMarketDataResponseDataMarketData(BaseModel):
         default=None,
         description="Underlying reference price (USD). A per-share converted price derived from the on-chain token price, not an official quote from the traditional stock market.",
         alias="referencePrice",
+        json_schema_extra={"examples": ["61.746364"]},
     )
     high52_w: Optional[StrictStr] = Field(
         default=None,
         description="52-week high price. Applicable to Stock and ETF only.",
         alias="high52W",
+        json_schema_extra={"examples": ["63.53"]},
     )
     low52_w: Optional[StrictStr] = Field(
         default=None,
         description="52-week low price. Applicable to Stock and ETF only.",
         alias="low52W",
+        json_schema_extra={"examples": ["13.73"]},
     )
     volume_shares24_h: Optional[StrictStr] = Field(
         default=None,
         description="24-hour trading volume in shares.",
         alias="volumeShares24H",
+        json_schema_extra={"examples": ["14480829"]},
     )
     avg_daily_volume1_y: Optional[StrictStr] = Field(
         default=None,
         description="1-year average daily volume. Applicable to Stock and ETF only.",
         alias="avgDailyVolume1Y",
+        json_schema_extra={"examples": ["4243226"]},
     )
     total_shares: Optional[StrictStr] = Field(
         default=None,
         description="Total outstanding shares (Stock) or total units (ETF). Applicable to Stock and ETF only.",
         alias="totalShares",
+        json_schema_extra={"examples": ["60818202"]},
     )
     market_cap: Optional[StrictStr] = Field(
         default=None,
         description="Market capitalization (USD) for Stock/ETF, or implied total valuation for Pre-IPO.",
         alias="marketCap",
+        json_schema_extra={"examples": ["3055506468"]},
     )
     turnover_rate: Optional[StrictStr] = Field(
         default=None,
         description='Turnover rate. "23.81" means 23.81%. Applicable to Stock and ETF only.',
         alias="turnoverRate",
+        json_schema_extra={"examples": ["23.81"]},
     )
     amplitude: Optional[StrictStr] = Field(
         default=None,
         description='Price amplitude (intraday). "3.05" means 3.05%, i.e. (intraday high − low) / previous close. Applicable to Stock and ETF only.',
+        json_schema_extra={"examples": ["3.05"]},
     )
     pe_ratio_ttm: Optional[StrictStr] = Field(
         default=None,
         description="Price-to-Earnings ratio (TTM = Trailing Twelve Months, based on earnings of the most recent 12 months). Applicable to Stock only.",
         alias="peRatioTTM",
+        json_schema_extra={"examples": ["28.5"]},
     )
     pb_ratio: Optional[StrictStr] = Field(
         default=None,
         description="Price-to-Book ratio. Applicable to Stock only.",
         alias="pbRatio",
+        json_schema_extra={"examples": ["7.15"]},
     )
     dividend_yield: Optional[StrictStr] = Field(
         default=None,
         description='Dividend yield. "0.85" means 0.85%. Applicable to Stock and ETF only.',
         alias="dividendYield",
+        json_schema_extra={"examples": ["0.85"]},
     )
     latest_dividend: Optional[StrictStr] = Field(
         default=None,
         description="Latest dividend amount (USD). Applicable to Stock and ETF only.",
         alias="latestDividend",
+        json_schema_extra={"examples": ["0.25"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

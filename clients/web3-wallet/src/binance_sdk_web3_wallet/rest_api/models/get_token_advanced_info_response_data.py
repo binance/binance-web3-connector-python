@@ -27,114 +27,140 @@ class GetTokenAdvancedInfoResponseData(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Unique chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Unique chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     is_internal: Optional[StrictInt] = Field(
         default=None,
         description="Whether the token is internal to the platform. 0 = no, 1 = yes.",
         alias="isInternal",
+        json_schema_extra={"examples": [0]},
     )
     protocol_id: Optional[StrictInt] = Field(
         default=None,
         description="Protocol ID the token belongs to. Null when no protocol is associated.",
         alias="protocolId",
+        json_schema_extra={"examples": [1]},
     )
     progress: Optional[StrictStr] = Field(
         default=None,
         description="Token launch progress for inner-market tokens, range 0–100.",
+        json_schema_extra={"examples": ["75"]},
     )
     create_time: Optional[StrictInt] = Field(
         default=None,
         description="Token creation time, Unix millisecond timestamp.",
         alias="createTime",
+        json_schema_extra={"examples": [1714000000000]},
     )
     creator_address: Optional[StrictStr] = Field(
         default=None,
         description="Token creator wallet address.",
         alias="creatorAddress",
+        json_schema_extra={"examples": ["0x21a31ee1afc51d94c2efccaa2092ad1028285549"]},
     )
     dev_created_token_count: Optional[StrictInt] = Field(
         default=None,
         description="Total tokens the developer has ever created.",
         alias="devCreatedTokenCount",
+        json_schema_extra={"examples": [15]},
     )
     dev_migrated_token_count: Optional[StrictInt] = Field(
         default=None,
         description="Total tokens the developer has successfully launched (migrated).",
         alias="devMigratedTokenCount",
+        json_schema_extra={"examples": [8]},
     )
     dev_migrated_token_percent: Optional[StrictStr] = Field(
         default=None,
         description='Developer launch success rate. "53.5" means 53.5%.',
         alias="devMigratedTokenPercent",
+        json_schema_extra={"examples": ["53.5"]},
     )
     top10_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Top 10 addresses combined holding percentage. "40.08" means 40.08%.',
         alias="top10HoldingPercent",
+        json_schema_extra={"examples": ["40.08"]},
     )
     dev_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Developer holding percentage. "5.23" means 5.23%.',
         alias="devHoldingPercent",
+        json_schema_extra={"examples": ["5.23"]},
     )
     smart_money_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Smart money holding percentage. "2.15" means 2.15%.',
         alias="smartMoneyHoldingPercent",
+        json_schema_extra={"examples": ["2.15"]},
     )
     kol_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='KOL holding percentage. "1.5" means 1.5%.',
         alias="kolHoldingPercent",
+        json_schema_extra={"examples": ["1.5"]},
     )
     bundler_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Bundler holding percentage. "12.3" means 12.3%.',
         alias="bundlerHoldingPercent",
+        json_schema_extra={"examples": ["12.3"]},
     )
     pro_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Professional holder percentage. "4.2" means 4.2%.',
         alias="proHoldingPercent",
+        json_schema_extra={"examples": ["4.2"]},
     )
     fresh_wallet_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Fresh wallet holding percentage. "3.8" means 3.8%.',
         alias="freshWalletHoldingPercent",
+        json_schema_extra={"examples": ["3.8"]},
     )
     sniper_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Sniper holding percentage. "3.1" means 3.1%.',
         alias="sniperHoldingPercent",
+        json_schema_extra={"examples": ["3.1"]},
     )
     insider_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Insider holding percentage. "2.5" means 2.5%.',
         alias="insiderHoldingPercent",
+        json_schema_extra={"examples": ["2.5"]},
     )
     holders: Optional[StrictInt] = Field(
-        default=None, description="Number of holding addresses."
+        default=None,
+        description="Number of holding addresses.",
+        json_schema_extra={"examples": [45832]},
     )
     bn_holder_count: Optional[StrictInt] = Field(
         default=None,
         description="Number of Binance MPC wallets holding this token.",
         alias="bnHolderCount",
+        json_schema_extra={"examples": [1203]},
     )
     bn_trader_count7_d: Optional[StrictInt] = Field(
         default=None,
         description="Number of Binance MPC wallets that traded via Binance Web3 DEX in the last 7 days.",
         alias="bnTraderCount7D",
+        json_schema_extra={"examples": [250]},
     )
     token_tags: Optional[List[StrictStr]] = Field(
         default=None,
         description="Token tags. Returns tags matched by the token. Possible values:  - `alpha` — Binance Alpha - `tge` — Binance TGE - `communityRecognized` — Highly recognized by community - `devSellAll` — Developer sold entire holding - `devSell` — Developer sold partial holding - `devBuy` — Developer bought tokens - `smartMoneyBuy` — Smart money buying - `smartMoneySell` — Smart money selling - `devRemoveLiquidity` — Developer removed liquidity - `devAddLiquidity` — Developer added liquidity - `devBurnToken` — Developer burned tokens - `dexScreenerPaid` — DexScreener paid - `volumeSurge` — Volume surge - `volumePlunge` — Volume plunge - `lowLiquidity` — Low liquidity - `washTrading` — Wash trading detected - `devWashTrading` — Developer wash trading detected - `insiderWashTrading` — Insider wash trading detected ",
         alias="tokenTags",
+        json_schema_extra={"examples": [["Alpha"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

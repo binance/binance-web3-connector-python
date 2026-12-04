@@ -30,11 +30,13 @@ class GetTokenDevInfoResponseDataDevLaunchedInfo(BaseModel):
         default=None,
         description="Total number of tokens launched by this developer via launch platforms.",
         alias="totalToken",
+        json_schema_extra={"examples": ["5"]},
     )
     migrated_count: Optional[StrictStr] = Field(
         default=None,
         description="Number of tokens successfully migrated to external DEX by this developer.",
         alias="migratedCount",
+        json_schema_extra={"examples": ["1"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["totalToken", "migratedCount"]

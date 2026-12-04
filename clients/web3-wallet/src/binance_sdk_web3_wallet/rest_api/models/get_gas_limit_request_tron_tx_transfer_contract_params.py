@@ -28,10 +28,13 @@ class GetGasLimitRequestTronTxTransferContractParams(BaseModel):
     """  # noqa: E501
 
     to_address: StrictStr = Field(
-        description="Recipient address (base58check).", alias="toAddress"
+        description="Recipient address (base58check).",
+        alias="toAddress",
+        json_schema_extra={"examples": ["TJRabPrwbZy45sbavfcjinPJC18kjpRTv8"]},
     )
     amount: Annotated[int, Field(strict=True, ge=1)] = Field(
-        description="TRX amount in sun (1 TRX = 1_000_000 sun)."
+        description="TRX amount in sun (1 TRX = 1_000_000 sun).",
+        json_schema_extra={"examples": [1000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["toAddress", "amount"]

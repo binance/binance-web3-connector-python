@@ -29,16 +29,36 @@ class B402SettleRequestV1AllOfPaymentRequirements(BaseModel):
     B402SettleRequestV1AllOfPaymentRequirements
     """  # noqa: E501
 
-    scheme: StrictStr
-    network: StrictStr
-    amount: StrictStr
-    resource: Optional[StrictStr] = None
-    description: Optional[StrictStr] = None
-    pay_to: StrictStr = Field(alias="payTo")
-    asset: StrictStr
-    max_timeout_seconds: StrictInt = Field(alias="maxTimeoutSeconds")
-    mime_type: Optional[StrictStr] = Field(default=None, alias="mimeType")
-    output_schema: Optional[Dict[str, Any]] = Field(default=None, alias="outputSchema")
+    scheme: StrictStr = Field(json_schema_extra={"examples": ["exact"]})
+    network: StrictStr = Field(json_schema_extra={"examples": ["eip155:56"]})
+    amount: StrictStr = Field(json_schema_extra={"examples": ["1000000"]})
+    resource: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["https://merchant.example.com/weather"]},
+    )
+    description: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["Premium weather report"]}
+    )
+    pay_to: StrictStr = Field(
+        alias="payTo",
+        json_schema_extra={"examples": ["0x2222222222222222222222222222222222222222"]},
+    )
+    asset: StrictStr = Field(
+        json_schema_extra={"examples": ["0x1111111111111111111111111111111111111111"]}
+    )
+    max_timeout_seconds: StrictInt = Field(
+        alias="maxTimeoutSeconds", json_schema_extra={"examples": [300]}
+    )
+    mime_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="mimeType",
+        json_schema_extra={"examples": ["application/json"]},
+    )
+    output_schema: Optional[Dict[str, Any]] = Field(
+        default=None,
+        alias="outputSchema",
+        json_schema_extra={"examples": [{"type": "object"}]},
+    )
     extra: Optional[B402PaymentKindV1Extra] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

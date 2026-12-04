@@ -30,14 +30,37 @@ class ListDeFiProtocolsResponseData(BaseModel):
     """  # noqa: E501
 
     page: Optional[StrictInt] = Field(
-        default=None, description="Current page number (1-based)."
+        default=None,
+        description="Current page number (1-based).",
+        json_schema_extra={"examples": [1]},
     )
-    size: Optional[StrictInt] = Field(default=None, description="Page size.")
+    size: Optional[StrictInt] = Field(
+        default=None, description="Page size.", json_schema_extra={"examples": [20]}
+    )
     total: Optional[StrictInt] = Field(
-        default=None, description="Total number of records."
+        default=None,
+        description="Total number of records.",
+        json_schema_extra={"examples": [10]},
     )
     list: Optional[List[ProtocolPageResultListInner]] = Field(
-        default=None, description="Protocols for the current page."
+        default=None,
+        description="Protocols for the current page.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "defiProtocolId": "pancakeswap3",
+                        "protocolName": "PancakeSwap V3",
+                        "protocolLogo": "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20250228/pancakeswap-logo.png",
+                        "tvl": "1250000.5",
+                        "apyBps": 1235,
+                        "apyDisplay": "12.35%",
+                        "investType": ["Earn", "LiquidityPool"],
+                        "supportedChains": ["56", "1", "CT_501"],
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["page", "size", "total", "list"]

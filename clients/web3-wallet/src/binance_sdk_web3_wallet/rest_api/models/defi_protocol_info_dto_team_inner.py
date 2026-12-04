@@ -26,17 +26,32 @@ class DefiProtocolInfoDtoTeamInner(BaseModel):
     Protocol team member.
     """  # noqa: E501
 
-    name: Optional[StrictStr] = Field(default=None, description="Member name.")
-    role: Optional[StrictStr] = Field(default=None, description="Member role / title.")
+    name: Optional[StrictStr] = Field(
+        default=None,
+        description="Member name.",
+        json_schema_extra={"examples": ["Henry Cavill"]},
+    )
+    role: Optional[StrictStr] = Field(
+        default=None,
+        description="Member role / title.",
+        json_schema_extra={"examples": ["CEO"]},
+    )
     twitter: Optional[StrictStr] = Field(
         default=None,
         description="Member's X (Twitter) handle URL. Null when not available.",
+        json_schema_extra={"examples": ["https://x.com/0xchefjackson"]},
     )
     linkedin: Optional[StrictStr] = Field(
-        default=None, description="Member's LinkedIn URL. Null when not available."
+        default=None,
+        description="Member's LinkedIn URL. Null when not available.",
+        json_schema_extra={
+            "examples": ["https://www.linkedin.com/in/henry-cavill-6b6ab6229/"]
+        },
     )
     bio: Optional[StrictStr] = Field(
-        default=None, description="Member biography. Null when not available."
+        default=None,
+        description="Member biography. Null when not available.",
+        json_schema_extra={"examples": ["bio"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["name", "role", "twitter", "linkedin", "bio"]

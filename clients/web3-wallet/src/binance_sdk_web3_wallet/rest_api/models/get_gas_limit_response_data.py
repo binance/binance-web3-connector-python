@@ -30,36 +30,43 @@ class GetGasLimitResponseData(BaseModel):
         default=None,
         description="Estimated gas limit (EVM), compute-unit ceiling (Solana), or fee limit in sun (Tron), as an integer string.",
         alias="gasLimit",
+        json_schema_extra={"examples": ["21000"]},
     )
     energy_required: Optional[StrictStr] = Field(
         default=None,
         description="Energy consumed by the Tron transaction (integer string). Null on non-Tron chains.",
         alias="energyRequired",
+        json_schema_extra={"examples": ["15000"]},
     )
     bandwidth_required: Optional[StrictStr] = Field(
         default=None,
         description="Bandwidth consumed by the Tron transaction (integer string). Null on non-Tron chains.",
         alias="bandwidthRequired",
+        json_schema_extra={"examples": ["268"]},
     )
     free_energy: Optional[StrictStr] = Field(
         default=None,
         description="Free energy available to the account on Tron (integer string). Null on non-Tron chains.",
         alias="freeEnergy",
+        json_schema_extra={"examples": ["14145"]},
     )
     free_bandwidth: Optional[StrictStr] = Field(
         default=None,
         description="Free bandwidth available to the account on Tron (integer string). Null on non-Tron chains.",
         alias="freeBandwidth",
+        json_schema_extra={"examples": ["600"]},
     )
     energy_fee: Optional[StrictStr] = Field(
         default=None,
         description="Unit price of energy on Tron (sun per energy, integer string). Null on non-Tron chains.",
         alias="energyFee",
+        json_schema_extra={"examples": ["210"]},
     )
     bandwidth_fee: Optional[StrictStr] = Field(
         default=None,
         description="Unit price of bandwidth on Tron (sun per byte, integer string). Null on non-Tron chains.",
         alias="bandwidthFee",
+        json_schema_extra={"examples": ["1000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

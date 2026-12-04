@@ -35,10 +35,12 @@ class SimulateTransactionsRequestTronTx(BaseModel):
     var_from: StrictStr = Field(
         description="Sender address (base58check), also used to attribute balance changes.",
         alias="from",
+        json_schema_extra={"examples": ["TJRabPrwbZy45sbavfcjinPJC18kjpRTv8"]},
     )
     tx_type: StrictStr = Field(
         description="Tron contract type. `TRIGGER_SMART_CONTRACT` requires `triggerSmartContractParams`; `TRANSFER_CONTRACT` requires `transferContractParams`.",
         alias="txType",
+        json_schema_extra={"examples": ["TRIGGER_SMART_CONTRACT"]},
     )
     trigger_smart_contract_params: Optional[
         GetGasLimitRequestTronTxTriggerSmartContractParams

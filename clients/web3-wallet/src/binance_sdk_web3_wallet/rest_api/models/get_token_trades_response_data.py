@@ -32,9 +32,35 @@ class GetTokenTradesResponseData(BaseModel):
     cursor: Optional[StrictStr] = Field(
         default=None,
         description="Cursor for the next page. Empty string when no more data.",
+        json_schema_extra={"examples": ["eyJ0aW1lIjoxNzQ4NTk5MDAwMDAwLCJpZCI6Nzh9"]},
     )
     trades: Optional[List[GetTokenTradesResponseDataTradesInner]] = Field(
-        default=None, description="Trades sorted by trade time (descending)."
+        default=None,
+        description="Trades sorted by trade time (descending).",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                        "txHash": "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890",
+                        "userAddress": "0x28c6c06298d514db089934071355e5743bf21d60",
+                        "dexName": "Uniswap V3",
+                        "type": "buy",
+                        "price": "0.00000702",
+                        "volume": "1500.50",
+                        "time": 1748601600000,
+                        "changedTokenInfo": [
+                            {
+                                "amount": "1500000",
+                                "tokenSymbol": "PEPE",
+                                "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cursor", "trades"]

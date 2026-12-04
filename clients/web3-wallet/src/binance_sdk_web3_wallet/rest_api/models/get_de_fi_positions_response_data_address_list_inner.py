@@ -29,11 +29,16 @@ class GetDeFiPositionsResponseDataAddressListInner(BaseModel):
     Address-level aggregation. Groups the protocol-level position summaries of one wallet address.
     """  # noqa: E501
 
-    address: Optional[StrictStr] = Field(default=None, description="Wallet address.")
+    address: Optional[StrictStr] = Field(
+        default=None,
+        description="Wallet address.",
+        json_schema_extra={"examples": ["0x66faa5ded68cc83a71bc172fb03c17a6bcb32f7a"]},
+    )
     address_total_value: Optional[StrictStr] = Field(
         default=None,
         description="Total DeFi position value of this address across all chains (USD). Same raw precision as the position values.",
         alias="addressTotalValue",
+        json_schema_extra={"examples": ["26.70787419"]},
     )
     protocol_list: Optional[
         List[GetDeFiPositionsResponseDataAddressListInnerProtocolListInner]
@@ -41,6 +46,103 @@ class GetDeFiPositionsResponseDataAddressListInner(BaseModel):
         default=None,
         description="Protocol-level position summaries of this address.",
         alias="protocolList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "56",
+                        "defiProtocolId": "helio",
+                        "protocolName": "Lista DAO",
+                        "protocolTotalValue": "26.70787419",
+                        "poolList": [
+                            {
+                                "bnPoolId": "0xd4e9b3f0fbb5129bf893f01df339935185b5ad22492fac093f391753389a8656",
+                                "poolCa": "0x3662d86220BE5BEA975BE9Fd8aB3d6b5D4FB4163",
+                                "poolType": "Liquidity Pool",
+                                "positionCollectionList": [
+                                    {
+                                        "positionCollectionId": "85dab74a61426fa11f02a234d5e4462c7cc62249875c212f2dbfa09a927b8097",
+                                        "positionCollectionDetail": {
+                                            "collectionIndex": "0x00000000000000000000000055d398326f99059ff775485246999027b3197955",
+                                            "collectionDisplayName": "collectionDisplayName",
+                                            "healthFactor": "1.85",
+                                        },
+                                        "positionCollectionTotalValue": "10.51121227",
+                                        "positionList": [
+                                            {
+                                                "positionId": "dbc71cba52420db0021821a240a3901df566fbcda97b663402ec7d52308f0e29",
+                                                "underlyingAssetName": "USDT-USDC",
+                                                "underlyingAssetId": "e73d51bced063d9e7bd5d799e51752ffb7bc6fbfa579ce41164d0dbd9cc13a4b",
+                                                "assetType": "locked",
+                                                "investmentIds": [
+                                                    "b3e50a2dd4aab008d3410dae2a383fe5216346fb613bb1bef9b1822fe47c742a"
+                                                ],
+                                                "positionDetail": {
+                                                    "positionIndex": "6993078",
+                                                    "nftId": "#6993078",
+                                                    "unlockTime": "1787744768",
+                                                    "unlockTimeReached": False,
+                                                    "tickLower": "-60",
+                                                    "tickUpper": "40",
+                                                    "active": True,
+                                                    "proofs": {
+                                                        "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82": [
+                                                            "0xb0477ce01ce3dcfc137ab44d91af37f5ed3f468421d2d2e44941dd5a8bf44aa4"
+                                                        ]
+                                                    },
+                                                    "stakeState": "active",
+                                                    "claimTypes": [
+                                                        "LP_FEE",
+                                                        "REWARD_INVESTMENT",
+                                                    ],
+                                                    "redemptionId": "redem-abc123",
+                                                    "userStakeAccount": "5vUt9pxBK9KaaHm19okrwSuP2vUU71Nm7ScsBiSqsW1s",
+                                                },
+                                                "positionValue": "10.51121227",
+                                                "tokenList": {
+                                                    "supply": [
+                                                        {
+                                                            "tokenAddress": "0x55d398326f99059fF775485246999027B3197955",
+                                                            "tokenSymbol": "USDT",
+                                                            "tokenAmount": "1000.5",
+                                                            "tokenValue": "1000.6",
+                                                        }
+                                                    ],
+                                                    "reward": [
+                                                        {
+                                                            "tokenAddress": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+                                                            "tokenSymbol": "Cake",
+                                                            "tokenAmount": "12.3",
+                                                            "tokenValue": "45.6",
+                                                        }
+                                                    ],
+                                                },
+                                            }
+                                        ],
+                                    }
+                                ],
+                                "poolDetail": {
+                                    "expiry": 1748601600,
+                                    "feeTier": "500",
+                                    "lpFee": "330",
+                                    "tickSpacing": "50",
+                                    "isDynamicFee": True,
+                                    "hookFee": "2800",
+                                    "tick": "59683",
+                                    "hooks": "0xdfdfb2c5a717ab00b370e883021f20c2fbaed277",
+                                    "swapProtocolFee": "300",
+                                    "parameters": "0x0000000000000000000000000000000000000000000000000000000000320040",
+                                    "fee": "2500",
+                                    "spokeName": "spokeName",
+                                    "reserveCount": "reserveCount",
+                                    "vaultName": "vaultName",
+                                },
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["address", "addressTotalValue", "protocolList"]

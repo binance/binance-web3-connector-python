@@ -27,25 +27,34 @@ class SearchRwaTokenResponseDataInnerAssetsInner(BaseModel):
     """  # noqa: E501
 
     platform_id: Optional[StrictStr] = Field(
-        default=None, description="Unique platform identifier.", alias="platformId"
+        default=None,
+        description="Unique platform identifier.",
+        alias="platformId",
+        json_schema_extra={"examples": ["ondo"]},
     )
     binance_chain_id: Optional[StrictStr] = Field(
         default=None,
         description='Unique chain identifier (e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0xa9ee28c80f960b889dfbd1902055218cba016f75"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["NVDAon"]},
     )
     asset_type: Optional[StrictInt] = Field(
         default=None,
         description="Asset type. 1=Stock, 2=Pre-IPO, 3=ETF.",
         alias="assetType",
+        json_schema_extra={"examples": [1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

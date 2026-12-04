@@ -36,14 +36,23 @@ class PoolResp(BaseModel):
         default=None,
         description="Pool identifier (`0x` + 64-char hex).",
         alias="bnPoolId",
+        json_schema_extra={
+            "examples": [
+                "0xd4e9b3f0fbb5129bf893f01df339935185b5ad22492fac093f391753389a8656"
+            ]
+        },
     )
     pool_ca: Optional[StrictStr] = Field(
-        default=None, description="Pool contract address.", alias="poolCa"
+        default=None,
+        description="Pool contract address.",
+        alias="poolCa",
+        json_schema_extra={"examples": ["0x3662d86220BE5BEA975BE9Fd8aB3d6b5D4FB4163"]},
     )
     pool_type: Optional[StrictStr] = Field(
         default=None,
         description="Pool type. Complete value set: `Lending` (supply/borrow market), `Staked` (native staking), `Yield` (yield vault / receipt token), `Deposit` (fixed deposit), `Rewards` (reward claims, e.g. PancakeSwap Infinity), `Liquidity Pool` (AMM / concentrated liquidity), `Farming` (MasterChef farming), `Locked` (locked staking with unlock time), `Vesting` (vesting schedule). Treat unknown values as generic display.",
         alias="poolType",
+        json_schema_extra={"examples": ["Liquidity Pool"]},
     )
     position_collection_list: Optional[List[PoolRespPositionCollectionListInner]] = (
         Field(default=None, alias="positionCollectionList")

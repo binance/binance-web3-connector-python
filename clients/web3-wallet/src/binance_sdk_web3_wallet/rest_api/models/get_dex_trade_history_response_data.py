@@ -32,6 +32,7 @@ class GetDexTradeHistoryResponseData(BaseModel):
     cursor: Optional[StrictStr] = Field(
         default=None,
         description="Pagination cursor for the next page. Empty string when no more data.",
+        json_schema_extra={"examples": [""]},
     )
     transaction_list: Optional[
         List[GetDexTradeHistoryResponseDataTransactionListInner]
@@ -39,6 +40,25 @@ class GetDexTradeHistoryResponseData(BaseModel):
         default=None,
         description="DEX transaction records sorted by time descending.",
         alias="transactionList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "type": "1",
+                        "binanceChainId": "1",
+                        "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                        "tokenSymbol": "PEPE",
+                        "valueUsd": "312.329",
+                        "amount": "18580000",
+                        "price": "0.000016807",
+                        "marketCap": "168070.50",
+                        "txHash": "0x3a2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b",
+                        "chainLogoUrl": "https://onchainos.bnbstatic.com/image/admin_mgs_image_upload/20250228/b549e557-76ca-4873-88ef-3a107cf2c9fe.png",
+                        "time": "1714000000000",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cursor", "transactionList"]

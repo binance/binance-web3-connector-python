@@ -36,6 +36,11 @@ class PoolRespPositionCollectionListInner(BaseModel):
         default=None,
         description="Collection unique identifier (64-char hex, no `0x` prefix).",
         alias="positionCollectionId",
+        json_schema_extra={
+            "examples": [
+                "85dab74a61426fa11f02a234d5e4462c7cc62249875c212f2dbfa09a927b8097"
+            ]
+        },
     )
     position_collection_detail: Optional[
         PositionCollectionRespPositionCollectionDetail
@@ -44,6 +49,7 @@ class PoolRespPositionCollectionListInner(BaseModel):
         default=None,
         description="Total value of all positions in this collection (USD).",
         alias="positionCollectionTotalValue",
+        json_schema_extra={"examples": ["10.51121227"]},
     )
     position_list: Optional[List[PositionCollectionRespPositionListInner]] = Field(
         default=None,

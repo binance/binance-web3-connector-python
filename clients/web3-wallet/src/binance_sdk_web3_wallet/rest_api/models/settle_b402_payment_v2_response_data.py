@@ -26,14 +26,35 @@ class SettleB402PaymentV2ResponseData(BaseModel):
     SettleB402PaymentV2ResponseData
     """  # noqa: E501
 
-    success: StrictBool
-    transaction: StrictStr
-    payer: Optional[StrictStr] = None
-    network: StrictStr
-    amount: Optional[StrictStr] = None
-    error_reason: Optional[StrictStr] = Field(default=None, alias="errorReason")
-    error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage")
-    extensions: Optional[Dict[str, Any]] = None
+    success: StrictBool = Field(json_schema_extra={"examples": [True]})
+    transaction: StrictStr = Field(
+        json_schema_extra={
+            "examples": [
+                "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+        }
+    )
+    payer: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0x5555555555555555555555555555555555555555"]},
+    )
+    network: StrictStr = Field(json_schema_extra={"examples": ["eip155:56"]})
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1000000"]}
+    )
+    error_reason: Optional[StrictStr] = Field(
+        default=None,
+        alias="errorReason",
+        json_schema_extra={"examples": ["errorReason"]},
+    )
+    error_message: Optional[StrictStr] = Field(
+        default=None,
+        alias="errorMessage",
+        json_schema_extra={"examples": ["errorMessage"]},
+    )
+    extensions: Optional[Dict[str, Any]] = Field(
+        default=None, json_schema_extra={"examples": [{}]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "success",

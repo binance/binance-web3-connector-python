@@ -32,9 +32,53 @@ class GetLeaderboardResponseData(BaseModel):
     cursor: Optional[StrictStr] = Field(
         default=None,
         description="Pagination cursor for the next page. Empty string when no more data.",
+        json_schema_extra={"examples": [""]},
     )
     items: Optional[List[GetLeaderboardResponseDataItemsInner]] = Field(
-        default=None, description="List of leaderboard wallet entries."
+        default=None,
+        description="List of leaderboard wallet entries.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "walletAddress": "0x28c6c06298d514db089934071355e5743bf21d60",
+                        "walletName": "Smart Money #1",
+                        "walletLogoUrl": "",
+                        "walletTwitterUrl": "https://x.com/example_trader",
+                        "walletType": "1,2",
+                        "nativeTokenBalance": "12.5",
+                        "nativeTokenBalanceUsd": "31250.00",
+                        "realizedPnlUsd": "1204530.647494",
+                        "realizedPnlPercent": "1699.97",
+                        "dailyPnl": [{"date": "2026-04-25", "pnlUsd": "12000.50"}],
+                        "winRatePercent": "100.0",
+                        "txVolume": "1346559.275964",
+                        "buyTxVolume": "673279.637982",
+                        "sellTxVolume": "673279.637982",
+                        "avgBuyValueUsd": "23724.225",
+                        "txs": "40",
+                        "buyTxCount": "20",
+                        "sellTxCount": "20",
+                        "topPnlTokenList": [
+                            {
+                                "tokenContractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                                "tokenSymbol": "USDT",
+                                "tokenLogoUrl": "https://static.onchainos.com/tokens/usdt.png",
+                                "tokenPnLUsd": "5000.50",
+                                "tokenPnLPercent": "250.5",
+                            }
+                        ],
+                        "tokenCountByPnlPercent": {
+                            "above500Percent": "3",
+                            "between0And500Percent": "8",
+                            "betweenNeg50And0Percent": "5",
+                            "belowNeg50Percent": "2",
+                        },
+                        "lastActiveTimestamp": "1776995058000",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cursor", "items"]

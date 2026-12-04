@@ -41,15 +41,20 @@ class QuoteAndBuildSwapTransactionResponseDataRouterResultDexRouterListInner(Bas
     from_token: Optional[
         BuildSwapTransactionResponseDataRouterResultDexRouterListInnerFromToken
     ] = Field(default=None, alias="fromToken")
-    from_token_index: Optional[StrictStr] = Field(default=None, alias="fromTokenIndex")
+    from_token_index: Optional[StrictStr] = Field(
+        default=None, alias="fromTokenIndex", json_schema_extra={"examples": ["0"]}
+    )
     to_token: Optional[
         BuildSwapTransactionResponseDataRouterResultDexRouterListInnerToToken
     ] = Field(default=None, alias="toToken")
-    to_token_index: Optional[StrictStr] = Field(default=None, alias="toTokenIndex")
+    to_token_index: Optional[StrictStr] = Field(
+        default=None, alias="toTokenIndex", json_schema_extra={"examples": ["1"]}
+    )
     pool_address: Optional[StrictStr] = Field(
         default=None,
         description="Liquidity pool address/pool ID actually used by this path segment (V2/V3 pools: 0x + 40-hex contract address; V4/Infinity pools: 0x + 64-hex poolId). Pass it to the `excludePools` parameter to exclude this pool from routing. Null when unavailable.",
         alias="poolAddress",
+        json_schema_extra={"examples": ["0x1fb9d973a8381752611a4e17d0de21ff95a1dbd5"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

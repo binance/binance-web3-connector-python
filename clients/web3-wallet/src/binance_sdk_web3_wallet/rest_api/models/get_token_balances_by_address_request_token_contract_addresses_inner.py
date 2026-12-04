@@ -29,10 +29,12 @@ class GetTokenBalancesByAddressRequestTokenContractAddressesInner(BaseModel):
     binance_chain_id: StrictStr = Field(
         description='Unique chain identifier (e.g. "1"=Ethereum, "56"=BSC, "8453"=Base).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_contract_address: StrictStr = Field(
         description="Token contract address. Pass an empty string for the chain's native asset.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["binanceChainId", "tokenContractAddress"]

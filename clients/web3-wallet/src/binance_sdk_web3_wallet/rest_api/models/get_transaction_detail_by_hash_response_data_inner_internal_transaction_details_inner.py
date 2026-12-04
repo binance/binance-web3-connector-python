@@ -29,24 +29,38 @@ class GetTransactionDetailByHashResponseDataInnerInternalTransactionDetailsInner
     """  # noqa: E501
 
     var_from: Optional[StrictStr] = Field(
-        default=None, description="Sender address.", alias="from"
+        default=None,
+        description="Sender address.",
+        alias="from",
+        json_schema_extra={"examples": ["0x1111111254EEB25477B68fb85Ed929f73A960582"]},
     )
-    to: Optional[StrictStr] = Field(default=None, description="Receiver address.")
+    to: Optional[StrictStr] = Field(
+        default=None,
+        description="Receiver address.",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
+    )
     is_from_contract: Optional[StrictBool] = Field(
         default=None,
         description="Whether the sender is a contract.",
         alias="isFromContract",
+        json_schema_extra={"examples": [True]},
     )
     is_to_contract: Optional[StrictBool] = Field(
         default=None,
         description="Whether the receiver is a contract.",
         alias="isToContract",
+        json_schema_extra={"examples": [False]},
     )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Internal call amount."
+        default=None,
+        description="Internal call amount.",
+        json_schema_extra={"examples": ["100000"]},
     )
     tx_status: Optional[StrictStr] = Field(
-        default=None, description="Internal call status.", alias="txStatus"
+        default=None,
+        description="Internal call status.",
+        alias="txStatus",
+        json_schema_extra={"examples": ["success"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

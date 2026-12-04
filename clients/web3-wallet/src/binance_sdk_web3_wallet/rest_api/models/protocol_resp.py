@@ -33,19 +33,25 @@ class ProtocolResp(BaseModel):
         default=None,
         description='Binance chain ID. Plain numeric string for EVM chains (e.g. `"56"` = BNB Smart Chain); non-EVM chains use a `CT_`-prefixed string (e.g. `"CT_501"` = Solana), consistent with the Trading / Transaction APIs. See Supported Chains & Protocols for the supported values.',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["56"]},
     )
     defi_protocol_id: Optional[StrictStr] = Field(
         default=None,
         description="Protocol identifier consistent with `POST /api/v1/defi/data/protocol/list`. Use this value when calling investment/list, transaction endpoints, etc.",
         alias="defiProtocolId",
+        json_schema_extra={"examples": ["helio"]},
     )
     protocol_name: Optional[StrictStr] = Field(
-        default=None, description="Protocol display name.", alias="protocolName"
+        default=None,
+        description="Protocol display name.",
+        alias="protocolName",
+        json_schema_extra={"examples": ["Lista DAO"]},
     )
     protocol_total_value: Optional[StrictStr] = Field(
         default=None,
         description="Total position value in this protocol (USD).",
         alias="protocolTotalValue",
+        json_schema_extra={"examples": ["26.70787419"]},
     )
     pool_list: Optional[List[ProtocolRespPoolListInner]] = Field(
         default=None,

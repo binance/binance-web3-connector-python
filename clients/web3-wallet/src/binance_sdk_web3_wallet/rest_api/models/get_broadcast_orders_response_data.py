@@ -32,9 +32,25 @@ class GetBroadcastOrdersResponseData(BaseModel):
     cursor: Optional[StrictStr] = Field(
         default=None,
         description="Cursor for the next page. Empty string when no more pages.",
+        json_schema_extra={"examples": ["eyJ0aW1lIjoxNzQ4NTk5MDAwMDAwLCJpZCI6Nzh9"]},
     )
     orders: Optional[List[GetBroadcastOrdersResponseDataOrdersInner]] = Field(
-        default=None, description="Order list."
+        default=None,
+        description="Order list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "orderId": "1812345678901234567",
+                        "binanceChainId": "1",
+                        "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                        "txHash": "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890",
+                        "txStatus": "success",
+                        "failReason": "execution reverted: insufficient liquidity",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cursor", "orders"]

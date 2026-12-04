@@ -30,19 +30,25 @@ class GetAddressPortfolioOverviewResponseDataTopPnlTokenListInner(BaseModel):
         default=None,
         description="Token contract address. EVM addresses are lowercase; Solana addresses are case-sensitive.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["PEPE"]},
     )
     token_pn_l_usd: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL for this token, denominated in USD. Positive means profit, negative means loss.",
         alias="tokenPnLUsd",
+        json_schema_extra={"examples": ["1200.50"]},
     )
     token_pn_l_percent: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL percentage for this token. No percent sign included.",
         alias="tokenPnLPercent",
+        json_schema_extra={"examples": ["250.5"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

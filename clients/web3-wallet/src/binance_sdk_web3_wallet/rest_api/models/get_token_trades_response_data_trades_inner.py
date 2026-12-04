@@ -30,36 +30,58 @@ class GetTokenTradesResponseDataTradesInner(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     tx_hash: Optional[StrictStr] = Field(
-        default=None, description="On-chain transaction hash.", alias="txHash"
+        default=None,
+        description="On-chain transaction hash.",
+        alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890"
+            ]
+        },
     )
     user_address: Optional[StrictStr] = Field(
-        default=None, description="Trader wallet address.", alias="userAddress"
+        default=None,
+        description="Trader wallet address.",
+        alias="userAddress",
+        json_schema_extra={"examples": ["0x28c6c06298d514db089934071355e5743bf21d60"]},
     )
     dex_name: Optional[StrictStr] = Field(
         default=None,
         description="Name of the DEX protocol where the trade was executed.",
         alias="dexName",
+        json_schema_extra={"examples": ["Uniswap V3"]},
     )
     type: Optional[StrictStr] = Field(
         default=None,
         description='Trade direction relative to the queried token. "buy" or "sell".',
+        json_schema_extra={"examples": ["buy"]},
     )
     price: Optional[StrictStr] = Field(
-        default=None, description="Trade price, denominated in USD."
+        default=None,
+        description="Trade price, denominated in USD.",
+        json_schema_extra={"examples": ["0.00000702"]},
     )
     volume: Optional[StrictStr] = Field(
-        default=None, description="Trade amount, denominated in USD."
+        default=None,
+        description="Trade amount, denominated in USD.",
+        json_schema_extra={"examples": ["1500.50"]},
     )
     time: Optional[StrictInt] = Field(
-        default=None, description="Trade time, Unix millisecond timestamp."
+        default=None,
+        description="Trade time, Unix millisecond timestamp.",
+        json_schema_extra={"examples": [1748601600000]},
     )
     changed_token_info: Optional[
         List[GetTokenTradesResponseDataTradesInnerChangedTokenInfoInner]
@@ -67,6 +89,17 @@ class GetTokenTradesResponseDataTradesInner(BaseModel):
         default=None,
         description="Token details involved in this trade. [0] = queried token; [1] = paired token.",
         alias="changedTokenInfo",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "amount": "1500000",
+                        "tokenSymbol": "PEPE",
+                        "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

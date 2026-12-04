@@ -27,11 +27,15 @@ class GetAggregatedQuoteResponseDataInnerDexRouterListInnerDexProtocol(BaseModel
     """  # noqa: E501
 
     dex_name: Optional[StrictStr] = Field(
-        default=None, description="DEX protocol name.", alias="dexName"
+        default=None,
+        description="DEX protocol name.",
+        alias="dexName",
+        json_schema_extra={"examples": ["Uniswap V3"]},
     )
     percent: Optional[StrictStr] = Field(
         default=None,
         description="Share of total flow routed through this DEX (2-decimal percentage string).",
+        json_schema_extra={"examples": ["85.99"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["dexName", "percent"]

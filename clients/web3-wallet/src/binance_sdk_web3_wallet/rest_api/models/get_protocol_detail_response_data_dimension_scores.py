@@ -27,26 +27,40 @@ class GetProtocolDetailResponseDataDimensionScores(BaseModel):
     """  # noqa: E501
 
     code_security: Optional[StrictStr] = Field(
-        default=None, description="Code security score.", alias="codeSecurity"
+        default=None,
+        description="Code security score.",
+        alias="codeSecurity",
+        json_schema_extra={"examples": ["95.47"]},
     )
     fundamental_health: Optional[StrictStr] = Field(
-        default=None, description="Fundamental health score.", alias="fundamentalHealth"
+        default=None,
+        description="Fundamental health score.",
+        alias="fundamentalHealth",
+        json_schema_extra={"examples": ["76.7"]},
     )
     operational_resilience: Optional[StrictStr] = Field(
         default=None,
         description="Operational resilience score.",
         alias="operationalResilience",
+        json_schema_extra={"examples": ["94.96"]},
     )
     community_trust: Optional[StrictStr] = Field(
-        default=None, description="Community trust score.", alias="communityTrust"
+        default=None,
+        description="Community trust score.",
+        alias="communityTrust",
+        json_schema_extra={"examples": ["98"]},
     )
     governance_strength: Optional[StrictStr] = Field(
         default=None,
         description="Governance strength score.",
         alias="governanceStrength",
+        json_schema_extra={"examples": ["98"]},
     )
     market_stability: Optional[StrictStr] = Field(
-        default=None, description="Market stability score.", alias="marketStability"
+        default=None,
+        description="Market stability score.",
+        alias="marketStability",
+        json_schema_extra={"examples": ["96"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

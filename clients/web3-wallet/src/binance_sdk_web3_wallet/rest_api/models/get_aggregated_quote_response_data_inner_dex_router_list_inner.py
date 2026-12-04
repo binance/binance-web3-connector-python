@@ -45,6 +45,7 @@ class GetAggregatedQuoteResponseDataInnerDexRouterListInner(BaseModel):
         default=None,
         description="Sell-token index after global de-duplication (string form).",
         alias="fromTokenIndex",
+        json_schema_extra={"examples": ["0"]},
     )
     to_token: Optional[GetAggregatedQuoteResponseDataInnerDexRouterListInnerToToken] = (
         Field(default=None, alias="toToken")
@@ -53,6 +54,7 @@ class GetAggregatedQuoteResponseDataInnerDexRouterListInner(BaseModel):
         default=None,
         description="Buy-token index after global de-duplication (string form).",
         alias="toTokenIndex",
+        json_schema_extra={"examples": ["1"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

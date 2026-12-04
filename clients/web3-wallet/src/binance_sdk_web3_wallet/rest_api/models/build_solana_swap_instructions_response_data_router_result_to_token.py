@@ -27,10 +27,16 @@ class BuildSolanaSwapInstructionsResponseDataRouterResultToToken(BaseModel):
     """  # noqa: E501
 
     token_contract_address: Optional[StrictStr] = Field(
-        default=None, alias="tokenContractAddress"
+        default=None,
+        alias="tokenContractAddress",
+        json_schema_extra={"examples": ["So11111111111111111111111111111111111111112"]},
     )
-    token_symbol: Optional[StrictStr] = Field(default=None, alias="tokenSymbol")
-    decimal: Optional[StrictStr] = None
+    token_symbol: Optional[StrictStr] = Field(
+        default=None, alias="tokenSymbol", json_schema_extra={"examples": ["WSOL"]}
+    )
+    decimal: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["9"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "tokenContractAddress",

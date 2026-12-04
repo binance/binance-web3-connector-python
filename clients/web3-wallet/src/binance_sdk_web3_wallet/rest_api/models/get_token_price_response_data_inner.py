@@ -27,19 +27,26 @@ class GetTokenPriceResponseDataInner(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Unique chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Unique chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0xdac17f958d2ee523a2206206994597c13d831ec7"]},
     )
     price: Optional[StrictStr] = Field(
-        default=None, description="Latest USD price of the token."
+        default=None,
+        description="Latest USD price of the token.",
+        json_schema_extra={"examples": ["1.0002"]},
     )
     time: Optional[StrictInt] = Field(
         default=None,
         description="Token price observation time, Unix millisecond timestamp.",
+        json_schema_extra={"examples": [1748601600000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

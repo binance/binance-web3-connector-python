@@ -35,10 +35,15 @@ class B402SettleRequestV2AllOfPaymentPayloadPayloadPermit2Authorization(BaseMode
     permitted: (
         B402SettleRequestV2AllOfPaymentPayloadPayloadPermit2AuthorizationPermitted
     )
-    var_from: StrictStr = Field(alias="from")
-    spender: StrictStr
-    nonce: StrictStr
-    deadline: StrictStr
+    var_from: StrictStr = Field(
+        alias="from",
+        json_schema_extra={"examples": ["0x5555555555555555555555555555555555555555"]},
+    )
+    spender: StrictStr = Field(
+        json_schema_extra={"examples": ["0x4444444444444444444444444444444444444444"]}
+    )
+    nonce: StrictStr = Field(json_schema_extra={"examples": ["123456789"]})
+    deadline: StrictStr = Field(json_schema_extra={"examples": ["1780000000"]})
     witness: B402SettleRequestV2AllOfPaymentPayloadPayloadPermit2AuthorizationWitness
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

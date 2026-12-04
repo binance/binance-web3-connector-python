@@ -27,11 +27,20 @@ class SimulateTransactionsRequestSolTx(BaseModel):
     """  # noqa: E501
 
     base64_tx: StrictStr = Field(
-        description="Base64-encoded unsigned Solana transaction.", alias="base64Tx"
+        description="Base64-encoded unsigned Solana transaction.",
+        alias="base64Tx",
+        json_schema_extra={
+            "examples": [
+                "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAECAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEAAA=="
+            ]
+        },
     )
     address: Optional[StrictStr] = Field(
         default=None,
         description="Owner / fee-payer Solana address used to attribute balance changes.",
+        json_schema_extra={
+            "examples": ["9Wzo3FQbtaJWQ7AsxLNMy5rgPVVQVGcG2v8CpfrChZNd"]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["base64Tx", "address"]

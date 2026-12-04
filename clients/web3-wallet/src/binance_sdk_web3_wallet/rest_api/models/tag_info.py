@@ -30,6 +30,7 @@ class TagInfo(BaseModel):
         default=None,
         description="True indicates the token is listed on major centralized exchanges or widely recognized by the community.",
         alias="isRecognized",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["isRecognized"]

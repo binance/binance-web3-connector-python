@@ -30,20 +30,26 @@ class BuildSolanaSwapInstructionsResponseDataTx(BaseModel):
         default=None,
         description="User wallet address (transaction sender / fee payer).",
         alias="from",
+        json_schema_extra={
+            "examples": ["J5CBzXpcYn6WR2JBah8zU4Yxct985CAFGwXRcFaX2pbS"]
+        },
     )
     to: Optional[StrictStr] = Field(
         default=None,
         description="Platform Router program address (the swap target program).",
+        json_schema_extra={"examples": ["proVF4pMXVaYqmy4NjniPh4pqKNfMmsihgd4wdkCX3u"]},
     )
     min_receive_amount: Optional[StrictStr] = Field(
         default=None,
         description="Minimum buy-token amount the user accepts at the slippage limit (smallest unit, integer string).",
         alias="minReceiveAmount",
+        json_schema_extra={"examples": ["604365"]},
     )
     slippage_percent: Optional[StrictStr] = Field(
         default=None,
         description="Slippage value applied to this transaction (percentage string).",
         alias="slippagePercent",
+        json_schema_extra={"examples": ["0.5"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

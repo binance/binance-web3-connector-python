@@ -30,11 +30,13 @@ class GetLatestBlockHeightResponseData(BaseModel):
         default=None,
         description="The chain identifier echoed back from the request.",
         alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     block_height: Optional[StrictInt] = Field(
         default=None,
         description="Latest block height (slot for Solana) tracked by the Binance Web3 node. Represented as a 64-bit integer.",
         alias="blockHeight",
+        json_schema_extra={"examples": [21000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["binanceChainId", "blockHeight"]

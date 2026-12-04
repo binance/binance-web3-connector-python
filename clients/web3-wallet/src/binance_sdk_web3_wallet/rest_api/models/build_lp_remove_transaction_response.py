@@ -30,17 +30,25 @@ class BuildLpRemoveTransactionResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictInt] = Field(
-        default=None, description="Business status code. 0 indicates success."
+        default=None,
+        description="Business status code. 0 indicates success.",
+        json_schema_extra={"examples": [0]},
     )
     msg: Optional[StrictStr] = Field(
-        default=None, description="Human-readable status message."
+        default=None,
+        description="Human-readable status message.",
+        json_schema_extra={"examples": ["success"]},
     )
     data: Optional[BuildDeFiDepositTransactionResponseData] = None
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Server timestamp in milliseconds."
+        default=None,
+        description="Server timestamp in milliseconds.",
+        json_schema_extra={"examples": [1748601600000]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Whether the request succeeded (mirrors `code == 0`)."
+        default=None,
+        description="Whether the request succeeded (mirrors `code == 0`).",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]

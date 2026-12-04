@@ -33,12 +33,17 @@ class SimulateTransactionsResponseData(BaseModel):
     """  # noqa: E501
 
     status: Optional[StrictStr] = Field(
-        default=None, description="Predicted execution status."
+        default=None,
+        description="Predicted execution status.",
+        json_schema_extra={"examples": ["SUCCESS"]},
     )
     fail_reason: Optional[StrictStr] = Field(
         default=None,
         description="Failure reason when `status=FAILED`; otherwise null.",
         alias="failReason",
+        json_schema_extra={
+            "examples": ["execution reverted: ERC20InsufficientBalance"]
+        },
     )
     balance_changes: Optional[
         List[SimulateTransactionsResponseDataBalanceChangesInner]
@@ -46,6 +51,18 @@ class SimulateTransactionsResponseData(BaseModel):
         default=None,
         description="Predicted balance changes for the simulated transaction.",
         alias="balanceChanges",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "contractAddress": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                        "tokenType": "ERC20",
+                        "change": "-1000000",
+                        "owner": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    }
+                ]
+            ]
+        },
     )
     allowance_changes: Optional[
         List[SimulateTransactionsResponseDataAllowanceChangesInner]
@@ -53,6 +70,19 @@ class SimulateTransactionsResponseData(BaseModel):
         default=None,
         description="Predicted ERC-20 allowance changes (EVM chains only).",
         alias="allowanceChanges",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenAddress": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                        "owner": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                        "spender": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                        "preAmount": "0",
+                        "postAmount": "1000000",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

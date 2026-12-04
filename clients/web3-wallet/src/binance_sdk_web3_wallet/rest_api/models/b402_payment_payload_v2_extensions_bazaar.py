@@ -26,10 +26,40 @@ class B402PaymentPayloadV2ExtensionsBazaar(BaseModel):
     B402PaymentPayloadV2ExtensionsBazaar
     """  # noqa: E501
 
-    info: Dict[str, Any]
-    var_schema: Dict[str, Any] = Field(alias="schema")
-    route_template: Optional[StrictStr] = Field(default=None, alias="routeTemplate")
-    description: Optional[StrictStr] = None
+    info: Dict[str, Any] = Field(
+        json_schema_extra={"examples": [{"input": {"type": "http", "method": "GET"}}]}
+    )
+    var_schema: Dict[str, Any] = Field(
+        alias="schema",
+        json_schema_extra={
+            "examples": [
+                {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                        "input": {
+                            "type": "object",
+                            "properties": {
+                                "type": {"const": "http"},
+                                "method": {"enum": ["GET"]},
+                            },
+                            "required": ["type", "method"],
+                        }
+                    },
+                    "required": ["input"],
+                }
+            ]
+        },
+    )
+    route_template: Optional[StrictStr] = Field(
+        default=None,
+        alias="routeTemplate",
+        json_schema_extra={"examples": ["/v1/weather/:city"]},
+    )
+    description: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["Hourly weather forecast by city"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "info",

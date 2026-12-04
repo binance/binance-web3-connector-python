@@ -27,46 +27,74 @@ class GetDexTradeHistoryResponseDataTransactionListInner(BaseModel):
     """  # noqa: E501
 
     type: Optional[StrictStr] = Field(
-        default=None, description="Trade type. 1=Buy, 2=Sell."
+        default=None,
+        description="Trade type. 1=Buy, 2=Sell.",
+        json_schema_extra={"examples": ["1"]},
     )
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Unique chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Unique chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address. EVM addresses are lowercase; Solana addresses are case-sensitive.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["PEPE"]},
     )
     value_usd: Optional[StrictStr] = Field(
         default=None,
         description="Transaction value, denominated in USD.",
         alias="valueUsd",
+        json_schema_extra={"examples": ["312.329"]},
     )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Token quantity involved in this transaction (token units).",
+        json_schema_extra={"examples": ["18580000"]},
     )
     price: Optional[StrictStr] = Field(
         default=None,
         description="Execution price of this transaction, denominated in USD.",
+        json_schema_extra={"examples": ["0.000016807"]},
     )
     market_cap: Optional[StrictStr] = Field(
         default=None,
         description="Token market cap at the time of this transaction, denominated in USD.",
         alias="marketCap",
+        json_schema_extra={"examples": ["168070.50"]},
     )
     tx_hash: Optional[StrictStr] = Field(
-        default=None, description="On-chain transaction hash.", alias="txHash"
+        default=None,
+        description="On-chain transaction hash.",
+        alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0x3a2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b"
+            ]
+        },
     )
     chain_logo_url: Optional[StrictStr] = Field(
-        default=None, description="Chain logo image URL.", alias="chainLogoUrl"
+        default=None,
+        description="Chain logo image URL.",
+        alias="chainLogoUrl",
+        json_schema_extra={
+            "examples": [
+                "https://onchainos.bnbstatic.com/image/admin_mgs_image_upload/20250228/b549e557-76ca-4873-88ef-3a107cf2c9fe.png"
+            ]
+        },
     )
     time: Optional[StrictStr] = Field(
         default=None,
         description="Transaction on-chain time, Unix millisecond timestamp.",
+        json_schema_extra={"examples": ["1714000000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

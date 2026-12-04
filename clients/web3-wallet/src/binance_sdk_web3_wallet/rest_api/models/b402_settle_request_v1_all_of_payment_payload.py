@@ -30,8 +30,8 @@ class B402SettleRequestV1AllOfPaymentPayload(BaseModel):
     """  # noqa: E501
 
     x402_version: StrictInt = Field(alias="x402Version")
-    scheme: StrictStr
-    network: StrictStr
+    scheme: StrictStr = Field(json_schema_extra={"examples": ["exact"]})
+    network: StrictStr = Field(json_schema_extra={"examples": ["eip155:56"]})
     payload: B402SettleRequestV2AllOfPaymentPayloadPayload
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["x402Version", "scheme", "network", "payload"]

@@ -27,7 +27,13 @@ class GetGasLimitRequestSolTx(BaseModel):
     """  # noqa: E501
 
     base64_tx: StrictStr = Field(
-        description="Base64-encoded unsigned Solana transaction.", alias="base64Tx"
+        description="Base64-encoded unsigned Solana transaction.",
+        alias="base64Tx",
+        json_schema_extra={
+            "examples": [
+                "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAECAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEAAA=="
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["base64Tx"]

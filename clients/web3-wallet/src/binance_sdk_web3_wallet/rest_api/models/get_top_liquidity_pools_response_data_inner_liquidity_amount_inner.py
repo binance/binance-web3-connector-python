@@ -27,23 +27,36 @@ class GetTopLiquidityPoolsResponseDataInnerLiquidityAmountInner(BaseModel):
     """  # noqa: E501
 
     token_amount: Optional[StrictStr] = Field(
-        default=None, description="Token amount in the pool.", alias="tokenAmount"
+        default=None,
+        description="Token amount in the pool.",
+        alias="tokenAmount",
+        json_schema_extra={"examples": ["1500000000"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["PEPE"]},
     )
     token_name: Optional[StrictStr] = Field(
-        default=None, description="Token full name.", alias="tokenName"
+        default=None,
+        description="Token full name.",
+        alias="tokenName",
+        json_schema_extra={"examples": ["Pepe"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     token_logo_url: Optional[StrictStr] = Field(
         default=None,
         description="Token logo link. Null when no logo.",
         alias="tokenLogoUrl",
+        json_schema_extra={
+            "examples": ["https://static.onchainos.com/tokens/pepe.png"]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

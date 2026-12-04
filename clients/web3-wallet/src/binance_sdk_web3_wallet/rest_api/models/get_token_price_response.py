@@ -29,13 +29,32 @@ class GetTokenPriceResponse(BaseModel):
     GetTokenPriceResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[List[GetTokenPriceResponseDataInner]] = Field(
-        default=None, description="One price entry per requested token."
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    data: Optional[List[GetTokenPriceResponseDataInner]] = Field(
+        default=None,
+        description="One price entry per requested token.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "tokenContractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                        "price": "1.0002",
+                        "time": 1748601600000,
+                    }
+                ]
+            ]
+        },
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

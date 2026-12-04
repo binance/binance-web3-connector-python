@@ -30,11 +30,17 @@ class BroadcastTransactionsResponseData(BaseModel):
         default=None,
         description="Internal order identifier. Use this to query on-chain status via the post-transaction service.",
         alias="orderId",
+        json_schema_extra={"examples": ["1812345678901234567"]},
     )
     tx_hash: Optional[StrictStr] = Field(
         default=None,
         description="On-chain transaction hash. EVM chains return a hex hash; Tron returns a base58check hash; Solana returns a base58 hash.",
         alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890"
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId", "txHash"]

@@ -27,45 +27,62 @@ class GetTrackedTradesResponseDataTradesInner(BaseModel):
     """  # noqa: E501
 
     tx_hash: Optional[StrictStr] = Field(
-        default=None, description="On-chain transaction hash.", alias="txHash"
+        default=None,
+        description="On-chain transaction hash.",
+        alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0x3a2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b"
+            ]
+        },
     )
     wallet_address: Optional[StrictStr] = Field(
         default=None,
         description="Wallet address that initiated this trade. EVM addresses are lowercase; Solana addresses are case-sensitive.",
         alias="walletAddress",
+        json_schema_extra={"examples": ["0x28c6c06298d514db089934071355e5743bf21d60"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Symbol of the traded token.", alias="tokenSymbol"
+        default=None,
+        description="Symbol of the traded token.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["PEPE"]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Contract address of the traded token. EVM addresses are lowercase; Solana addresses are case-sensitive.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     binance_chain_id: Optional[StrictStr] = Field(
         default=None,
         description="Unique chain identifier of the traded token.",
         alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_price: Optional[StrictStr] = Field(
         default=None,
         description="Token price at the time of this trade, denominated in USD.",
         alias="tokenPrice",
+        json_schema_extra={"examples": ["0.00153"]},
     )
     market_cap: Optional[StrictStr] = Field(
         default=None,
         description="Token market cap at the time of this trade, denominated in USD.",
         alias="marketCap",
+        json_schema_extra={"examples": ["1534835.38"]},
     )
     trade_type: Optional[StrictStr] = Field(
         default=None,
         description="Trade type. 1=Buy, 2=Sell, 3=Add position, 4=Reduce position, 5=Open position, 6=Close position, 7=Transfer in, 8=Transfer out.",
         alias="tradeType",
+        json_schema_extra={"examples": ["1"]},
     )
     trade_time: Optional[StrictStr] = Field(
         default=None,
         description="On-chain time of this trade, Unix millisecond timestamp.",
         alias="tradeTime",
+        json_schema_extra={"examples": ["1777113793000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

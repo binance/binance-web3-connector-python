@@ -27,12 +27,16 @@ class GetLeaderboardResponseDataItemsInnerDailyPnlInner(BaseModel):
     """  # noqa: E501
 
     var_date: Optional[StrictStr] = Field(
-        default=None, description="Date in YYYY-MM-DD format.", alias="date"
+        default=None,
+        description="Date in YYYY-MM-DD format.",
+        alias="date",
+        json_schema_extra={"examples": ["2026-04-25"]},
     )
     pnl_usd: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL for this day, denominated in USD.",
         alias="pnlUsd",
+        json_schema_extra={"examples": ["12000.50"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["date", "pnlUsd"]

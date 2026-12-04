@@ -42,50 +42,79 @@ class DefiProtocolInfoDto(BaseModel):
     """  # noqa: E501
 
     defi_protocol_id: Optional[StrictStr] = Field(
-        default=None, description="DeFi protocol identifier.", alias="defiProtocolId"
+        default=None,
+        description="DeFi protocol identifier.",
+        alias="defiProtocolId",
+        json_schema_extra={"examples": ["pancakeswap3"]},
     )
     protocol_name: Optional[StrictStr] = Field(
-        default=None, description="Protocol display name.", alias="protocolName"
+        default=None,
+        description="Protocol display name.",
+        alias="protocolName",
+        json_schema_extra={"examples": ["PancakeSwap"]},
     )
     protocol_logo: Optional[StrictStr] = Field(
         default=None,
         description="Protocol logo image URL (full URL under `https://bin.bnbstatic.com`).",
         alias="protocolLogo",
+        json_schema_extra={
+            "examples": [
+                "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20250527/06ab0ee1-8382-4416-9395-15446112b09b.png"
+            ]
+        },
     )
     description: Optional[StrictStr] = Field(
         default=None,
         description="Protocol description (already translated; quote as-is).",
+        json_schema_extra={
+            "examples": [
+                "PancakeSwap is a decentralized exchange (DEX) built on BNB Chain that utilizes an automated market making (AMM) system."
+            ]
+        },
     )
     website_url: Optional[StrictStr] = Field(
-        default=None, description="Official website URL.", alias="websiteUrl"
+        default=None,
+        description="Official website URL.",
+        alias="websiteUrl",
+        json_schema_extra={"examples": ["https://pancakeswap.finance/"]},
     )
     invest_type: Optional[List[StrictStr]] = Field(
         default=None,
         description="Investment types supported by this protocol — an array here (a protocol may support several). Note: the investment-level investType (in investment list/detail) is a single string. Known values: Earn, LiquidityPool.",
         alias="investType",
+        json_schema_extra={"examples": [["LiquidityPool"]]},
     )
     supported_chains: Optional[List[StrictStr]] = Field(
         default=None,
         description="Supported Binance chain IDs.",
         alias="supportedChains",
+        json_schema_extra={"examples": [["56", "1", "CT_501"]]},
     )
     tvl: Optional[StrictStr] = Field(
         default=None,
         description="Total value locked (USD). String, raw precision from the data source.",
+        json_schema_extra={"examples": ["290233074"]},
     )
     tags: Optional[List[StrictStr]] = Field(
-        default=None, description="Protocol tags / categories."
+        default=None,
+        description="Protocol tags / categories.",
+        json_schema_extra={"examples": [["DeFi", "DEX"]]},
     )
     founded: Optional[StrictStr] = Field(
-        default=None, description="Founding year (YYYY)."
+        default=None,
+        description="Founding year (YYYY).",
+        json_schema_extra={"examples": ["2020"]},
     )
     fdv: Optional[StrictStr] = Field(
-        default=None, description="Fully diluted valuation."
+        default=None,
+        description="Fully diluted valuation.",
+        json_schema_extra={"examples": ["510239911.86046"]},
     )
     total_funding: Optional[StrictStr] = Field(
         default=None,
         description="Total funding raised. Null when not disclosed.",
         alias="totalFunding",
+        json_schema_extra={"examples": ["totalFunding"]},
     )
     social_links: Optional[DefiProtocolInfoDtoSocialLinks] = Field(
         default=None, alias="socialLinks"
@@ -100,6 +129,7 @@ class DefiProtocolInfoDto(BaseModel):
         default=None,
         description="Overall CertiK security score.",
         alias="securityScore",
+        json_schema_extra={"examples": ["92.33"]},
     )
     dimension_scores: Optional[DefiProtocolInfoDtoDimensionScores] = Field(
         default=None, alias="dimensionScores"
@@ -107,6 +137,14 @@ class DefiProtocolInfoDto(BaseModel):
     highlights: Optional[List[StrictStr]] = Field(
         default=None,
         description="Protocol highlights (already translated; quote as-is).",
+        json_schema_extra={
+            "examples": [
+                [
+                    "Project has security audits",
+                    "Code repo health is in excellent condition",
+                ]
+            ]
+        },
     )
     faq: Optional[List[DefiProtocolInfoDtoFaqInner]] = Field(
         default=None,

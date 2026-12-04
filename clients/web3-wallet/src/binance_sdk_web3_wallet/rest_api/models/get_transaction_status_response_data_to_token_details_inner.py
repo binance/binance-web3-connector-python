@@ -26,12 +26,19 @@ class GetTransactionStatusResponseDataToTokenDetailsInner(BaseModel):
     GetTransactionStatusResponseDataToTokenDetailsInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCB"]}
+    )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Token amount in the smallest unit (integer string)."
+        default=None,
+        description="Token amount in the smallest unit (integer string).",
+        json_schema_extra={"examples": ["22500000000000"]},
     )
     token_address: Optional[StrictStr] = Field(
-        default=None, description="Token contract address.", alias="tokenAddress"
+        default=None,
+        description="Token contract address.",
+        alias="tokenAddress",
+        json_schema_extra={"examples": ["0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "amount", "tokenAddress"]

@@ -39,23 +39,29 @@ class GetAddressPortfolioOverviewResponseData(BaseModel):
         default=None,
         description="Total realized PnL within the time frame, denominated in USD. Positive means profit, negative means loss.",
         alias="realizedPnlUsd",
+        json_schema_extra={"examples": ["4670.50"]},
     )
     realized_pnl_percent: Optional[StrictStr] = Field(
         default=None,
         description='Realized PnL percentage within the time frame. "16.44" means +16.44%. No percent sign included.',
         alias="realizedPnlPercent",
+        json_schema_extra={"examples": ["16.44"]},
     )
     daily_pnl: Optional[List[GetAddressPortfolioOverviewResponseDataDailyPnlInner]] = (
         Field(
             default=None,
             description="Daily realized PnL breakdown, sorted by date descending (most recent first). Number of entries matches the timeFrame.",
             alias="dailyPnl",
+            json_schema_extra={
+                "examples": [[{"date": "2026-04-25", "pnlUsd": "120.50"}]]
+            },
         )
     )
     win_rate: Optional[StrictStr] = Field(
         default=None,
         description='Win rate within the time frame. "61.11" means 61.11%. No percent sign included.',
         alias="winRate",
+        json_schema_extra={"examples": ["61.11"]},
     )
     token_count_by_pnl_percent: Optional[
         GetAddressPortfolioOverviewResponseDataTokenCountByPnlPercent
@@ -64,41 +70,49 @@ class GetAddressPortfolioOverviewResponseData(BaseModel):
         default=None,
         description="Number of buy transactions within the time frame.",
         alias="buyTxCount",
+        json_schema_extra={"examples": ["145"]},
     )
     sell_tx_count: Optional[StrictStr] = Field(
         default=None,
         description="Number of sell transactions within the time frame.",
         alias="sellTxCount",
+        json_schema_extra={"examples": ["132"]},
     )
     total_token_count: Optional[StrictStr] = Field(
         default=None,
         description="Total number of distinct tokens traded within the time frame.",
         alias="totalTokenCount",
+        json_schema_extra={"examples": ["73"]},
     )
     buy_tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Total buy volume within the time frame, denominated in USD.",
         alias="buyTxVolume",
+        json_schema_extra={"examples": ["15000.50"]},
     )
     sell_tx_volume: Optional[StrictStr] = Field(
         default=None,
         description="Total sell volume within the time frame, denominated in USD.",
         alias="sellTxVolume",
+        json_schema_extra={"examples": ["12000.30"]},
     )
     avg_buy_value_usd: Optional[StrictStr] = Field(
         default=None,
         description="Average buy value per transaction within the time frame, denominated in USD.",
         alias="avgBuyValueUsd",
+        json_schema_extra={"examples": ["86.71"]},
     )
     top3_pnl_token_sum_usd: Optional[StrictStr] = Field(
         default=None,
         description="Total realized PnL of the top 3 profit tokens, denominated in USD.",
         alias="top3PnlTokenSumUsd",
+        json_schema_extra={"examples": ["3200.00"]},
     )
     top3_pnl_token_percent: Optional[StrictStr] = Field(
         default=None,
         description="Percentage of total realized PnL contributed by the top 3 profit tokens. No percent sign included.",
         alias="top3PnlTokenPercent",
+        json_schema_extra={"examples": ["68.52"]},
     )
     top_pnl_token_list: Optional[
         List[GetAddressPortfolioOverviewResponseDataTopPnlTokenListInner]
@@ -106,6 +120,18 @@ class GetAddressPortfolioOverviewResponseData(BaseModel):
         default=None,
         description="Top 3 tokens by realized PnL. Returns fewer items if fewer than 3 tokens were traded.",
         alias="topPnlTokenList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenContractAddress": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+                        "tokenSymbol": "PEPE",
+                        "tokenPnLUsd": "1200.50",
+                        "tokenPnLPercent": "250.5",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

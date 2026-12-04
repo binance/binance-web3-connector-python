@@ -26,10 +26,23 @@ class B402VerifyResponseV2Data(BaseModel):
     B402VerifyResponseV2Data
     """  # noqa: E501
 
-    is_valid: StrictBool = Field(alias="isValid")
-    payer: Optional[StrictStr] = None
-    invalid_reason: Optional[StrictStr] = Field(default=None, alias="invalidReason")
-    invalid_message: Optional[StrictStr] = Field(default=None, alias="invalidMessage")
+    is_valid: StrictBool = Field(
+        alias="isValid", json_schema_extra={"examples": [True]}
+    )
+    payer: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0x5555555555555555555555555555555555555555"]},
+    )
+    invalid_reason: Optional[StrictStr] = Field(
+        default=None,
+        alias="invalidReason",
+        json_schema_extra={"examples": ["invalid_payload"]},
+    )
+    invalid_message: Optional[StrictStr] = Field(
+        default=None,
+        alias="invalidMessage",
+        json_schema_extra={"examples": ["invalidMessage"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "isValid",

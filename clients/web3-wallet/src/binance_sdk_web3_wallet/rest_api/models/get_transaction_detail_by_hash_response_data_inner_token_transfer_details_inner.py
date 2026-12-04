@@ -27,27 +27,43 @@ class GetTransactionDetailByHashResponseDataInnerTokenTransferDetailsInner(BaseM
     """  # noqa: E501
 
     var_from: Optional[StrictStr] = Field(
-        default=None, description="Sender address.", alias="from"
+        default=None,
+        description="Sender address.",
+        alias="from",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
     )
-    to: Optional[StrictStr] = Field(default=None, description="Receiver address.")
+    to: Optional[StrictStr] = Field(
+        default=None,
+        description="Receiver address.",
+        json_schema_extra={"examples": ["0x1111111254EEB25477B68fb85Ed929f73A960582"]},
+    )
     is_from_contract: Optional[StrictBool] = Field(
         default=None,
         description="Whether the sender is a contract.",
         alias="isFromContract",
+        json_schema_extra={"examples": [False]},
     )
     is_to_contract: Optional[StrictBool] = Field(
         default=None,
         description="Whether the receiver is a contract.",
         alias="isToContract",
+        json_schema_extra={"examples": [True]},
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0xdAC17F958D2ee523a2206206994597C13D831ec7"]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="Token ticker.")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Token ticker.",
+        json_schema_extra={"examples": ["USDT"]},
+    )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Transfer amount (smallest unit, decimal string)."
+        default=None,
+        description="Transfer amount (smallest unit, decimal string).",
+        json_schema_extra={"examples": ["1500000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

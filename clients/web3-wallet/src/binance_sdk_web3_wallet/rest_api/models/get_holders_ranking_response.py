@@ -29,13 +29,45 @@ class GetHoldersRankingResponse(BaseModel):
     GetHoldersRankingResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[List[GetHoldersRankingResponseDataInner]] = Field(
-        default=None, description="Holder list."
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
     )
-    timestamp: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    data: Optional[List[GetHoldersRankingResponseDataInner]] = Field(
+        default=None,
+        description="Holder list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "holderWalletAddress": "0x28c6c06298d514db089934071355e5743bf21d60",
+                        "holdAmount": "18580000",
+                        "holdingPercent": "5.23",
+                        "nativeTokenSymbol": "ETH",
+                        "nativeTokenBalance": "12.5",
+                        "boughtAmount": "18580000",
+                        "avgBuyPrice": "0.000105",
+                        "soldAmount": "15000000",
+                        "avgSellPrice": "0.000195",
+                        "maxHoldAmount": "30000000",
+                        "lastTradeTime": 1716892020000,
+                        "realizedPnlUsd": "1277.84",
+                        "fundingSource": "0x28c6c06298d514db089934071355e5743bf21d60",
+                        "fundingSourceLabel": {"tagName": "cex", "tagValue": "Binance"},
+                        "fundingSourceHash": "0x3a2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b",
+                        "fundingSourceTime": 1714000000000,
+                        "fundingSourceAmount": "0.5",
+                    }
+                ]
+            ]
+        },
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748601600000]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data", "timestamp", "success"]
 

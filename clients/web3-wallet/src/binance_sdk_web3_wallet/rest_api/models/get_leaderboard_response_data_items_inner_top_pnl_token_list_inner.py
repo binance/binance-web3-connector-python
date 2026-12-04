@@ -30,22 +30,33 @@ class GetLeaderboardResponseDataItemsInnerTopPnlTokenListInner(BaseModel):
         default=None,
         description="Token contract address. EVM addresses are lowercase; Solana addresses are case-sensitive.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0xdac17f958d2ee523a2206206994597c13d831ec7"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["USDT"]},
     )
     token_logo_url: Optional[StrictStr] = Field(
-        default=None, description="Token logo URL.", alias="tokenLogoUrl"
+        default=None,
+        description="Token logo URL.",
+        alias="tokenLogoUrl",
+        json_schema_extra={
+            "examples": ["https://static.onchainos.com/tokens/usdt.png"]
+        },
     )
     token_pn_l_usd: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL for this token, denominated in USD. Positive means profit, negative means loss.",
         alias="tokenPnLUsd",
+        json_schema_extra={"examples": ["5000.50"]},
     )
     token_pn_l_percent: Optional[StrictStr] = Field(
         default=None,
         description="Realized PnL percentage for this token. No percent sign included.",
         alias="tokenPnLPercent",
+        json_schema_extra={"examples": ["250.5"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

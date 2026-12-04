@@ -30,14 +30,32 @@ class SearchRwaTokenResponseDataInner(BaseModel):
     """  # noqa: E501
 
     ticker: Optional[StrictStr] = Field(
-        default=None, description="Matched stock ticker symbol."
+        default=None,
+        description="Matched stock ticker symbol.",
+        json_schema_extra={"examples": ["NVDA"]},
     )
     company_name: Optional[StrictStr] = Field(
-        default=None, description="Company English name.", alias="companyName"
+        default=None,
+        description="Company English name.",
+        alias="companyName",
+        json_schema_extra={"examples": ["NVIDIA Corporation"]},
     )
     assets: Optional[List[SearchRwaTokenResponseDataInnerAssetsInner]] = Field(
         default=None,
         description="Tokenized assets for this ticker across platforms and chains.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "platformId": "ondo",
+                        "binanceChainId": "56",
+                        "tokenContractAddress": "0xa9ee28c80f960b889dfbd1902055218cba016f75",
+                        "tokenSymbol": "NVDAon",
+                        "assetType": 1,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["ticker", "companyName", "assets"]

@@ -39,52 +39,87 @@ class GetTransactionDetailByHashResponseDataInner(BaseModel):
     """  # noqa: E501
 
     chain_index: Optional[StrictStr] = Field(
-        default=None, description="Chain identifier.", alias="chainIndex"
+        default=None,
+        description="Chain identifier.",
+        alias="chainIndex",
+        json_schema_extra={"examples": ["1"]},
     )
     height: Optional[StrictStr] = Field(
-        default=None, description="Block height (decimal string)."
+        default=None,
+        description="Block height (decimal string).",
+        json_schema_extra={"examples": ["39812345"]},
     )
     tx_time: Optional[StrictStr] = Field(
         default=None,
         description="Transaction time (Unix milliseconds, string form).",
         alias="txTime",
+        json_schema_extra={"examples": ["1748601600000"]},
     )
     txhash: Optional[StrictStr] = Field(
-        default=None, description="On-chain transaction hash."
+        default=None,
+        description="On-chain transaction hash.",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890"
+            ]
+        },
     )
     tx_status: Optional[StrictStr] = Field(
         default=None,
         description='Transaction status. One of: "success", "fail", "pending".',
         alias="txStatus",
+        json_schema_extra={"examples": ["success"]},
     )
     gas_limit: Optional[StrictStr] = Field(
-        default=None, description="Gas limit (decimal string).", alias="gasLimit"
+        default=None,
+        description="Gas limit (decimal string).",
+        alias="gasLimit",
+        json_schema_extra={"examples": ["200000"]},
     )
     gas_used: Optional[StrictStr] = Field(
-        default=None, description="Gas actually consumed.", alias="gasUsed"
+        default=None,
+        description="Gas actually consumed.",
+        alias="gasUsed",
+        json_schema_extra={"examples": ["150000"]},
     )
     gas_price: Optional[StrictStr] = Field(
-        default=None, description="Gas price (wei, decimal string).", alias="gasPrice"
+        default=None,
+        description="Gas price (wei, decimal string).",
+        alias="gasPrice",
+        json_schema_extra={"examples": ["5000000000"]},
     )
     tx_fee: Optional[StrictStr] = Field(
         default=None,
         description="Transaction fee in the chain's native token.",
         alias="txFee",
+        json_schema_extra={"examples": ["0.000750"]},
     )
-    nonce: Optional[StrictStr] = Field(default=None, description="Sender nonce.")
-    amount: Optional[StrictStr] = Field(default=None, description="Transaction amount.")
+    nonce: Optional[StrictStr] = Field(
+        default=None,
+        description="Sender nonce.",
+        json_schema_extra={"examples": ["42"]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Transaction amount.",
+        json_schema_extra={"examples": ["1500000"]},
+    )
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Symbol of the transferred asset."
+        default=None,
+        description="Symbol of the transferred asset.",
+        json_schema_extra={"examples": ["USDT"]},
     )
     method_id: Optional[StrictStr] = Field(
         default=None,
         description="Contract method ID (function selector). Null for plain native-token transfers.",
         alias="methodId",
+        json_schema_extra={"examples": ["0xa9059cbb"]},
     )
     l1_origin_hash: Optional[StrictStr] = Field(
         default=None,
         description="L1 origin transaction hash for rollup / L2 transactions; null otherwise.",
         alias="l1OriginHash",
+        json_schema_extra={"examples": ["0xdef456..."]},
     )
     from_details: Optional[
         List[GetTransactionDetailByHashResponseDataInnerFromDetailsInner]
@@ -92,6 +127,20 @@ class GetTransactionDetailByHashResponseDataInner(BaseModel):
         default=None,
         description="Transaction inputs (sender details).",
         alias="fromDetails",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                        "vinIndex": "0",
+                        "preVoutIndex": "1",
+                        "txHash": "0xpreabc...",
+                        "isContract": False,
+                        "amount": "1500000",
+                    }
+                ]
+            ]
+        },
     )
     to_details: Optional[
         List[GetTransactionDetailByHashResponseDataInnerToDetailsInner]
@@ -99,6 +148,18 @@ class GetTransactionDetailByHashResponseDataInner(BaseModel):
         default=None,
         description="Transaction outputs (receiver details).",
         alias="toDetails",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                        "voutIndex": "0",
+                        "isContract": True,
+                        "amount": "1500000",
+                    }
+                ]
+            ]
+        },
     )
     internal_transaction_details: Optional[
         List[GetTransactionDetailByHashResponseDataInnerInternalTransactionDetailsInner]
@@ -106,6 +167,20 @@ class GetTransactionDetailByHashResponseDataInner(BaseModel):
         default=None,
         description="Internal transaction details.",
         alias="internalTransactionDetails",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "from": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                        "to": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                        "isFromContract": True,
+                        "isToContract": False,
+                        "amount": "100000",
+                        "txStatus": "success",
+                    }
+                ]
+            ]
+        },
     )
     token_transfer_details: Optional[
         List[GetTransactionDetailByHashResponseDataInnerTokenTransferDetailsInner]
@@ -113,6 +188,21 @@ class GetTransactionDetailByHashResponseDataInner(BaseModel):
         default=None,
         description="Token transfer details emitted by this transaction.",
         alias="tokenTransferDetails",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                        "to": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                        "isFromContract": False,
+                        "isToContract": True,
+                        "tokenContractAddress": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                        "symbol": "USDT",
+                        "amount": "1500000",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

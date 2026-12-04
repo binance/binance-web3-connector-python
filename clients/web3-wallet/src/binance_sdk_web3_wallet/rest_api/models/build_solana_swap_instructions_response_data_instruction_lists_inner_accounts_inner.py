@@ -29,15 +29,23 @@ class BuildSolanaSwapInstructionsResponseDataInstructionListsInnerAccountsInner(
     """  # noqa: E501
 
     pubkey: Optional[StrictStr] = Field(
-        default=None, description="Account public key (Base58)."
+        default=None,
+        description="Account public key (Base58).",
+        json_schema_extra={
+            "examples": ["J5CBzXpcYn6WR2JBah8zU4Yxct985CAFGwXRcFaX2pbS"]
+        },
     )
     is_signer: Optional[StrictBool] = Field(
         default=None,
         description="Whether the account must sign the transaction.",
         alias="isSigner",
+        json_schema_extra={"examples": [False]},
     )
     is_writable: Optional[StrictBool] = Field(
-        default=None, description="Whether the account is writable.", alias="isWritable"
+        default=None,
+        description="Whether the account is writable.",
+        alias="isWritable",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["pubkey", "isSigner", "isWritable"]

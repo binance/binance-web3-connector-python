@@ -30,122 +30,171 @@ class GetHotTokenListResponseDataItemsInner(BaseModel):
         default=None,
         description="Unique identifier of the chain.",
         alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["PEPE"]},
     )
     token_logo_url: Optional[StrictStr] = Field(
-        default=None, description="Token logo URL.", alias="tokenLogoUrl"
+        default=None,
+        description="Token logo URL.",
+        alias="tokenLogoUrl",
+        json_schema_extra={
+            "examples": ["https://static.onchainos.com/tokens/pepe.png"]
+        },
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]},
     )
     market_cap: Optional[StrictStr] = Field(
-        default=None, description="Market cap, denominated in USD.", alias="marketCap"
+        default=None,
+        description="Market cap, denominated in USD.",
+        alias="marketCap",
+        json_schema_extra={"examples": ["5830000.50"]},
     )
     volume: Optional[StrictStr] = Field(
         default=None,
         description="Trading volume within the specified time, denominated in USD.",
+        json_schema_extra={"examples": ["1250000.30"]},
     )
     change: Optional[StrictStr] = Field(
         default=None,
         description='Price change percentage within the specified time. "-5.23" means a 5.23% decrease.',
+        json_schema_extra={"examples": ["12.5"]},
     )
     unique_traders: Optional[StrictStr] = Field(
         default=None,
         description="Number of unique trading addresses.",
         alias="uniqueTraders",
+        json_schema_extra={"examples": ["2341"]},
     )
     buy_txs: Optional[StrictStr] = Field(
-        default=None, description="Buy transaction count.", alias="buyTxs"
+        default=None,
+        description="Buy transaction count.",
+        alias="buyTxs",
+        json_schema_extra={"examples": ["1523"]},
     )
     sell_txs: Optional[StrictStr] = Field(
-        default=None, description="Sell transaction count.", alias="sellTxs"
+        default=None,
+        description="Sell transaction count.",
+        alias="sellTxs",
+        json_schema_extra={"examples": ["987"]},
     )
     txs: Optional[StrictStr] = Field(
-        default=None, description="Total transaction count."
+        default=None,
+        description="Total transaction count.",
+        json_schema_extra={"examples": ["2510"]},
     )
     liquidity: Optional[StrictStr] = Field(
-        default=None, description="Liquidity, denominated in USD."
+        default=None,
+        description="Liquidity, denominated in USD.",
+        json_schema_extra={"examples": ["680000.00"]},
     )
     price: Optional[StrictStr] = Field(
-        default=None, description="Token price, denominated in USD."
+        default=None,
+        description="Token price, denominated in USD.",
+        json_schema_extra={"examples": ["0.00000702"]},
     )
-    holders: Optional[StrictStr] = Field(default=None, description="Holder count.")
+    holders: Optional[StrictStr] = Field(
+        default=None,
+        description="Holder count.",
+        json_schema_extra={"examples": ["45832"]},
+    )
     inflow_usd: Optional[StrictStr] = Field(
         default=None,
         description="Net inflow, denominated in USD. Positive means net inflow, negative means net outflow.",
         alias="inflowUsd",
+        json_schema_extra={"examples": ["125000.50"]},
     )
     dev_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Developer holding percentage. "5.23" means 5.23%.',
         alias="devHoldingPercent",
+        json_schema_extra={"examples": ["5.5"]},
     )
     bn_holder_count: Optional[StrictStr] = Field(
         default=None,
         description="Number of Binance MPC wallets holding this token.",
         alias="bnHolderCount",
+        json_schema_extra={"examples": ["1203"]},
     )
     top10_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Top 10 addresses holding percentage. "35.2" means 35.2%.',
         alias="top10HoldingPercent",
+        json_schema_extra={"examples": ["35.2"]},
     )
     sniper_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Sniper holding percentage. "8.3" means 8.3%.',
         alias="sniperHoldingPercent",
+        json_schema_extra={"examples": ["8.3"]},
     )
     pro_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Professional holder percentage. "12.1" means 12.1%.',
         alias="proHoldingPercent",
+        json_schema_extra={"examples": ["12.1"]},
     )
     fresh_wallet_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Fresh wallet holding percentage. "3.5" means 3.5%.',
         alias="freshWalletHoldingPercent",
+        json_schema_extra={"examples": ["3.5"]},
     )
     smart_money_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Smart money holding percentage. "1.52" means 1.52%.',
         alias="smartMoneyHoldingPercent",
+        json_schema_extra={"examples": ["1.52"]},
     )
     kol_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='KOL holding percentage. "6.5" means 6.5%.',
         alias="kolHoldingPercent",
+        json_schema_extra={"examples": ["6.5"]},
     )
     insider_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Insider holding percentage. "2.8" means 2.8%.',
         alias="insiderHoldingPercent",
+        json_schema_extra={"examples": ["2.8"]},
     )
     bundler_holding_percent: Optional[StrictStr] = Field(
         default=None,
         description='Bundler holding percentage. "6.2" means 6.2%.',
         alias="bundlerHoldingPercent",
+        json_schema_extra={"examples": ["6.2"]},
     )
     dev_created_token_count: Optional[StrictStr] = Field(
         default=None,
         description="Developer-created token count.",
         alias="devCreatedTokenCount",
+        json_schema_extra={"examples": ["3"]},
     )
     dev_migrated_token_count: Optional[StrictStr] = Field(
         default=None,
         description="Developer-migrated token count.",
         alias="devMigratedTokenCount",
+        json_schema_extra={"examples": ["1"]},
     )
     dev_migrated_token_percent: Optional[StrictStr] = Field(
         default=None,
         description='Developer migrated token percentage. "33.3" means 33.3%.',
         alias="devMigratedTokenPercent",
+        json_schema_extra={"examples": ["33.3"]},
     )
     token_tags: Optional[List[StrictStr]] = Field(
-        default=None, description="Token tags.", alias="tokenTags"
+        default=None,
+        description="Token tags.",
+        alias="tokenTags",
+        json_schema_extra={"examples": [["Alpha"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

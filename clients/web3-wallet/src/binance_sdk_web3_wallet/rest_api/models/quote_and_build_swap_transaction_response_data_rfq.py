@@ -29,26 +29,37 @@ class QuoteAndBuildSwapTransactionResponseDataRfq(BaseModel):
     vendor: Optional[StrictStr] = Field(
         default=None,
         description="RFQ vendor that will settle this order on-chain. Pass this as the `vendor` field in `POST /order/submit`.",
+        json_schema_extra={"examples": ["PcsXRfq"]},
     )
     tx_type: Optional[StrictStr] = Field(
         default=None,
         description="Transaction type for this RFQ order. Currently always `EIP712` (all three RFQ vendors use EIP-712 typed-data signing); reserved for future signing schemes.",
         alias="txType",
+        json_schema_extra={"examples": ["EIP712"]},
     )
     typed_data_to_sign: Optional[StrictStr] = Field(
         default=None,
         description="EIP-712 typed data payload for `eth_signTypedData_v4`, serialized as a hex string (or JSON-encoded string). Sign with the wallet that matches `userWalletAddress` from `/quote`. Pass the resulting signature as `userSignature` in `POST /order/submit`.",
         alias="typedDataToSign",
+        json_schema_extra={"examples": ["0x1901..."]},
     )
     signing_scheme: Optional[StrictStr] = Field(
         default=None,
         description="Signing scheme required by this vendor. Pass this as `signingScheme` in `POST /order/submit`.",
         alias="signingScheme",
+        json_schema_extra={"examples": ["EIP712"]},
     )
     signature_data: Optional[List[StrictStr]] = Field(
         default=None,
         description="Approve transaction data, present only when `approveTransaction=true` was passed and the from-token is an EVM ERC-20. Each element is a JSON string containing `approveContract` (the spender address, resolved per vendor: InchFusion→router, PcsXRfq→Permit2, CowSwap→VaultRelayer) and `approveTxCalldata` (the ERC-20 `approve()` calldata). Empty list otherwise.",
         alias="signatureData",
+        json_schema_extra={
+            "examples": [
+                [
+                    '{"approveContract":"0xc67879F4065d3B9fe1C09EE990B891Aa8E3a4c2f","approveTxCalldata":"0x095ea7b3..."}'
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

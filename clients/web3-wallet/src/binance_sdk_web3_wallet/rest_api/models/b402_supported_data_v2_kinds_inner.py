@@ -31,7 +31,7 @@ class B402SupportedDataV2KindsInner(BaseModel):
 
     x402_version: StrictInt = Field(alias="x402Version")
     scheme: StrictStr
-    network: StrictStr
+    network: StrictStr = Field(json_schema_extra={"examples": ["eip155:56"]})
     extra: B402SupportedDataV2KindsInnerExtra
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["x402Version", "scheme", "network", "extra"]

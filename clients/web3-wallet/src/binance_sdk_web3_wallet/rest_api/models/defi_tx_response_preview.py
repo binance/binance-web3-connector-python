@@ -41,6 +41,7 @@ class DefiTxResponsePreview(BaseModel):
     success: Optional[StrictBool] = Field(
         default=None,
         description="Whether the simulated transaction is expected to succeed on-chain.",
+        json_schema_extra={"examples": [True]},
     )
     balance_change: Optional[List[DefiPreviewBalanceChangeInner]] = Field(
         default=None,
@@ -61,6 +62,7 @@ class DefiTxResponsePreview(BaseModel):
         default=None,
         description="Error message when the simulated transaction is expected to fail.",
         alias="errorMessage",
+        json_schema_extra={"examples": ["insufficient balance"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

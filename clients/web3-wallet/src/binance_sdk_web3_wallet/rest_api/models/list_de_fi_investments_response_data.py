@@ -30,14 +30,39 @@ class ListDeFiInvestmentsResponseData(BaseModel):
     """  # noqa: E501
 
     page: Optional[StrictInt] = Field(
-        default=None, description="Current page number (1-based)."
+        default=None,
+        description="Current page number (1-based).",
+        json_schema_extra={"examples": [1]},
     )
-    size: Optional[StrictInt] = Field(default=None, description="Page size.")
+    size: Optional[StrictInt] = Field(
+        default=None, description="Page size.", json_schema_extra={"examples": [20]}
+    )
     total: Optional[StrictInt] = Field(
-        default=None, description="Total number of records."
+        default=None,
+        description="Total number of records.",
+        json_schema_extra={"examples": [290]},
     )
     list: Optional[List[InvestmentPageResultListInner]] = Field(
-        default=None, description="Investments for the current page."
+        default=None,
+        description="Investments for the current page.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "56",
+                        "defiProtocolId": "pancakeswap3",
+                        "protocolName": "PancakeSwap V3",
+                        "investmentId": "fc546857d03bf5f7ca15d01c564c8430599f6fd8ec3c2dda0119b8a7e7e793e8",
+                        "investmentName": "USDT-MarsCoin",
+                        "investType": "LiquidityPool",
+                        "apyType": "APR",
+                        "apyBps": 156265,
+                        "apyDisplay": "1,562.65%",
+                        "tvl": "352489.87",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["page", "size", "total", "list"]

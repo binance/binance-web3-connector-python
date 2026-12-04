@@ -33,11 +33,13 @@ class GetRwaTokenIssuancePlatformsResponseDataInner(BaseModel):
         default=None,
         description="Unique platform identifier. Examples: ondo=Ondo Finance, bstock=bStocks.",
         alias="platformId",
+        json_schema_extra={"examples": ["ondo"]},
     )
     ticker_count: Optional[StrictInt] = Field(
         default=None,
         description="Number of underlying assets corresponding to the RWA tokens.",
         alias="tickerCount",
+        json_schema_extra={"examples": [264]},
     )
     chain_distribution: Optional[
         List[GetRwaTokenIssuancePlatformsResponseDataInnerChainDistributionInner]
@@ -45,14 +47,20 @@ class GetRwaTokenIssuancePlatformsResponseDataInner(BaseModel):
         default=None,
         description="RWA token distribution across chains.",
         alias="chainDistribution",
+        json_schema_extra={"examples": [[{"binanceChainId": "56", "tokenCount": 264}]]},
     )
     website: Optional[StrictStr] = Field(
-        default=None, description="Platform official website. Null when unavailable."
+        default=None,
+        description="Platform official website. Null when unavailable.",
+        json_schema_extra={"examples": ["https://ondo.finance"]},
     )
     logo_url: Optional[StrictStr] = Field(
         default=None,
         description="Platform logo URL. Null when unavailable.",
         alias="logoUrl",
+        json_schema_extra={
+            "examples": ["https://static.onchainos.com/images/protocols/ondo.png"]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

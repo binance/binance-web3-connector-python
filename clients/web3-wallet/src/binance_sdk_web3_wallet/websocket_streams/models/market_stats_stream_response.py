@@ -26,223 +26,335 @@ class MarketStatsStreamResponse(BaseModel):
     TX data event payload.
     """  # noqa: E501
 
-    p: Optional[StrictStr] = Field(default=None, description="Latest price in USD.")
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Latest price in USD.",
+        json_schema_extra={"examples": ["0.00001234"]},
+    )
     t: Optional[StrictInt] = Field(
-        default=None, description="Price timestamp in milliseconds."
+        default=None,
+        description="Price timestamp in milliseconds.",
+        json_schema_extra={"examples": [1700000000000]},
     )
     pc5m: Optional[StrictStr] = Field(
         default=None,
         description='5-minute price change, as a percentage (e.g. "1.25" means +1.25%).',
+        json_schema_extra={"examples": ["1.25"]},
     )
     pc1h: Optional[StrictStr] = Field(
         default=None,
         description='1-hour price change, as a percentage (e.g. "1.25" means +1.25%).',
+        json_schema_extra={"examples": ["3.50"]},
     )
     pc4h: Optional[StrictStr] = Field(
         default=None,
         description='4-hour price change, as a percentage (e.g. "1.25" means +1.25%).',
+        json_schema_extra={"examples": ["-2.10"]},
     )
     pc24h: Optional[StrictStr] = Field(
         default=None,
         description='24-hour price change, as a percentage (e.g. "1.25" means +1.25%).',
+        json_schema_extra={"examples": ["12.80"]},
     )
     vol5m: Optional[StrictStr] = Field(
-        default=None, description="5-minute total trading volume in USD."
+        default=None,
+        description="5-minute total trading volume in USD.",
+        json_schema_extra={"examples": ["50000.00"]},
     )
     vol1h: Optional[StrictStr] = Field(
-        default=None, description="1-hour total trading volume in USD."
+        default=None,
+        description="1-hour total trading volume in USD.",
+        json_schema_extra={"examples": ["200000.00"]},
     )
     vol4h: Optional[StrictStr] = Field(
-        default=None, description="4-hour total trading volume in USD."
+        default=None,
+        description="4-hour total trading volume in USD.",
+        json_schema_extra={"examples": ["800000.00"]},
     )
     vol24h: Optional[StrictStr] = Field(
-        default=None, description="24-hour total trading volume in USD."
+        default=None,
+        description="24-hour total trading volume in USD.",
+        json_schema_extra={"examples": ["3000000.00"]},
     )
     vol_b5m: Optional[StrictStr] = Field(
-        default=None, description="5-minute buy volume in USD.", alias="volB5m"
+        default=None,
+        description="5-minute buy volume in USD.",
+        alias="volB5m",
+        json_schema_extra={"examples": ["30000.00"]},
     )
     vol_s5m: Optional[StrictStr] = Field(
-        default=None, description="5-minute sell volume in USD.", alias="volS5m"
+        default=None,
+        description="5-minute sell volume in USD.",
+        alias="volS5m",
+        json_schema_extra={"examples": ["20000.00"]},
     )
     vol_b1h: Optional[StrictStr] = Field(
-        default=None, description="1-hour buy volume in USD.", alias="volB1h"
+        default=None,
+        description="1-hour buy volume in USD.",
+        alias="volB1h",
+        json_schema_extra={"examples": ["120000.00"]},
     )
     vol_s1h: Optional[StrictStr] = Field(
-        default=None, description="1-hour sell volume in USD.", alias="volS1h"
+        default=None,
+        description="1-hour sell volume in USD.",
+        alias="volS1h",
+        json_schema_extra={"examples": ["80000.00"]},
     )
     vol_b4h: Optional[StrictStr] = Field(
-        default=None, description="4-hour buy volume in USD.", alias="volB4h"
+        default=None,
+        description="4-hour buy volume in USD.",
+        alias="volB4h",
+        json_schema_extra={"examples": ["480000.00"]},
     )
     vol_s4h: Optional[StrictStr] = Field(
-        default=None, description="4-hour sell volume in USD.", alias="volS4h"
+        default=None,
+        description="4-hour sell volume in USD.",
+        alias="volS4h",
+        json_schema_extra={"examples": ["320000.00"]},
     )
     vol_b24h: Optional[StrictStr] = Field(
-        default=None, description="24-hour buy volume in USD.", alias="volB24h"
+        default=None,
+        description="24-hour buy volume in USD.",
+        alias="volB24h",
+        json_schema_extra={"examples": ["1800000.00"]},
     )
     vol_s24h: Optional[StrictStr] = Field(
-        default=None, description="24-hour sell volume in USD.", alias="volS24h"
+        default=None,
+        description="24-hour sell volume in USD.",
+        alias="volS24h",
+        json_schema_extra={"examples": ["1200000.00"]},
     )
     txs5m: Optional[StrictInt] = Field(
-        default=None, description="5-minute total transaction count."
+        default=None,
+        description="5-minute total transaction count.",
+        json_schema_extra={"examples": [150]},
     )
     txs1h: Optional[StrictInt] = Field(
-        default=None, description="1-hour total transaction count."
+        default=None,
+        description="1-hour total transaction count.",
+        json_schema_extra={"examples": [600]},
     )
     txs4h: Optional[StrictInt] = Field(
-        default=None, description="4-hour total transaction count."
+        default=None,
+        description="4-hour total transaction count.",
+        json_schema_extra={"examples": [2100]},
     )
     txs24h: Optional[StrictInt] = Field(
-        default=None, description="24-hour total transaction count."
+        default=None,
+        description="24-hour total transaction count.",
+        json_schema_extra={"examples": [8500]},
     )
     txs_b5m: Optional[StrictInt] = Field(
-        default=None, description="5-minute buy transaction count.", alias="txsB5m"
+        default=None,
+        description="5-minute buy transaction count.",
+        alias="txsB5m",
+        json_schema_extra={"examples": [90]},
     )
     txs_s5m: Optional[StrictInt] = Field(
-        default=None, description="5-minute sell transaction count.", alias="txsS5m"
+        default=None,
+        description="5-minute sell transaction count.",
+        alias="txsS5m",
+        json_schema_extra={"examples": [60]},
     )
     txs_b1h: Optional[StrictInt] = Field(
-        default=None, description="1-hour buy transaction count.", alias="txsB1h"
+        default=None,
+        description="1-hour buy transaction count.",
+        alias="txsB1h",
+        json_schema_extra={"examples": [360]},
     )
     txs_s1h: Optional[StrictInt] = Field(
-        default=None, description="1-hour sell transaction count.", alias="txsS1h"
+        default=None,
+        description="1-hour sell transaction count.",
+        alias="txsS1h",
+        json_schema_extra={"examples": [240]},
     )
     txs_b4h: Optional[StrictInt] = Field(
-        default=None, description="4-hour buy transaction count.", alias="txsB4h"
+        default=None,
+        description="4-hour buy transaction count.",
+        alias="txsB4h",
+        json_schema_extra={"examples": [1260]},
     )
     txs_s4h: Optional[StrictInt] = Field(
-        default=None, description="4-hour sell transaction count.", alias="txsS4h"
+        default=None,
+        description="4-hour sell transaction count.",
+        alias="txsS4h",
+        json_schema_extra={"examples": [840]},
     )
     txs_b24h: Optional[StrictInt] = Field(
-        default=None, description="24-hour buy transaction count.", alias="txsB24h"
+        default=None,
+        description="24-hour buy transaction count.",
+        alias="txsB24h",
+        json_schema_extra={"examples": [5100]},
     )
     txs_s24h: Optional[StrictInt] = Field(
-        default=None, description="24-hour sell transaction count.", alias="txsS24h"
+        default=None,
+        description="24-hour sell transaction count.",
+        alias="txsS24h",
+        json_schema_extra={"examples": [3400]},
     )
-    cs: Optional[StrictStr] = Field(default=None, description="Circulating supply.")
-    mc: Optional[StrictStr] = Field(default=None, description="Market cap in USD.")
-    liq: Optional[StrictStr] = Field(default=None, description="Liquidity in USD.")
+    cs: Optional[StrictStr] = Field(
+        default=None,
+        description="Circulating supply.",
+        json_schema_extra={"examples": ["1000000000"]},
+    )
+    mc: Optional[StrictStr] = Field(
+        default=None,
+        description="Market cap in USD.",
+        json_schema_extra={"examples": ["12340.00"]},
+    )
+    liq: Optional[StrictStr] = Field(
+        default=None,
+        description="Liquidity in USD.",
+        json_schema_extra={"examples": ["50000.00"]},
+    )
     holders: Optional[StrictInt] = Field(
-        default=None, description="Number of holder addresses."
+        default=None,
+        description="Number of holder addresses.",
+        json_schema_extra={"examples": [3500]},
     )
     bn_vol5m: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 5-minute total volume in USD.",
         alias="bnVol5m",
+        json_schema_extra={"examples": ["8000.00"]},
     )
     bn_vol1h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 1-hour total volume in USD.",
         alias="bnVol1h",
+        json_schema_extra={"examples": ["35000.00"]},
     )
     bn_vol4h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 4-hour total volume in USD.",
         alias="bnVol4h",
+        json_schema_extra={"examples": ["120000.00"]},
     )
     bn_vol24h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 24-hour total volume in USD.",
         alias="bnVol24h",
+        json_schema_extra={"examples": ["500000.00"]},
     )
     bn_vol_b5m: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 5-minute buy volume in USD.",
         alias="bnVolB5m",
+        json_schema_extra={"examples": ["5000.00"]},
     )
     bn_vol_s5m: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 5-minute sell volume in USD.",
         alias="bnVolS5m",
+        json_schema_extra={"examples": ["3000.00"]},
     )
     bn_vol_b1h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 1-hour buy volume in USD.",
         alias="bnVolB1h",
+        json_schema_extra={"examples": ["21000.00"]},
     )
     bn_vol_s1h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 1-hour sell volume in USD.",
         alias="bnVolS1h",
+        json_schema_extra={"examples": ["14000.00"]},
     )
     bn_vol_b4h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 4-hour buy volume in USD.",
         alias="bnVolB4h",
+        json_schema_extra={"examples": ["72000.00"]},
     )
     bn_vol_s4h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 4-hour sell volume in USD.",
         alias="bnVolS4h",
+        json_schema_extra={"examples": ["48000.00"]},
     )
     bn_vol_b24h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 24-hour buy volume in USD.",
         alias="bnVolB24h",
+        json_schema_extra={"examples": ["300000.00"]},
     )
     bn_vol_s24h: Optional[StrictStr] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 24-hour sell volume in USD.",
         alias="bnVolS24h",
+        json_schema_extra={"examples": ["200000.00"]},
     )
     bn_txs5m: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 5-minute total transaction count.",
         alias="bnTxs5m",
+        json_schema_extra={"examples": [25]},
     )
     bn_txs1h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 1-hour total transaction count.",
         alias="bnTxs1h",
+        json_schema_extra={"examples": [100]},
     )
     bn_txs4h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 4-hour total transaction count.",
         alias="bnTxs4h",
+        json_schema_extra={"examples": [350]},
     )
     bn_txs24h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 24-hour total transaction count.",
         alias="bnTxs24h",
+        json_schema_extra={"examples": [1200]},
     )
     bn_txs_b5m: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 5-minute buy transaction count.",
         alias="bnTxsB5m",
+        json_schema_extra={"examples": [15]},
     )
     bn_txs_s5m: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 5-minute sell transaction count.",
         alias="bnTxsS5m",
+        json_schema_extra={"examples": [10]},
     )
     bn_txs_b1h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 1-hour buy transaction count.",
         alias="bnTxsB1h",
+        json_schema_extra={"examples": [60]},
     )
     bn_txs_s1h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 1-hour sell transaction count.",
         alias="bnTxsS1h",
+        json_schema_extra={"examples": [40]},
     )
     bn_txs_b4h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 4-hour buy transaction count.",
         alias="bnTxsB4h",
+        json_schema_extra={"examples": [210]},
     )
     bn_txs_s4h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 4-hour sell transaction count.",
         alias="bnTxsS4h",
+        json_schema_extra={"examples": [140]},
     )
     bn_txs_b24h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 24-hour buy transaction count.",
         alias="bnTxsB24h",
+        json_schema_extra={"examples": [720]},
     )
     bn_txs_s24h: Optional[StrictInt] = Field(
         default=None,
         description="Binance MPC wallet (trading via Binance Web3 DEX) 24-hour sell transaction count.",
         alias="bnTxsS24h",
+        json_schema_extra={"examples": [480]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

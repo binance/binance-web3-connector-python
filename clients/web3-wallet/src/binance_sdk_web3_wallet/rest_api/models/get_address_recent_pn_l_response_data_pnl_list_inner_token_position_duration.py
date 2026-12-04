@@ -30,6 +30,7 @@ class GetAddressRecentPnLResponseDataPnlListInnerTokenPositionDuration(BaseModel
         default=None,
         description="Timestamp of the first buy for this token, Unix millisecond timestamp.",
         alias="holdingTimestamp",
+        json_schema_extra={"examples": ["1756873866000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["holdingTimestamp"]

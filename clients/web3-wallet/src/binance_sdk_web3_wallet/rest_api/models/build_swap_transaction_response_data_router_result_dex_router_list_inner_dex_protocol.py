@@ -28,8 +28,12 @@ class BuildSwapTransactionResponseDataRouterResultDexRouterListInnerDexProtocol(
     BuildSwapTransactionResponseDataRouterResultDexRouterListInnerDexProtocol
     """  # noqa: E501
 
-    dex_name: Optional[StrictStr] = Field(default=None, alias="dexName")
-    percent: Optional[StrictStr] = None
+    dex_name: Optional[StrictStr] = Field(
+        default=None, alias="dexName", json_schema_extra={"examples": ["Uniswap V3"]}
+    )
+    percent: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["85.99"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["dexName", "percent"]
 

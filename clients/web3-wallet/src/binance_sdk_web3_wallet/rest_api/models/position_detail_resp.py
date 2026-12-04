@@ -37,58 +37,81 @@ class PositionDetailResp(BaseModel):
         default=None,
         description="Position index / handle. For EVM concentrated-liquidity positions this is the Uniswap-V3-style position number. For Solana protocols whose redeem mints a withdrawal ticket (e.g. `renzo`, `marinadefinance` liquid, `jito`), this is the ticket / record PDA and is what `claim` `REDEMPTION` takes as `redemptionId` once the cooldown ends. For Jupiter Lend Borrow (`jupiter`, surface `lend_borrow_supply`), this is the position PDA passed to `redeem` as `positionAddress`.",
         alias="positionIndex",
+        json_schema_extra={"examples": ["6993078"]},
     )
     nft_id: Optional[StrictStr] = Field(
         default=None,
         description='NFT token ID for concentrated-liquidity positions, prefixed with `#` (e.g. `"#7225901"`). Null for non-NFT positions. The `#` prefix may be passed as-is to a transaction build endpoint (`lp-add` / `lp-remove` / `claim` `LP_FEE`) — the service strips it automatically; passing the raw id without `#` is also accepted.',
         alias="nftId",
+        json_schema_extra={"examples": ["#6993078"]},
     )
     unlock_time: Optional[StrictStr] = Field(
         default=None,
         description="Unix timestamp (seconds) when the position unlocks. Null if no lock.",
         alias="unlockTime",
+        json_schema_extra={"examples": ["1787744768"]},
     )
     unlock_time_reached: Optional[StrictBool] = Field(
         default=None,
         description="Whether the unlock time has been reached.",
         alias="unlockTimeReached",
+        json_schema_extra={"examples": [False]},
     )
     tick_lower: Optional[StrictStr] = Field(
         default=None,
         description="Lower tick bound for concentrated-liquidity positions.",
         alias="tickLower",
+        json_schema_extra={"examples": ["-60"]},
     )
     tick_upper: Optional[StrictStr] = Field(
         default=None,
         description="Upper tick bound for concentrated-liquidity positions.",
         alias="tickUpper",
+        json_schema_extra={"examples": ["40"]},
     )
     active: Optional[StrictBool] = Field(
-        default=None, description="Whether the position is currently in-range (active)."
+        default=None,
+        description="Whether the position is currently in-range (active).",
+        json_schema_extra={"examples": [True]},
     )
     proofs: Optional[Dict[str, List[StrictStr]]] = Field(
         default=None,
         description="Merkle proofs keyed by reward token address. Required when claiming PancakeSwap Infinity (V4) rewards.",
+        json_schema_extra={
+            "examples": [
+                {
+                    "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82": [
+                        "0xb0477ce01ce3dcfc137ab44d91af37f5ed3f468421d2d2e44941dd5a8bf44aa4"
+                    ]
+                }
+            ]
+        },
     )
     stake_state: Optional[StrictStr] = Field(
         default=None,
         description="Staking lifecycle state. Complete value set: active (earning), deactivating (unstaking in progress, rewards stop), inactive (fully unstaked).",
         alias="stakeState",
+        json_schema_extra={"examples": ["active"]},
     )
     claim_types: Optional[List[StrictStr]] = Field(
         default=None,
         description="Claim types available for this position. Values map to the `claimType` field of `POST /transaction/claim` and determine which companion fields a claim requires.",
         alias="claimTypes",
+        json_schema_extra={"examples": [["LP_FEE", "REWARD_INVESTMENT"]]},
     )
     redemption_id: Optional[StrictStr] = Field(
         default=None,
         description="Redemption record ID (the withdrawal ticket / record handle) for pending redemptions. For Solana protocols whose redeem mints a ticket (`renzo`, `marinadefinance` liquid, `jito`, `jupiter` Stake JUP), this mirrors `positionIndex` and is populated only after the cooldown ends (`unlockTimeReached = true`); `null` while cooling down — poll the position list until it appears, then pass it to `claim` `REDEMPTION`. Null when not a pending redemption.",
         alias="redemptionId",
+        json_schema_extra={"examples": ["redem-abc123"]},
     )
     user_stake_account: Optional[StrictStr] = Field(
         default=None,
         description="Base58 stake account address for Solana native staking (`sol_staking`), or the native stake account a Jupiter jupSOL redeem created (which also surfaces under `sol_staking` in the position list — its `redemptionId` equals this address). Pass it to `redeem` / `claim` `REDEMPTION` as the single element of `stakeAccounts`; for jupSOL either the `sol_staking` or the jupSOL `investmentId` works. Null for non-staking positions.",
         alias="userStakeAccount",
+        json_schema_extra={
+            "examples": ["5vUt9pxBK9KaaHm19okrwSuP2vUU71Nm7ScsBiSqsW1s"]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

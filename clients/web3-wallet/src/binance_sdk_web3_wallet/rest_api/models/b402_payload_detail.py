@@ -32,7 +32,7 @@ class B402PayloadDetail(BaseModel):
     B402PayloadDetail
     """  # noqa: E501
 
-    signature: StrictStr
+    signature: StrictStr = Field(json_schema_extra={"examples": ["0xabcdef..."]})
     authorization: Optional[B402PayloadDetailAuthorization] = None
     permit2_authorization: Optional[B402PayloadDetailPermit2Authorization] = Field(
         default=None, alias="permit2Authorization"

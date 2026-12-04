@@ -30,54 +30,71 @@ class BuildSwapTransactionResponseDataTx(BaseModel):
         default=None,
         description="User wallet address (transaction sender).",
         alias="from",
+        json_schema_extra={"examples": ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]},
     )
     to: Optional[StrictStr] = Field(
         default=None,
         description="DEX router contract address (the transaction's `to` field).",
+        json_schema_extra={"examples": ["0x1111111254EEB25477B68fb85Ed929f73A960582"]},
     )
-    data: Optional[StrictStr] = Field(default=None, description="ABI-encoded calldata.")
+    data: Optional[StrictStr] = Field(
+        default=None,
+        description="ABI-encoded calldata.",
+        json_schema_extra={"examples": ["0x12aa3caf..."]},
+    )
     value: Optional[StrictStr] = Field(
         default=None,
         description='Native-token amount sent with the transaction (wei). "0" for ERC-20 swaps.',
+        json_schema_extra={"examples": ["0"]},
     )
     gas: Optional[StrictStr] = Field(
         default=None,
         description="Gas limit estimate. Note: this is an estimate for reference only and may be inaccurate. For accurate gas values, use the Transaction API `GET /api/v1/dex/pre-transaction/gas-price` and `POST /api/v1/dex/pre-transaction/gas-limit`.",
+        json_schema_extra={"examples": ["200000"]},
     )
     gas_price: Optional[StrictStr] = Field(
         default=None,
         description="Gas price (wei). Note: this is an estimate for reference only and may be inaccurate. For accurate gas values, use the Transaction API `GET /api/v1/dex/pre-transaction/gas-price` and `POST /api/v1/dex/pre-transaction/gas-limit`.",
         alias="gasPrice",
+        json_schema_extra={"examples": ["5000000000"]},
     )
     max_priority_fee_per_gas: Optional[StrictStr] = Field(
         default=None,
         description="EIP-1559 max priority fee per gas (wei). Note: this is an estimate for reference only and may be inaccurate. For accurate gas values, use the Transaction API `GET /api/v1/dex/pre-transaction/gas-price` and `POST /api/v1/dex/pre-transaction/gas-limit`.",
         alias="maxPriorityFeePerGas",
+        json_schema_extra={"examples": ["1000000000"]},
     )
     min_receive_amount: Optional[StrictStr] = Field(
         default=None,
         description="Minimum buy-token amount the user accepts at the slippage limit (smallest unit, integer string).",
         alias="minReceiveAmount",
+        json_schema_extra={"examples": ["993507500000000000"]},
     )
     slippage_percent: Optional[StrictStr] = Field(
         default=None,
         description="Slippage value applied to this transaction (percentage string).",
         alias="slippagePercent",
+        json_schema_extra={"examples": ["0.5"]},
     )
     signature_data: Optional[List[StrictStr]] = Field(
         default=None,
         description="Auxiliary signature data. When `approveTransaction=true` was passed, this contains the spender address and approve calldata.",
         alias="signatureData",
+        json_schema_extra={
+            "examples": [["0xc67879F4065d3B9fe1C09EE990B891Aa8E3a4c2f"]]
+        },
     )
     compute_unit_price: Optional[StrictStr] = Field(
         default=None,
         description="Solana priority fee per compute unit (micro-lamports). Echoed when supplied; computed by the platform otherwise. Null on EVM chains.",
         alias="computeUnitPrice",
+        json_schema_extra={"examples": ["1000"]},
     )
     compute_unit_limit: Optional[StrictStr] = Field(
         default=None,
         description="Solana compute-unit ceiling. Echoed when supplied; not returned otherwise. Null on EVM chains.",
         alias="computeUnitLimit",
+        json_schema_extra={"examples": ["1400000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

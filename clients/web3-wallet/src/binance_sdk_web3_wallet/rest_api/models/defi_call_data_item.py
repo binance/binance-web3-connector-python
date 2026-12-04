@@ -30,43 +30,52 @@ class DefiCallDataItem(BaseModel):
         default=None,
         description="Action kind of this item: - `APPROVE` — ERC-20 approval (EVM only), must be signed/broadcast and confirmed before the   main action. Never returned for Solana. - `DEPOSIT` / `REDEEM` / `LP_ADD` / `LP_REMOVE` / `CLAIM` — the main action.   `LP_ADD` / `LP_REMOVE` are the LP add / remove legs (the same build path as   deposit / redeem for liquidity-pool investments; the kind reflects the on-chain action,   not the entry endpoint).",
         alias="callDataType",
+        json_schema_extra={"examples": ["DEPOSIT"]},
     )
     var_from: Optional[StrictStr] = Field(
         default=None,
         description="User wallet address (the signer / sender). EIP-55 checksummed on EVM chains — normalize with `to_checksum_address` before signing if your signer requires it. On Solana this is the base58 fee-payer public key.",
         alias="from",
+        json_schema_extra={"examples": ["0x1234567890123456789012345678901234567890"]},
     )
     to: Optional[StrictStr] = Field(
         default=None,
         description="Target contract address. EIP-55 checksummed on EVM chains, same format as `from`. Non-null on EVM; `null` on Solana (Solana expresses the target program inside the serialized transaction in `data`, not here).",
+        json_schema_extra={"examples": ["0x87870Bca3F3fF67225794148012b73643B78Ed36"]},
     )
     value: Optional[StrictStr] = Field(
         default=None,
         description="Native-asset value as a `0x`-prefixed hex string. Non-null on EVM; `null` on Solana.",
+        json_schema_extra={"examples": ["0x0"]},
     )
     data: Optional[StrictStr] = Field(
         default=None,
         description="Serialized transaction data. On EVM chains a `0x`-prefixed hex calldata string. On Solana a base64-serialized wire transaction (compute-budget fee injected server-side for every action).",
+        json_schema_extra={"examples": ["0xa9059cbb…"]},
     )
     gas_limit: Optional[StrictStr] = Field(
         default=None,
         description="Suggested gas limit on EVM (decimal string, gas units). On Solana it is the estimated compute-unit **consumption**; the transaction's actual compute-unit limit set on-chain is roughly 1.2× this value. `null` when estimation fails.",
         alias="gasLimit",
+        json_schema_extra={"examples": ["200000"]},
     )
     gas_price: Optional[StrictStr] = Field(
         default=None,
         description="Legacy gas price on EVM, decimal string. `null` on EIP-1559 chains such as BSC (use `maxFeePerGas` / `maxPriorityFeePerGas` instead). On Solana this is the per-compute-unit fee in micro-lamports (decimal string).",
         alias="gasPrice",
+        json_schema_extra={"examples": ["3000000000"]},
     )
     max_priority_fee_per_gas: Optional[StrictStr] = Field(
         default=None,
         description="EIP-1559 priority fee in wei (decimal string). `null` on non-1559 EVM chains and on Solana.",
         alias="maxPriorityFeePerGas",
+        json_schema_extra={"examples": ["1000000000"]},
     )
     max_fee_per_gas: Optional[StrictStr] = Field(
         default=None,
         description="EIP-1559 max fee per gas in wei (decimal string). `null` on non-1559 EVM chains and on Solana.",
         alias="maxFeePerGas",
+        json_schema_extra={"examples": ["3000000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

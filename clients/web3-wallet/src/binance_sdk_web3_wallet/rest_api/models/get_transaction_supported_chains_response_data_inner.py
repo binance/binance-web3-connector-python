@@ -30,13 +30,28 @@ class GetTransactionSupportedChainsResponseDataInner(BaseModel):
         default=None,
         description='Unique chain identifier (follows EIP-155 chainId for EVM chains; e.g. "1"=Ethereum, "56"=BSC, "CT_501"=Solana, "CT_195"=Tron).',
         alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
-    name: Optional[StrictStr] = Field(default=None, description="Full chain name.")
+    name: Optional[StrictStr] = Field(
+        default=None,
+        description="Full chain name.",
+        json_schema_extra={"examples": ["Ethereum"]},
+    )
     short_name: Optional[StrictStr] = Field(
-        default=None, description="Short chain name / ticker.", alias="shortName"
+        default=None,
+        description="Short chain name / ticker.",
+        alias="shortName",
+        json_schema_extra={"examples": ["ETH"]},
     )
     logo_url: Optional[StrictStr] = Field(
-        default=None, description="Chain logo image URL.", alias="logoUrl"
+        default=None,
+        description="Chain logo image URL.",
+        alias="logoUrl",
+        json_schema_extra={
+            "examples": [
+                "https://onchainos.bnbstatic.com/image/admin_mgs_image_upload/20250228/b549e557-76ca-4873-88ef-3a107cf2c9fe.png"
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

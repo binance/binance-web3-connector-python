@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,10 @@ class VerifyB402PaymentV2RequestBodyPaymentPayloadPayloadPermit2AuthorizationPer
     VerifyB402PaymentV2RequestBodyPaymentPayloadPayloadPermit2AuthorizationPermitted
     """  # noqa: E501
 
-    token: StrictStr
-    amount: StrictStr
+    token: StrictStr = Field(
+        json_schema_extra={"examples": ["0x1111111111111111111111111111111111111111"]}
+    )
+    amount: StrictStr = Field(json_schema_extra={"examples": ["1000000"]})
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["token", "amount"]
 

@@ -35,6 +35,22 @@ class GetTokenBalancesByAddressResponseDataInner(BaseModel):
         default=None,
         description="Matched token balances for this chain.",
         alias="tokenAssets",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "tokenContractAddress": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                        "address": "0x50c476a139aab23fdaf9bca12614cdd54a4244e3",
+                        "symbol": "WBTC",
+                        "balance": "329.10055205",
+                        "rawBalance": "32910055205",
+                        "tokenPrice": "98847.8",
+                        "isRiskToken": False,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tokenAssets"]

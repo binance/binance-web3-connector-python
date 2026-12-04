@@ -28,47 +28,75 @@ class SearchTokenResponseDataInner(BaseModel):
     """  # noqa: E501
 
     binance_chain_id: Optional[StrictStr] = Field(
-        default=None, description="Chain identifier.", alias="binanceChainId"
+        default=None,
+        description="Chain identifier.",
+        alias="binanceChainId",
+        json_schema_extra={"examples": ["1"]},
     )
     token_name: Optional[StrictStr] = Field(
-        default=None, description="Token full name.", alias="tokenName"
+        default=None,
+        description="Token full name.",
+        alias="tokenName",
+        json_schema_extra={"examples": ["Tether USD"]},
     )
     token_symbol: Optional[StrictStr] = Field(
-        default=None, description="Token symbol.", alias="tokenSymbol"
+        default=None,
+        description="Token symbol.",
+        alias="tokenSymbol",
+        json_schema_extra={"examples": ["USDT"]},
     )
     token_logo_url: Optional[StrictStr] = Field(
         default=None,
         description="Token logo link. Null when no logo is available.",
         alias="tokenLogoUrl",
+        json_schema_extra={
+            "examples": ["https://static.onchainos.com/tokens/usdt.png"]
+        },
     )
     token_contract_address: Optional[StrictStr] = Field(
         default=None,
         description="Token contract address.",
         alias="tokenContractAddress",
+        json_schema_extra={"examples": ["0xdac17f958d2ee523a2206206994597c13d831ec7"]},
     )
-    decimals: Optional[StrictInt] = Field(default=None, description="Token decimals.")
+    decimals: Optional[StrictInt] = Field(
+        default=None, description="Token decimals.", json_schema_extra={"examples": [6]}
+    )
     explorer_url: Optional[StrictStr] = Field(
         default=None,
         description="Block explorer link for the token.",
         alias="explorerUrl",
+        json_schema_extra={
+            "examples": [
+                "https://etherscan.io/token/0xdac17f958d2ee523a2206206994597c13d831ec7"
+            ]
+        },
     )
     change: Optional[StrictStr] = Field(
         default=None,
         description='24-hour price change. "-5.23" means a 5.23% decrease. Null when no data.',
+        json_schema_extra={"examples": ["-5.23"]},
     )
     holders: Optional[StrictStr] = Field(
-        default=None, description="Number of holder addresses."
+        default=None,
+        description="Number of holder addresses.",
+        json_schema_extra={"examples": ["45832"]},
     )
     liquidity: Optional[StrictStr] = Field(
-        default=None, description="Token liquidity, denominated in USD."
+        default=None,
+        description="Token liquidity, denominated in USD.",
+        json_schema_extra={"examples": ["1250000.50"]},
     )
     market_cap: Optional[StrictStr] = Field(
         default=None,
         description="Token market cap, denominated in USD.",
         alias="marketCap",
+        json_schema_extra={"examples": ["83500000.00"]},
     )
     price: Optional[StrictStr] = Field(
-        default=None, description="Latest token price, denominated in USD."
+        default=None,
+        description="Latest token price, denominated in USD.",
+        json_schema_extra={"examples": ["1.0001"]},
     )
     tag_list: Optional[TagInfo] = Field(default=None, alias="tagList")
     additional_properties: Dict[str, Any] = {}

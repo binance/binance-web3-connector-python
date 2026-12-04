@@ -32,6 +32,7 @@ class GetTransactionsByAddressResponseDataInner(BaseModel):
     cursor: Optional[StrictStr] = Field(
         default=None,
         description="Cursor for the next page within this chain. Empty string when no more pages.",
+        json_schema_extra={"examples": ["eyJ0aW1lIjoxNzQ4NTk5MDAwMDAwLCJpZCI6Nzh9"]},
     )
     transaction_list: Optional[
         List[GetTransactionsByAddressResponseDataInnerTransactionListInner]
@@ -39,6 +40,38 @@ class GetTransactionsByAddressResponseDataInner(BaseModel):
         default=None,
         description="Transaction history items, sorted by time (descending).",
         alias="transactionList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "binanceChainId": "1",
+                        "txHash": "0xabc123def4567890abc123def4567890abc123def4567890abc123def4567890",
+                        "itype": "0",
+                        "methodId": "0xa9059cbb",
+                        "nonce": "42",
+                        "txTime": "1748601600000",
+                        "from": [
+                            {
+                                "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                                "amount": "1500000",
+                            }
+                        ],
+                        "to": [
+                            {
+                                "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+                                "amount": "1500000",
+                            }
+                        ],
+                        "tokenContractAddress": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                        "amount": "1500000",
+                        "symbol": "USDT",
+                        "txFee": "0.000125",
+                        "txStatus": "success",
+                        "hitBlacklist": False,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cursor", "transactionList"]

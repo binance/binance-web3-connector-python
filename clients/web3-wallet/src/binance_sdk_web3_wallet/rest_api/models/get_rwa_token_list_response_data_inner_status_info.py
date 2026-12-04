@@ -30,31 +30,37 @@ class GetRwaTokenListResponseDataInnerStatusInfo(BaseModel):
         default=None,
         description="Whether the underlying market is currently tradable.",
         alias="openState",
+        json_schema_extra={"examples": [False]},
     )
     market_status: Optional[StrictStr] = Field(
         default=None,
         description="Current market status: premarket, regular (normal hours), postmarket, overnight, closed, or pause (trading halt/circuit breaker).",
         alias="marketStatus",
+        json_schema_extra={"examples": ["closed"]},
     )
     reason_code: Optional[StrictStr] = Field(
         default=None,
         description="Reason code when the market is not tradable (returned when openState=false). Market-level: MARKET_CLOSED (closed), MARKET_PAUSED (whole market paused), MARKET_MAINTENANCE (system maintenance). Asset-level: ASSET_PAUSED (single asset paused, incl. corporate actions — see reasonMsg), ASSET_LIMITED (single asset restricted but not paused, e.g. earnings window). Others: TRADING (normal), UNSUPPORTED (not supported).",
         alias="reasonCode",
+        json_schema_extra={"examples": ["MARKET_CLOSED"]},
     )
     reason_msg: Optional[StrictStr] = Field(
         default=None,
         description='Human-readable reason when the market is not tradable. Common case e.g. "Weekend or Holiday". For ASSET_PAUSED (corporate actions): cash_dividend, stock_dividend, stock_split, merger, acquisition, spinoff, maintenance, corporate action. For ASSET_LIMITED: earnings.',
         alias="reasonMsg",
+        json_schema_extra={"examples": ["Weekend or Holiday"]},
     )
     next_open_time: Optional[StrictInt] = Field(
         default=None,
         description="Expected next market open time, Unix millisecond timestamp.",
         alias="nextOpenTime",
+        json_schema_extra={"examples": [1779111060000]},
     )
     next_close_time: Optional[StrictInt] = Field(
         default=None,
         description="Expected next market close time, Unix millisecond timestamp.",
         alias="nextCloseTime",
+        json_schema_extra={"examples": [1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

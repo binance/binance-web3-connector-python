@@ -200,7 +200,7 @@ class Web3WalletRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,
@@ -228,7 +228,7 @@ class Web3WalletRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,
@@ -237,6 +237,7 @@ class Web3WalletRestAPI:
             body_params,
             is_signed=True,
             signer=self._signer,
+            web3_headers={},
         )
 
     def get_address_pn_l_for_specific_token(
