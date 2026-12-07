@@ -1,5 +1,12 @@
 # Changelog
 
+## 11.1.0 - 2026-12-07
+
+### Changed (5)
+
+- Updated `binance-common` library to version `4.11.1`
+- Updated `binance-web3-common` library to version `1.2.1`
+
 ## 11.0.0 - 2026-12-04
 
 ### Changed (5)
