@@ -76,6 +76,13 @@ class BuildDeFiClaimTransactionClaimTypeEnum(Enum):
     REDEMPTION = "REDEMPTION"
 
 
+class GetClaimSignRequestsClaimTypeEnum(Enum):
+    REWARD_PROTOCOL = "REWARD_PROTOCOL"
+    REWARD_INVESTMENT = "REWARD_INVESTMENT"
+    LP_FEE = "LP_FEE"
+    REDEMPTION = "REDEMPTION"
+
+
 class GetCandlesBarEnum(Enum):
     BAR_1s = "1s"
     BAR_5s = "5s"

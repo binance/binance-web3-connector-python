@@ -63,10 +63,13 @@ from .models import BuildDeFiRedeemTransactionResponse
 from .models import BuildLpAddTransactionResponse
 from .models import BuildLpRemoveTransactionResponse
 from .models import CalculateLpAddPairedAmountsResponse
+from .models import GetClaimSignRequestsResponse
+from .models import BuildDeFiClaimTransactionRequestSignaturesInner
 from .models import BuildLpAddTransactionRequestTokenListInner
 from .models import BuildDeFiClaimTransactionClaimTypeEnum
 from .models import BuildDeFiDepositTransactionRequestToken
 from .models import BuildDeFiRedeemTransactionRequestToken
+from .models import GetClaimSignRequestsClaimTypeEnum
 from .models import GetCandlesResponse
 from .models import GetHoldersRankingResponse
 from .models import GetHotTokenListResponse
@@ -707,7 +710,6 @@ class Web3WalletRestAPI:
         recv_window: Optional[int] = None,
         nonce: Optional[str] = None,
         binance_chain_ids: Optional[List[str]] = None,
-        force_refresh: Optional[bool] = None,
     ) -> ApiResponse[GetDeFiPositionsResponse]:
         """
                 Get DeFi Positions
@@ -720,7 +722,6 @@ class Web3WalletRestAPI:
                     recv_window (Optional[int] = None): Allowed time deviation in milliseconds (default: 5000, max: 60000).
                     nonce (Optional[str] = None): Unique request identifier for anti-replay; falls back to X-OC-SIGN if omitted.
                     binance_chain_ids (Optional[List[str]] = None): Optional chain filter. When set, only positions on the specified chains are returned; when omitted, positions across all supported chains are returned. See Supported Chains & Protocols for the supported chain ID values — unsupported values are rejected with 40001.
-                    force_refresh (Optional[bool] = None): Force a cache bypass and re-read the latest on-chain state. Defaults to `false` (serves cached data). Set to `true` right after a redeem / claim to see the updated position immediately — the cache otherwise lags by a short window.
 
                 Returns:
                     ApiResponse[GetDeFiPositionsResponse]
@@ -731,7 +732,7 @@ class Web3WalletRestAPI:
         """
 
         return self._defiDataApi.get_de_fi_positions(
-            addresses, recv_window, nonce, binance_chain_ids, force_refresh
+            addresses, recv_window, nonce, binance_chain_ids
         )
 
     def get_investment_detail(
@@ -899,12 +900,15 @@ class Web3WalletRestAPI:
         redemption_id: Optional[str] = None,
         stake_accounts: Optional[List[str]] = None,
         token_address_list: Optional[List[str]] = None,
+        signatures: Optional[
+            List[BuildDeFiClaimTransactionRequestSignaturesInner]
+        ] = None,
         simulate: Optional[bool] = None,
     ) -> ApiResponse[BuildDeFiClaimTransactionResponse]:
         """
                 Build DeFi Claim Transaction
 
-                Build the unsigned claim calldata for one of four claim types — see `DefiClaimType` for which companion fields each type requires **and which protocol constraints apply** (e.g. `REWARD_PROTOCOL` is not supported for LP protocols; PancakeSwap V3 farming uses `LP_FEE`, not `REWARD_INVESTMENT`). Returns an ordered `dataList` (typically `[CLAIM]`).
+                Build the unsigned claim calldata for one of four claim types — see `DefiClaimType` for which companion fields each type requires **and which protocol constraints apply** (e.g. `REWARD_PROTOCOL` supports PancakeSwap V4 Infinity farming but not other LP protocols; PancakeSwap V3 farming uses `REWARD_INVESTMENT` with `nftId`). Returns an ordered `dataList` (typically `[CLAIM]`).
         **`binanceChainId` resolution rules**:
         - Normally resolved from `investmentId`; the call always executes on that chain.
         - For claim types other than `REWARD_PROTOCOL`, any client-supplied `binanceChainId` is
@@ -913,20 +917,22 @@ class Web3WalletRestAPI:
         - **Exception**: `REWARD_PROTOCOL` with no `investmentId` — the client MUST pass
           `binanceChainId` (it is the only chain signal).
 
-        `tokenAddressList` optionally narrows the claim scope. Set `simulate=true` to also receive `preview`.
+        `tokenAddressList` is reserved for future use and is ignored when building the claim. Omit it. If you do send it, send the same value to `/claim/sign-requests` and `/claim` — it is bound into the sign ticket. Set `simulate=true` to also receive `preview`.
+        **Two-step claims**: some claims require the claim address to sign a server-issued message before the unsigned transaction can be built. Currently this applies to Lista DAO emission rewards (`claimType=REWARD_PROTOCOL`, `defiProtocolId=helio`, `binanceChainId=56`). Call `POST /api/v1/defi/transaction/claim/sign-requests` with the same claim fields; if it returns a non-empty `signRequests` array, sign each `payload` and pass the results in `signatures` in the same order. An empty array means no signature is needed. Tickets expire about 10 minutes after issue; see the Integration Flow for a signing example.
 
                 Args:
                     address (Union[str, None]): User wallet address (the signer / sender).
-                    claim_type (Union[BuildDeFiClaimTransactionClaimTypeEnum, None]): Claim routing type. Determines which companion fields are required: - `REWARD_PROTOCOL`: protocol-level rewards (e.g. Aave incentive, Radiant) — requires `defiProtocolId` + `binanceChainId` - `REWARD_INVESTMENT`: per-investment rewards — requires `investmentId` - `LP_FEE`: Uniswap V3/V4 LP fees — requires `investmentId` + `nftId` - `REDEMPTION`: redeem principal. Requires `investmentId` + `redemptionId` for EVM protocols   (Lista, Aster, Solv) and for Solana protocols whose redeem mints a withdrawal ticket   (`renzo`, `marinadefinance` liquid, `jito`, `solayer`, `fragmetric`, `jupiter` Stake JUP) — the   `redemptionId` comes from the position list and is populated once the cooldown ends   (`unlockTimeReached = true`). For Solana native staking (`sol_staking`) and Jupiter jupSOL   (whose claim handle surfaces under `sol_staking`), substitute `stakeAccounts` for   `redemptionId` (no redemption record).  **Protocol constraints** — not every `claimType` is valid for every protocol; an invalid combination is rejected (`40453` or `40454`): - `REWARD_PROTOCOL` is **not** supported for LP (liquidity-pool) protocols in this release. - `REWARD_INVESTMENT` is not supported for PancakeSwap V3 farming positions; use `LP_FEE`   to claim farming incentives there. - `LP_FEE` applies only to concentrated-liquidity (V3/V4) LP positions, including Solana   CLMM (`raydium3`, `orca3`). - `REDEMPTION` applies only to protocols with a redemption / lock-up flow: EVM Lista /   Aster / Solv, and on Solana `sol_staking`, `renzo`, `marinadefinance`,   `jito`, `solayer`, `fragmetric`, and `jupiter` stake surfaces. - Some Solana protocols auto-compound rewards into the position value (e.g. `sol_staking`,   `marinadefinance`, `jito`); their `claimReward` (`REWARD_PROTOCOL` /   `REWARD_INVESTMENT`) is not supported and is rejected with `40481`.  For a given position, prefer the `claimTypes` / `redemptionId` / `userStakeAccount` fields returned by the position list to decide the claim path — see Integration Flow.
+                    claim_type (Union[BuildDeFiClaimTransactionClaimTypeEnum, None]): Claim routing type. Determines which companion fields are required: - `REWARD_PROTOCOL`: protocol-level rewards — requires `defiProtocolId` + `binanceChainId`.   Some protocol-level claims require the claim address to sign a message first: call   `POST /api/v1/defi/transaction/claim/sign-requests`, then pass the returned `signatures`   to `/claim`. Currently this applies to Lista DAO emission rewards (`defiProtocolId=helio`,   `binanceChainId=56`). - `REWARD_INVESTMENT`: per-investment rewards — requires `investmentId`; for PancakeSwap V3   farming (`pancakeswap3`) also requires `nftId` (the staked LP NFT token ID). - `LP_FEE`: concentrated-liquidity LP fees — requires `investmentId` + `nftId`. - `REDEMPTION`: redeem principal — requires `investmentId`. Also requires `redemptionId`   for EVM protocols (Lista, Aster, Solv) and for Solana protocols whose redeem mints a   withdrawal ticket (`renzo`, `marinadefinance` liquid, `jito`, `solayer`, `fragmetric`,   `jupiter` Stake JUP); the `redemptionId` comes from the position list and is populated   once the cooldown ends (`unlockTimeReached = true`). Exceptions:   - Protocols whose claim needs no per-position handle (Nest Credit, Marinade native, and     Jupiter Stake JUP whole escrow) accept an omitted `redemptionId`, which claims the     whole position.   - For Solana stake-account claims — native staking (`sol_staking`), Jupiter jupSOL     (whose claim handle surfaces under `sol_staking`), and SPL stake pool protocols     (`jito`, `solayer`, ...) — you may pass `stakeAccounts` instead of `redemptionId`.     Pass exactly one of the two: for `sol_staking` they name the same account and     `stakeAccounts` wins if both are sent (no error); for `jito` / `solayer`, sending both     is a parameter error. At most one `stakeAccounts` element.  **Protocol constraints** — not every `claimType` is valid for every protocol; an invalid combination is rejected (`40453` or `40454`): - `REWARD_PROTOCOL` is supported for PancakeSwap V4 Infinity farming (`pancakeswap4`) but   **not** for other LP (liquidity-pool) protocols in this release. - `REWARD_INVESTMENT` is supported for PancakeSwap V3 farming (`pancakeswap3`) and requires   `nftId`; other LP families have no per-investment reward and are rejected. - `LP_FEE` applies only to concentrated-liquidity (V3/V4) LP positions, including Solana   CLMM (`raydium3`, `orca3`). - `REDEMPTION` applies only to protocols with a redemption / lock-up flow: EVM Lista /   Aster / Solv, and on Solana `sol_staking`, `renzo`, `marinadefinance`,   `jito`, `solayer`, `fragmetric`, and `jupiter` stake surfaces. - Some Solana protocols auto-compound rewards into the position value (e.g. `sol_staking`,   `marinadefinance`, `jito`); their `claimReward` (`REWARD_PROTOCOL` /   `REWARD_INVESTMENT`) is not supported and is rejected with `40481`.  For a given position, prefer the `claimTypes` / `redemptionId` / `userStakeAccount` fields returned by the position list to decide the claim path — see Integration Flow.
                     recv_window (Optional[int] = None): Allowed time deviation in milliseconds (default: 5000, max: 60000).
                     nonce (Optional[str] = None): Unique request identifier for anti-replay; falls back to X-OC-SIGN if omitted.
                     binance_chain_id (Optional[str] = None): Binance chain ID. For `REWARD_PROTOCOL` (which does not use `investmentId`) this is the only chain signal and is required. For all other claim types the chain is resolved from `investmentId` and any client-supplied value is silently ignored — the call still executes on the `investmentId` chain, so a different chainId does not redirect the claim.
                     investment_id (Optional[str] = None): Required for `REWARD_INVESTMENT`, `LP_FEE`, and `REDEMPTION`. Not used for `REWARD_PROTOCOL` (which keys off `defiProtocolId`).
-                    defi_protocol_id (Optional[str] = None): Required for `REWARD_PROTOCOL` (e.g. `pancakeswap3`).
-                    nft_id (Optional[str] = None): Required for `LP_FEE`. The NFT token ID as a decimal string (e.g. `"7225901"` or `"#7225901"`). The `#` prefix returned by the position list may be passed as-is — the service strips it automatically.
-                    redemption_id (Optional[str] = None): Required for `REDEMPTION` on EVM and on the Solana protocols whose redeem mints a withdrawal ticket / record (`renzo`, `marinadefinance` liquid, `jito`, `solayer`, `fragmetric`, `jupiter` Stake JUP). Maps to the `redemptionId` returned in the position list (the on-line position index), and is only populated once the cooldown ends (`unlockTimeReached = true`; `null` while cooling down). For Solana native staking (`sol_staking`) and Jupiter jupSOL (`jupiter` stake surfaces) under `REDEMPTION`, pass `stakeAccounts` instead — these have no redemption record, so `redemptionId` becomes optional when `stakeAccounts` is supplied.
-                    stake_accounts (Optional[List[str]] = None): Base58 stake account address(es) — the account(s) to withdraw after the deactivation cooldown. Required for `REDEMPTION` on Solana native staking (`sol_staking`) and Jupiter jupSOL (claimed under `sol_staking` in the position list; pass the `sol_staking` or the jupSOL `investmentId` + this address). Makes `redemptionId` optional for these (no redemption record). Do **not** pass `stakeAccounts` for Stake JUP (`jupiter` `stake_jup`) — it uses `redemptionId`, and passing `stakeAccounts` builds a transaction that fails on-chain. Passing `stakeAccounts` for any other protocol (EVM, LP, or other Solana protocols whose redeem produces a ticket — those use `redemptionId`) is also a parameter error. This release supports exactly one element (length at most 1).
-                    token_address_list (Optional[List[str]] = None): Optional token address filter to narrow the claim scope.
+                    defi_protocol_id (Optional[str] = None): Required for `REWARD_PROTOCOL` (e.g. `helio`).
+                    nft_id (Optional[str] = None): Required for `LP_FEE`, and for `REWARD_INVESTMENT` on a V3 LP investment (PancakeSwap V3 farming — the staked LP NFT token ID). The NFT token ID as a decimal string (e.g. `"7225901"` or `"#7225901"`). The `#` prefix returned by the position list may be passed as-is — the service strips it automatically.
+                    redemption_id (Optional[str] = None): Required for `REDEMPTION` on EVM and on the Solana protocols whose redeem mints a withdrawal ticket / record (`renzo`, `marinadefinance` liquid, `jito`, `solayer`, `fragmetric`), and for Jupiter Stake JUP partial unstakes. Maps to the `redemptionId` returned in the position list (the on-line position index), and is only populated once the cooldown ends (`unlockTimeReached = true`; `null` while cooling down). Exceptions where it may be omitted: - protocols whose claim needs no per-position handle (Nest Credit, Marinade   native, and Jupiter Stake JUP whole escrow) — an absent value claims the whole   position;  - Solana stake-account claims (`sol_staking`, Jupiter jupSOL, and SPL stake   pool protocols) — pass `stakeAccounts` instead. Pass exactly one of the two:   for `sol_staking` they name the same account, so `stakeAccounts` wins if both   are sent (no error); for `jito` / `solayer`, sending both is a parameter error   (`40453`).  `stakeAccounts` is not accepted for other protocols (`40453`).
+                    stake_accounts (Optional[List[str]] = None): Base58 stake account address(es) — the account to withdraw after the deactivation cooldown. Accepted for `REDEMPTION` on Solana stake-account claims: native staking (`sol_staking`), Jupiter jupSOL (claimed under `sol_staking` in the position list; pass the `sol_staking` or the jupSOL `investmentId` + this address), and SPL stake pool protocols (`jito`, `solayer`, ...). At most one element — the claim withdraws a single account. Pass exactly one of `stakeAccounts` or `redemptionId`: for `sol_staking` they name the same account, so `stakeAccounts` wins if both are sent (no error); for `jito` / `solayer`, sending both is a parameter error (`40453`). Do **not** pass `stakeAccounts` for Stake JUP (`jupiter` `stake_jup`) — omit `redemptionId` instead to claim the whole escrow. Passing it for EVM, LP, or other Solana protocols whose redeem produces a ticket is a parameter error.
+                    token_address_list (Optional[List[str]] = None): Reserved for future use and ignored when building the claim. Omit it. If you do send it, send the same value to `/claim/sign-requests` and `/claim` — it is bound into the sign ticket.
+                    signatures (Optional[List[BuildDeFiClaimTransactionRequestSignaturesInner]] = None): Signatures for the sign requests returned by `POST /api/v1/defi/transaction/claim/sign-requests`. Pass them in the same order and count as `signRequests`; `payload` and `ticket` must be returned unchanged. Omit or send an empty array when no signature is needed.
                     simulate (Optional[bool] = None): When `true`, the response also includes a `preview` object. Default `false`. If the simulated transaction reverts, the request returns `40485` for a specific classified revert reason or `40484` for any other revert (see Error Codes).
 
                 Returns:
@@ -949,6 +955,7 @@ class Web3WalletRestAPI:
             redemption_id,
             stake_accounts,
             token_address_list,
+            signatures,
             simulate,
         )
 
@@ -1215,6 +1222,68 @@ class Web3WalletRestAPI:
             tick_upper,
             price_range,
             nft_id,
+        )
+
+    def get_claim_sign_requests(
+        self,
+        address: Union[str, None],
+        claim_type: Union[GetClaimSignRequestsClaimTypeEnum, None],
+        recv_window: Optional[int] = None,
+        nonce: Optional[str] = None,
+        binance_chain_id: Optional[str] = None,
+        investment_id: Optional[str] = None,
+        defi_protocol_id: Optional[str] = None,
+        nft_id: Optional[str] = None,
+        redemption_id: Optional[str] = None,
+        stake_accounts: Optional[List[str]] = None,
+        token_address_list: Optional[List[str]] = None,
+    ) -> ApiResponse[GetClaimSignRequestsResponse]:
+        """
+                Get Claim Sign Requests
+
+                Some claims require the wallet address to sign a message before `/claim` can build the transaction. This endpoint returns the message(s) to sign.
+        Call it **before** `/claim` with the same claim fields, then use the returned `signRequests`:
+        - Empty array: no signature is needed — call `/claim` directly.
+        - Non-empty: sign each `payload`, then pass the results to `/claim` in `signatures`, in the
+          same order and count.
+
+        `signType` selects the signature scheme: `EIP191` → `personal_sign`; `EIP712` → `eth_signTypedData_v4` over the full typed-data JSON string. The signature must come from the claim `address`. Currently only `EIP191` requests are issued; `EIP712` is reserved for future protocols but already supported.
+        Currently this applies to Lista DAO emission rewards on BNB Smart Chain (`claimType=REWARD_PROTOCOL`, `defiProtocolId=helio`, `binanceChainId=56`). All other claims return an empty array.
+        Do not modify `payload` or `ticket`. A ticket expires about 10 minutes after issue (server-configurable); if it expires before you call `/claim`, call this endpoint again for a fresh sign request. A malformed signature, or one not produced by the claim `address`, returns `40453`; missing / expired signatures, or ones that do not match the sign request, return `40489`. See the Integration Flow for a signing example. This endpoint only returns messages to sign — it builds no transaction.
+
+                Args:
+                    address (Union[str, None]): User wallet address (the claim signer / sender).
+                    claim_type (Union[GetClaimSignRequestsClaimTypeEnum, None]): Claim routing type. Determines which companion fields are required: - `REWARD_PROTOCOL`: protocol-level rewards — requires `defiProtocolId` + `binanceChainId`.   Some protocol-level claims require the claim address to sign a message first: call   `POST /api/v1/defi/transaction/claim/sign-requests`, then pass the returned `signatures`   to `/claim`. Currently this applies to Lista DAO emission rewards (`defiProtocolId=helio`,   `binanceChainId=56`). - `REWARD_INVESTMENT`: per-investment rewards — requires `investmentId`; for PancakeSwap V3   farming (`pancakeswap3`) also requires `nftId` (the staked LP NFT token ID). - `LP_FEE`: concentrated-liquidity LP fees — requires `investmentId` + `nftId`. - `REDEMPTION`: redeem principal — requires `investmentId`. Also requires `redemptionId`   for EVM protocols (Lista, Aster, Solv) and for Solana protocols whose redeem mints a   withdrawal ticket (`renzo`, `marinadefinance` liquid, `jito`, `solayer`, `fragmetric`,   `jupiter` Stake JUP); the `redemptionId` comes from the position list and is populated   once the cooldown ends (`unlockTimeReached = true`). Exceptions:   - Protocols whose claim needs no per-position handle (Nest Credit, Marinade native, and     Jupiter Stake JUP whole escrow) accept an omitted `redemptionId`, which claims the     whole position.   - For Solana stake-account claims — native staking (`sol_staking`), Jupiter jupSOL     (whose claim handle surfaces under `sol_staking`), and SPL stake pool protocols     (`jito`, `solayer`, ...) — you may pass `stakeAccounts` instead of `redemptionId`.     Pass exactly one of the two: for `sol_staking` they name the same account and     `stakeAccounts` wins if both are sent (no error); for `jito` / `solayer`, sending both     is a parameter error. At most one `stakeAccounts` element.  **Protocol constraints** — not every `claimType` is valid for every protocol; an invalid combination is rejected (`40453` or `40454`): - `REWARD_PROTOCOL` is supported for PancakeSwap V4 Infinity farming (`pancakeswap4`) but   **not** for other LP (liquidity-pool) protocols in this release. - `REWARD_INVESTMENT` is supported for PancakeSwap V3 farming (`pancakeswap3`) and requires   `nftId`; other LP families have no per-investment reward and are rejected. - `LP_FEE` applies only to concentrated-liquidity (V3/V4) LP positions, including Solana   CLMM (`raydium3`, `orca3`). - `REDEMPTION` applies only to protocols with a redemption / lock-up flow: EVM Lista /   Aster / Solv, and on Solana `sol_staking`, `renzo`, `marinadefinance`,   `jito`, `solayer`, `fragmetric`, and `jupiter` stake surfaces. - Some Solana protocols auto-compound rewards into the position value (e.g. `sol_staking`,   `marinadefinance`, `jito`); their `claimReward` (`REWARD_PROTOCOL` /   `REWARD_INVESTMENT`) is not supported and is rejected with `40481`.  For a given position, prefer the `claimTypes` / `redemptionId` / `userStakeAccount` fields returned by the position list to decide the claim path — see Integration Flow.
+                    recv_window (Optional[int] = None): Allowed time deviation in milliseconds (default: 5000, max: 60000).
+                    nonce (Optional[str] = None): Unique request identifier for anti-replay; falls back to X-OC-SIGN if omitted.
+                    binance_chain_id (Optional[str] = None): Binance chain ID. Required for `REWARD_PROTOCOL` when `investmentId` is absent (it is the only chain signal); otherwise resolved from `investmentId` and any client-supplied value is ignored. Same rules as `/claim`.
+                    investment_id (Optional[str] = None): Same as `/claim` — required for `REWARD_INVESTMENT`, `LP_FEE`, and `REDEMPTION`.
+                    defi_protocol_id (Optional[str] = None): Same as `/claim` — required for `REWARD_PROTOCOL`.
+                    nft_id (Optional[str] = None): Same as `/claim` — required for `LP_FEE`, and for `REWARD_INVESTMENT` on a V3 LP investment.
+                    redemption_id (Optional[str] = None): Same as `/claim` — the redemption handle for `REDEMPTION`.
+                    stake_accounts (Optional[List[str]] = None): Same as `/claim` — base58 stake account address(es) for Solana stake-account claims. At most one element.
+                    token_address_list (Optional[List[str]] = None): Reserved for future use and ignored when building the claim. Omit it. If you do send it, send the same value to `/claim/sign-requests` and `/claim` — it is bound into the sign ticket.
+
+                Returns:
+                    ApiResponse[GetClaimSignRequestsResponse]
+
+                Raises:
+                    RequiredError: If a required parameter is missing.
+
+        """
+
+        return self._defiTransactionApi.get_claim_sign_requests(
+            address,
+            claim_type,
+            recv_window,
+            nonce,
+            binance_chain_id,
+            investment_id,
+            defi_protocol_id,
+            nft_id,
+            redemption_id,
+            stake_accounts,
+            token_address_list,
         )
 
     def get_candles(

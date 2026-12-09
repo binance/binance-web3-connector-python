@@ -1,5 +1,35 @@
 # Changelog
 
+## 12.0.0 - 2026-12-09
+
+### Added (1)
+
+#### REST API
+
+- `get_claim_sign_requests()` (`POST /api/v1/defi/transaction/claim/sign-requests`)
+
+### Changed (9)
+
+#### REST API
+
+- Added parameter `signatures`
+  - affected methods:
+    - `build_de_fi_claim_transaction()` (`POST /api/v1/defi/transaction/claim`)
+- Deleted parameter `forceRefresh`
+  - affected methods:
+    - `get_de_fi_positions()` (`POST /api/v1/defi/data/position/list`)
+- Added response field `signatures`
+  - affected events:
+    - `buildDeFiClaimTransactionRequest`
+- Removed response field `forceRefresh`
+  - affected events:
+    - `getDeFiPositionsRequest`
+- Added response schema `DefiClaimSignature`
+- Added response schema `DefiClaimSignRequestsResponse`
+- Added response schema `getClaimSignRequestsRequest`
+- Added response schema `DefiSignRequest`
+- Added response schema `getClaimSignRequestsResponse`
+
 ## 11.1.0 - 2026-12-07
 
 ### Changed (5)

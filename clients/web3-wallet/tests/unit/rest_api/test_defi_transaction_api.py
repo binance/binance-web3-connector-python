@@ -30,12 +30,17 @@ from binance_sdk_web3_wallet.rest_api.models import BuildDeFiRedeemTransactionRe
 from binance_sdk_web3_wallet.rest_api.models import BuildLpAddTransactionResponse
 from binance_sdk_web3_wallet.rest_api.models import BuildLpRemoveTransactionResponse
 from binance_sdk_web3_wallet.rest_api.models import CalculateLpAddPairedAmountsResponse
+from binance_sdk_web3_wallet.rest_api.models import GetClaimSignRequestsResponse
 from binance_sdk_web3_wallet.rest_api.models import (
     BuildDeFiClaimTransactionClaimTypeEnum,
 )
 from binance_sdk_web3_wallet.rest_api.models import (
+    BuildDeFiClaimTransactionRequestSignaturesInner,
+)
+from binance_sdk_web3_wallet.rest_api.models import (
     BuildLpAddTransactionRequestTokenListInner,
 )
+from binance_sdk_web3_wallet.rest_api.models import GetClaimSignRequestsClaimTypeEnum
 
 
 class TestDefiTransactionApi:
@@ -73,11 +78,19 @@ class TestDefiTransactionApi:
             "binance_chain_id": "56",
             "claim_type": "LP_FEE",
             "investment_id": "6a3522eee3f2fc4fa9cc1273603429ba95ebd9ff4d33fad8a14d39b9a0a6ce3a",
-            "defi_protocol_id": "pancakeswap3",
+            "defi_protocol_id": "helio",
             "nft_id": "123456",
             "redemption_id": "test-redemption-1",
             "stake_accounts": ["5vUt9pxBK9KaaHm19okrwSuP2vUU71Nm7ScsBiSqsW1s"],
             "token_address_list": ["0x55d398326f99059fF775485246999027B3197955"],
+            "signatures": [
+                {
+                    "sign_type": "EIP191",
+                    "payload": "<message to sign>",
+                    "ticket": "<opaque ticket>",
+                    "signature": "0x99eb...1c",
+                }
+            ],
             "simulate": "True",
         }
 
@@ -162,7 +175,7 @@ class TestDefiTransactionApi:
             normalized["investmentId"]
             == "6a3522eee3f2fc4fa9cc1273603429ba95ebd9ff4d33fad8a14d39b9a0a6ce3a"
         )
-        assert normalized["defiProtocolId"] == "pancakeswap3"
+        assert normalized["defiProtocolId"] == "helio"
         assert normalized["nftId"] == "123456"
         assert normalized["redemptionId"] == "test-redemption-1"
         assert (
@@ -172,6 +185,10 @@ class TestDefiTransactionApi:
         assert (
             normalized["tokenAddressList"]
             == '["0x55d398326f99059fF775485246999027B3197955"]'
+        )
+        assert (
+            normalized["signatures"]
+            == '[{"signType":"EIP191","payload":"<message to sign>","ticket":"<opaque ticket>","signature":"0x99eb...1c"}]'
         )
         assert normalized["simulate"] == "True"
 
@@ -218,6 +235,14 @@ class TestDefiTransactionApi:
             "redemption_id": "redemption_id_example",
             "stake_accounts": [""],
             "token_address_list": [""],
+            "signatures": [
+                BuildDeFiClaimTransactionRequestSignaturesInner(
+                    sign_type="EIP191",
+                    payload="&lt;message to sign&gt;",
+                    ticket="&lt;opaque ticket&gt;",
+                    signature="0x99eb...1c",
+                )
+            ],
             "simulate": True,
         }
 
@@ -1751,3 +1776,194 @@ class TestDefiTransactionApi:
 
         with pytest.raises(Exception, match="ResponseError"):
             self.client.calculate_lp_add_paired_amounts(**params)
+
+    @patch("binance_web3_common.utils.web3_signature")
+    def test_get_claim_sign_requests_success(self, mock_get_signature):
+        """Test get_claim_sign_requests() successfully with required parameters only."""
+
+        params = {
+            "address": "0x1234567890123456789012345678901234567890",
+            "binance_chain_id": "56",
+            "claim_type": "LP_FEE",
+            "investment_id": "6a3522eee3f2fc4fa9cc1273603429ba95ebd9ff4d33fad8a14d39b9a0a6ce3a",
+            "defi_protocol_id": "helio",
+            "nft_id": "123456",
+            "redemption_id": "test-redemption-1",
+            "stake_accounts": ["5vUt9pxBK9KaaHm19okrwSuP2vUU71Nm7ScsBiSqsW1s"],
+            "token_address_list": ["0x55d398326f99059fF775485246999027B3197955"],
+        }
+
+        expected_response = {
+            "code": 0,
+            "msg": "success",
+            "data": {
+                "signRequests": [
+                    {
+                        "signType": "EIP191",
+                        "payload": "<message to sign>",
+                        "ticket": "<opaque ticket>",
+                    }
+                ]
+            },
+            "timestamp": 1748601600000,
+            "success": True,
+        }
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.get_claim_sign_requests(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+        parsed_params = parse_qs(request_kwargs["params"])
+        camel_case_params = {snake_to_camel(k): v for k, v in params.items()}
+        normalized = normalize_query_values(parsed_params, camel_case_params)
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "/api/v1/defi/transaction/claim/sign-requests" in request_kwargs["url"]
+        assert request_kwargs["method"] == "POST"
+        assert normalized["address"] == "0x1234567890123456789012345678901234567890"
+        assert normalized["binanceChainId"] == "56"
+        assert normalized["claimType"] == "LP_FEE"
+        assert (
+            normalized["investmentId"]
+            == "6a3522eee3f2fc4fa9cc1273603429ba95ebd9ff4d33fad8a14d39b9a0a6ce3a"
+        )
+        assert normalized["defiProtocolId"] == "helio"
+        assert normalized["nftId"] == "123456"
+        assert normalized["redemptionId"] == "test-redemption-1"
+        assert (
+            normalized["stakeAccounts"]
+            == '["5vUt9pxBK9KaaHm19okrwSuP2vUU71Nm7ScsBiSqsW1s"]'
+        )
+        assert (
+            normalized["tokenAddressList"]
+            == '["0x55d398326f99059fF775485246999027B3197955"]'
+        )
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(GetClaimSignRequestsResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif is_oneof or is_list or hasattr(GetClaimSignRequestsResponse, "from_dict"):
+            expected = GetClaimSignRequestsResponse.from_dict(expected_response)
+        else:
+            expected = GetClaimSignRequestsResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_web3_common.utils.web3_signature")
+    def test_get_claim_sign_requests_success_with_optional_params(
+        self, mock_get_signature
+    ):
+        """Test get_claim_sign_requests() successfully with optional parameters."""
+
+        params = {
+            "address": "address_example",
+            "claim_type": GetClaimSignRequestsClaimTypeEnum["REWARD_PROTOCOL"].value,
+            "recv_window": 5000,
+            "nonce": "unique-nonce-string",
+            "binance_chain_id": "binance_chain_id_example",
+            "investment_id": "investment_id_example",
+            "defi_protocol_id": "defi_protocol_id_example",
+            "nft_id": "nft_id_example",
+            "redemption_id": "redemption_id_example",
+            "stake_accounts": [""],
+            "token_address_list": [""],
+        }
+
+        expected_response = {
+            "code": 0,
+            "msg": "success",
+            "data": {
+                "signRequests": [
+                    {
+                        "signType": "EIP191",
+                        "payload": "<message to sign>",
+                        "ticket": "<opaque ticket>",
+                    }
+                ]
+            },
+            "timestamp": 1748601600000,
+            "success": True,
+        }
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.get_claim_sign_requests(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "/api/v1/defi/transaction/claim/sign-requests" in request_kwargs["url"]
+        assert request_kwargs["method"] == "POST"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(GetClaimSignRequestsResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif is_oneof or is_list or hasattr(GetClaimSignRequestsResponse, "from_dict"):
+            expected = GetClaimSignRequestsResponse.from_dict(expected_response)
+        else:
+            expected = GetClaimSignRequestsResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    def test_get_claim_sign_requests_missing_required_param_address(self):
+        """Test that get_claim_sign_requests() raises RequiredError when 'address' is missing."""
+        params = {
+            "address": "address_example",
+            "claim_type": GetClaimSignRequestsClaimTypeEnum["REWARD_PROTOCOL"].value,
+        }
+        params["address"] = None
+
+        with pytest.raises(RequiredError, match="Missing required parameter 'address'"):
+            self.client.get_claim_sign_requests(**params)
+
+    def test_get_claim_sign_requests_missing_required_param_claim_type(self):
+        """Test that get_claim_sign_requests() raises RequiredError when 'claim_type' is missing."""
+        params = {
+            "address": "address_example",
+            "claim_type": GetClaimSignRequestsClaimTypeEnum["REWARD_PROTOCOL"].value,
+        }
+        params["claim_type"] = None
+
+        with pytest.raises(
+            RequiredError, match="Missing required parameter 'claim_type'"
+        ):
+            self.client.get_claim_sign_requests(**params)
+
+    def test_get_claim_sign_requests_server_error(self):
+        """Test that get_claim_sign_requests() raises an error when the server returns an error."""
+
+        params = {
+            "address": "address_example",
+            "claim_type": GetClaimSignRequestsClaimTypeEnum["REWARD_PROTOCOL"].value,
+        }
+
+        mock_error = Exception("ResponseError")
+        self.client.get_claim_sign_requests = MagicMock(side_effect=mock_error)
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.get_claim_sign_requests(**params)

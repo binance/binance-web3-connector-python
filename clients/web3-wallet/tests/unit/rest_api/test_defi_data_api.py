@@ -67,7 +67,6 @@ class TestDefiDataApi:
         params = {
             "addresses": ["0x66faa5ded68cc83a71bc172fb03c17a6bcb32f7a"],
             "binance_chain_ids": ["56"],
-            "force_refresh": "True",
         }
 
         expected_response = {
@@ -199,7 +198,6 @@ class TestDefiDataApi:
             normalized["addresses"] == '["0x66faa5ded68cc83a71bc172fb03c17a6bcb32f7a"]'
         )
         assert normalized["binanceChainIds"] == '["56"]'
-        assert normalized["forceRefresh"] == "True"
 
         assert response is not None
 
@@ -229,7 +227,6 @@ class TestDefiDataApi:
             "recv_window": 5000,
             "nonce": "unique-nonce-string",
             "binance_chain_ids": [""],
-            "force_refresh": True,
         }
 
         expected_response = {

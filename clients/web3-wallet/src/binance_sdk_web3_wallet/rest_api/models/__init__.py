@@ -181,6 +181,9 @@ from .broadcast_transactions_response import (
 from .broadcast_transactions_response_data import (
     BroadcastTransactionsResponseData as BroadcastTransactionsResponseData,
 )
+from .build_de_fi_claim_transaction_request_signatures_inner import (
+    BuildDeFiClaimTransactionRequestSignaturesInner as BuildDeFiClaimTransactionRequestSignaturesInner,
+)
 from .build_de_fi_claim_transaction_response import (
     BuildDeFiClaimTransactionResponse as BuildDeFiClaimTransactionResponse,
 )
@@ -290,6 +293,13 @@ from .calculate_lp_add_paired_amounts_response_data import (
     CalculateLpAddPairedAmountsResponseData as CalculateLpAddPairedAmountsResponseData,
 )
 from .defi_call_data_item import DefiCallDataItem as DefiCallDataItem
+from .defi_claim_sign_requests_response import (
+    DefiClaimSignRequestsResponse as DefiClaimSignRequestsResponse,
+)
+from .defi_claim_sign_requests_response_sign_requests_inner import (
+    DefiClaimSignRequestsResponseSignRequestsInner as DefiClaimSignRequestsResponseSignRequestsInner,
+)
+from .defi_claim_signature import DefiClaimSignature as DefiClaimSignature
 from .defi_claim_type import DefiClaimType as DefiClaimType
 from .defi_investment_dto import DefiInvestmentDto as DefiInvestmentDto
 from .defi_investment_info_dto import DefiInvestmentInfoDto as DefiInvestmentInfoDto
@@ -346,6 +356,7 @@ from .defi_protocol_social_links_dto import (
 from .defi_protocol_team_member_dto import (
     DefiProtocolTeamMemberDto as DefiProtocolTeamMemberDto,
 )
+from .defi_sign_request import DefiSignRequest as DefiSignRequest
 from .defi_token_item import DefiTokenItem as DefiTokenItem
 from .defi_tx_response import DefiTxResponse as DefiTxResponse
 from .defi_tx_response_data_list_inner import (
@@ -458,6 +469,15 @@ from .get_broadcast_orders_response_data_orders_inner import (
     GetBroadcastOrdersResponseDataOrdersInner as GetBroadcastOrdersResponseDataOrdersInner,
 )
 from .get_candles_response import GetCandlesResponse as GetCandlesResponse
+from .get_claim_sign_requests_response import (
+    GetClaimSignRequestsResponse as GetClaimSignRequestsResponse,
+)
+from .get_claim_sign_requests_response_data import (
+    GetClaimSignRequestsResponseData as GetClaimSignRequestsResponseData,
+)
+from .get_claim_sign_requests_response_data_sign_requests_inner import (
+    GetClaimSignRequestsResponseDataSignRequestsInner as GetClaimSignRequestsResponseDataSignRequestsInner,
+)
 from .get_de_fi_positions_response import (
     GetDeFiPositionsResponse as GetDeFiPositionsResponse,
 )
@@ -995,6 +1015,9 @@ from .enums import (
 )
 from .enums import (
     BuildDeFiClaimTransactionClaimTypeEnum as BuildDeFiClaimTransactionClaimTypeEnum,
+)
+from .enums import (
+    GetClaimSignRequestsClaimTypeEnum as GetClaimSignRequestsClaimTypeEnum,
 )
 from .enums import GetCandlesBarEnum as GetCandlesBarEnum
 from .enums import GetHoldersRankingTagFilterEnum as GetHoldersRankingTagFilterEnum
